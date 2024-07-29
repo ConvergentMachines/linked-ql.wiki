@@ -164,7 +164,7 @@ Dynamically run a <code>CREATE DATABASE</code> operation.
 
 ⚙️ Spec:
 
-+ `databaseNameOrJson` (string | [`DatabaseSchemaSpec`](/#schemajson)): the database name, or an object specifying the intended database structure to create.
++ `databaseNameOrJson` (string | [`DatabaseSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson)): the database name, or an object specifying the intended database structure to create.
 + `options` (Options, *optional*): as described in [`query()`](#clientquery).
 + Return value: a [`Savepoint`](#the-savepoint-api) instance.
 
@@ -176,7 +176,7 @@ Specify database by name:
 const savepoint = await client.createDatabase('database_1', { description: 'Just testing database creation' });
 ```
 
-or by a schema object, with an optional list of tables to be created along with it. (Each listed table corresponding to `TableSchemaSpec` *(in [schema.json](/#schemajson))*.):
+or by a schema object, with an optional list of tables to be created along with it. (Each listed table corresponding to `TableSchemaSpec` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*.):
 
 ```js
 const savepoint = await client.createDatabase({
@@ -295,7 +295,7 @@ Get the schema structure for a database.
 ⚙️ Spec:
 
 + `databaseName` (string): the database name.
-+ Return value: an object corresponding to [`DatabaseSchemaSpec`](/#schemajson); the requested schema.
++ Return value: an object corresponding to [`DatabaseSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson); the requested schema.
 
 ⚽️ Usage:
 
@@ -388,7 +388,7 @@ Dynamically run a <code>CREATE TABLE</code> operation.
 
 ⚙️ Spec:
 
-+ `tableJson` ([`TableSchemaSpec`](/#schemajson)): an object specifying the intended table structure to create.
++ `tableJson` ([`TableSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson)): an object specifying the intended table structure to create.
 + `options` (Options, *optional*): as described in [`query()`](#clientquery).
 + Return value: a [`Savepoint`](#the-savepoint-api) instance.
 
@@ -504,7 +504,7 @@ Get the schema structure for a table.
 ⚙️ Spec:
 
 + `tableName` (string): the table name.
-+ Return value: an object corresponding to [`TableSchemaSpec`](/#schemajson); the requested schema.
++ Return value: an object corresponding to [`TableSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson); the requested schema.
 
 ⚽️ Usage:
 
@@ -1216,7 +1216,7 @@ Get the subject DB's schema snapshot at this point in time.
 
 ⚙️ Spec:
 
-+ Return value: an object corresponding to `DatabaseSchemaSpec` *(in [schema.json](/#schemajson))*.
++ Return value: an object corresponding to `DatabaseSchemaSpec` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*.
 
 ⚽️ Usage:
 
@@ -1266,7 +1266,7 @@ console.log(savepoint.name(true)); // test_db
 
 ## The `DatabaseSchemaAPI` API
 
-*DatabaseSchemaAPI* is the programmatic interface to `DatabaseSchemaSpec` *(in [schema.json](/#schemajson))*. This object is obtained via [`client.alterDatabase()`](#clientalterdatabase)'s callback function.
+*DatabaseSchemaAPI* is the programmatic interface to `DatabaseSchemaSpec` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*. This object is obtained via [`client.alterDatabase()`](#clientalterdatabase)'s callback function.
 
 *DatabaseSchemaAPI inherits from [`AbstractSchemaAPI`](#the-abstractschemaapi-api).*
 
@@ -1318,7 +1318,7 @@ Add a table to the database or get an existing one.
 
 ⚙️ Spec:
 
-+ `tableNameOrJson` (string | [`TableSchemaSpec`](/#schemajson)): when a string, the name of a table to get. When an object, an object that defines a new table to create.
++ `tableNameOrJson` (string | [`TableSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson)): when a string, the name of a table to get. When an object, an object that defines a new table to create.
 + Return value: [`TableSchemaAPI`](#the-tableschemaapi-api) - the table schema requested or the one just added.
 
 ⚽️ Usage:
@@ -1341,7 +1341,7 @@ const savepoint = await client.alterDatabase('database_1', databaseSchemaApi => 
 
 ## The `TableSchemaAPI` API
 
-*TableSchemaAPI* is the programmatic interface to `TableSchemaSpec` *(in [schema.json](/#schemajson))*. This object is obtained via [`databaseSchemaApi.table()`](#databaseschemaapitable) and [`database.alterTable()`](#databasealtertable)'s callback function.
+*TableSchemaAPI* is the programmatic interface to `TableSchemaSpec` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*. This object is obtained via [`databaseSchemaApi.table()`](#databaseschemaapitable) and [`database.alterTable()`](#databasealtertable)'s callback function.
 
 *TableSchemaAPI inherits from [`AbstractSchemaAPI`](#the-abstractschemaapi-api).*
 
@@ -1412,7 +1412,7 @@ Add a column to the table or get an existing one.
 
 ⚙️ Spec:
 
-+ `columnNameOrJson` (string | [`ColumnSchemaSpec`](/#schemajson)): when a string, the name of a column to get. When an object, an object that defines a new column to create.
++ `columnNameOrJson` (string | [`ColumnSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson)): when a string, the name of a column to get. When an object, an object that defines a new column to create.
 + Return value: [`ColumnSchemaAPI`](#the-columnschemaapi-api) - the column requested or the one just added.
 
 ⚽️ Usage:
@@ -1439,7 +1439,7 @@ Add a Primary Key constraint to the table or get the existing one. <i>(Translate
 
 ⚙️ Spec:
 
-+ `constraintJson` ([`TablePrimaryKeySchemaSpec`](/#schemajson), *optional*): when provided, an object that defines a new Primary Key to create, specifying the intended Primary Key column(s), and optionally, a constraint name. When ommitted, gets the `PRIMARY_KEY` instance on the table returned if exists.
++ `constraintJson` ([`TablePrimaryKeySchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when provided, an object that defines a new Primary Key to create, specifying the intended Primary Key column(s), and optionally, a constraint name. When ommitted, gets the `PRIMARY_KEY` instance on the table returned if exists.
 + Return value: [`TablePrimaryKeySchemaAPI`](#table-constraint-schema-apis) - the existing `PRIMARY_KEY` instance requested or the one just added.
 
 ⚽️ Usage:
@@ -1464,7 +1464,7 @@ Add a Primary Key, Foreign Key, Unique Key, or Check constraint to the table or 
 
 ⚙️ Spec:
 
-+ `constraintNameOrJson` (string | [`TableConstraintSchemaType`](/#schemajson)): when a string, the name of a constraint to get. When an object, an object that defines a new constraint to create.
++ `constraintNameOrJson` (string | [`TableConstraintSchemaType`](https://github.com/linked-db/linked-ql#schemajson)): when a string, the name of a constraint to get. When an object, an object that defines a new constraint to create.
 + Return value: [`TableConstraintSchemaAPI`](#table-constraint-schema-apis) - the constraint requested or the one just added.
 
 ⚽️ Usage:
@@ -1504,7 +1504,7 @@ Add a Fulltext or Spartial Index to the table or get an existing one.
 
 ⚙️ Spec:
 
-+ `indexNameOrJson` (string | [`IndexSchemaSpec`](/#schemajson)): when a string, the name of an index to get. When an object, an object that defines a new index to create.
++ `indexNameOrJson` (string | [`IndexSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson)): when a string, the name of an index to get. When an object, an object that defines a new index to create.
 + Return value: [`IndexSchema`](#the-indexschema-api) - the index requested or the one just added.
 
 ⚽️ Usage:
@@ -1590,7 +1590,7 @@ interface TableCheckConstraintSchemaAPI extends CheckConstraintSchemaAPI {
 
 ## The `ColumnSchemaAPI` API
 
-*ColumnSchemaAPI* is the programmatic interface to `ColumnSchemaSpec` *(in [schema.json](/#schemajson))*. This object is obtained via [`tableSchemaApi.column()`](#tableschemaapicolumn).
+*ColumnSchemaAPI* is the programmatic interface to `ColumnSchemaSpec` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*. This object is obtained via [`tableSchemaApi.column()`](#tableschemaapicolumn).
 
 *ColumnSchemaAPI inherits from [`AbstractSchemaAPI`](#the-abstractschemaapi-api).*
 
@@ -1656,7 +1656,7 @@ Designate the column as Primary Key for the table or get the column's current <c
 
 ⚙️ Spec:
 
-+ `constraintToggleOrJson` (boolean | [`PrimaryKeySchemaSpec`](/#schemajson), *optional*): when a boolean, toggles the designation of the column as Primary Key for the table. When an object, an object that specifies a constraint name. When ommitted, gets the column's `PRIMARY_KEY` instance returned if exists.
++ `constraintToggleOrJson` (boolean | [`PrimaryKeySchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when a boolean, toggles the designation of the column as Primary Key for the table. When an object, an object that specifies a constraint name. When ommitted, gets the column's `PRIMARY_KEY` instance returned if exists.
 + Return value: [`PrimaryKeySchemaAPI`](#column-constraint-schema-apis) - the existing `PRIMARY_KEY` instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1688,7 +1688,7 @@ Add the <code>FOREIGN_KEY</code> constraint type to the column or get the column
 
 ⚙️ Spec:
 
-+ `constraintJson` ([`ForeignKeySchemaSpec`](/#schemajson), *optional*): when provided, an object that defines a new Foreign Key to create, specifying, among other things, the target table and target columns, and optionally, a constraint name. When ommitted, gets the column's `FOREIGN_KEY` instance returned if exists.
++ `constraintJson` ([`ForeignKeySchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when provided, an object that defines a new Foreign Key to create, specifying, among other things, the target table and target columns, and optionally, a constraint name. When ommitted, gets the column's `FOREIGN_KEY` instance returned if exists.
 + Return value: [`ForeignKeySchemaAPI`](#column-constraint-schema-apis) - the existing `FOREIGN_KEY` instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1724,7 +1724,7 @@ Add the <code>UNIQUE_KEY</code> constraint type to the column or get the column'
 
 ⚙️ Spec:
 
-+ `constraintToggleOrJson` (boolean | [`UniqueKeySchemaSpec`](/#schemajson), *optional*): when a boolean, toggles the existence of the `UNIQUE_KEY` constraint on the column. When an object, an object that defines a new constraint to create, specifying a constraint name. When ommitted, gets the column's `UNIQUE_KEY` instance returned if exists.
++ `constraintToggleOrJson` (boolean | [`UniqueKeySchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when a boolean, toggles the existence of the `UNIQUE_KEY` constraint on the column. When an object, an object that defines a new constraint to create, specifying a constraint name. When ommitted, gets the column's `UNIQUE_KEY` instance returned if exists.
 + Return value: [`UniqueKeySchemaAPI`](#column-constraint-schema-apis) - the existing `UNIQUE_KEY` instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1756,7 +1756,7 @@ Add the <code>CHECK</code> constraint type to the column or get the column's cur
 
 ⚙️ Spec:
 
-+ `constraintJson` ([`CheckConstraintSchemaSpec`](/#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression, and, optionally, a constraint name. When ommitted, gets the column's `CHECK` constraint instance returned if exists.
++ `constraintJson` ([`CheckConstraintSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression, and, optionally, a constraint name. When ommitted, gets the column's `CHECK` constraint instance returned if exists.
 + Return value: [`CheckConstraintSchemaAPI`](#column-constraint-schema-apis) - the existing `CHECK` constraint instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1788,7 +1788,7 @@ Add the <code>DEFAULT</code> constraint type to the column or get the column's c
 
 ⚙️ Spec:
 
-+ `constraintJson` ([`DefaultConstraintSchemaSpec`](/#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression, and, optionally, a constraint name. When ommitted, gets the column's `DEFAULT` constraint instance returned if exists.
++ `constraintJson` ([`DefaultConstraintSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression, and, optionally, a constraint name. When ommitted, gets the column's `DEFAULT` constraint instance returned if exists.
 + Return value: [`DefaultConstraintSchemaAPI`](#column-constraint-schema-apis) - the existing `DEFAULT` constraint instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1813,7 +1813,7 @@ Add the <code>EXPRESSION</code> constraint type to the column or get the column'
 
 ⚙️ Spec:
 
-+ `constraintJson` ([`ExpressionConstraintSchemaSpec`](/#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression, and, optionally, a constraint name. When ommitted, gets the column's `EXPRESSION` constraint instance returned if exists.
++ `constraintJson` ([`ExpressionConstraintSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression, and, optionally, a constraint name. When ommitted, gets the column's `EXPRESSION` constraint instance returned if exists.
 + Return value: [`ExpressionConstraintSchemaAPI`](#column-constraint-schema-apis) - the existing `EXPRESSION` constraint instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1838,7 +1838,7 @@ Add the <code>IDENTITY</code> constraint type to the column or get the column's 
 
 ⚙️ Spec:
 
-+ `constraintToggleOrJson` (boolean | [`IdentityConstraintSchemaSpec`](/#schemajson), *optional*): when boolean, toggles the existence of the `IDENTITY` constraint on the column. When an object, an object that defines a new constraint to create, specifying an `always` rule. When ommitted, gets the column's `IDENTITY` constraint instance returned if exists.
++ `constraintToggleOrJson` (boolean | [`IdentityConstraintSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when boolean, toggles the existence of the `IDENTITY` constraint on the column. When an object, an object that defines a new constraint to create, specifying an `always` rule. When ommitted, gets the column's `IDENTITY` constraint instance returned if exists.
 + Return value: [`IdentityConstraintSchemaAPI`](#column-constraint-schema-apis) - the existing `IDENTITY` constraint instance on the column or the one just added.
 
 ⚽️ Usage:
@@ -1938,7 +1938,7 @@ Add the <code>ON_UPDATE</code> clause to the column or get the column's current 
 
 ⚙️ Spec:
 
-+ `constraintToggle` ([`OnUpdateClauseSpec`](/#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression. When ommitted, gets the `ON_UPDATE` clause returned if exists.
++ `constraintToggle` ([`OnUpdateClauseSpec`](https://github.com/linked-db/linked-ql#schemajson), *optional*): when provided, an object that defines a new constraint to create, specifying the intended SQL expression. When ommitted, gets the `ON_UPDATE` clause returned if exists.
 + Return value: [`OnUpdateClauseSchemaAPI`](#column-constraint-schema-apis) - the existing `ON_UPDATE` clause on the column or the one just added.
 
 ⚽️ Usage:
@@ -2123,7 +2123,7 @@ Render the Schema instance to a JSON object.
 
 ⚙️ Spec:
 
-+ Return value: an object corresponding to the instance's JSON equivalent in [`schema.json`](/#schemajson).
++ Return value: an object corresponding to the instance's JSON equivalent in [`schema.json`](https://github.com/linked-db/linked-ql#schemajson).
 
 ⚽️ Usage:
 
