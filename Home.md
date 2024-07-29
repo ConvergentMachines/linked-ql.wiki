@@ -1,5 +1,5 @@
 
-## Linked QL API
+# The Linked QL API
 
 Here's for a quick overview of the Linked QL API:
 
