@@ -69,7 +69,7 @@ Click on a definition to expand.
 
 ------------
 
-### The `Client` API
+## The `Client` API
 
 *Client* is the top-level object for the individual database kinds in Linked QL. Each instance implements the following interface:
 
@@ -86,7 +86,7 @@ Click on a definition to expand.
 
 </details>
 
-#### `client.query()`:
+### `client.query()`:
 
 <details><summary>
 Run any SQL query.
@@ -156,7 +156,7 @@ Some additional parameters via `options`:
 
 </details>
 
-#### `client.createDatabase()`:
+### `client.createDatabase()`:
 
 <details><summary>
 Dynamically run a <code>CREATE DATABASE</code> operation.
@@ -198,7 +198,7 @@ Some additional parameters via `options`:
 
 </details>
 
-#### `client.alterDatabase()`:
+### `client.alterDatabase()`:
 
 <details><summary>
 Dynamically run an <code>ALTER DATABASE</code> operation.
@@ -233,7 +233,7 @@ const savepoint = await client.alterDatabase({ name: 'database_1', tables: ['tab
 
 </details>
 
-#### `client.dropDatabase()`:
+### `client.dropDatabase()`:
 
 <details><summary>
 Dynamically run a <code>DROP DATABASE</code> operation.
@@ -267,7 +267,7 @@ Some additional parameters via `options`:
 
 </details>
 
-#### `client.hasDatabase()`:
+### `client.hasDatabase()`:
 
 <details><summary>
 Check if a database exists.
@@ -286,7 +286,7 @@ const exists = await client.hasDatabase('database_1');
 
 </details>
 
-#### `client.describeDatabase()`:
+### `client.describeDatabase()`:
 
 <details><summary>
 Get the schema structure for a database.
@@ -307,7 +307,7 @@ console.log(schema.tables);
 
 </details>
 
-#### `client.databases()`:
+### `client.databases()`:
 
 <details><summary>
 Get a list of available databases.
@@ -326,7 +326,7 @@ console.log(databases); // ['public', 'database_1', ...]
 
 </details>
 
-#### `client.database()`:
+### `client.database()`:
 
 <details><summary>
 Obtain a <code>Database</code> instance.
@@ -347,7 +347,7 @@ const database = client.database('database_1');
 
 ------------
 
-### The `Database` API
+## The `Database` API
 
 *Database* is the API for database-level operations. This object is obtained via [`client.database()`](#clientdatabase)
 
@@ -365,7 +365,7 @@ const database = client.database('database_1');
 
 </details>
 
-#### `database.name`:
+### `database.name`:
 
 <details><summary>
 The name associated with the <i>Database</i> instance.
@@ -380,7 +380,7 @@ console.log(database.name); // test_db
 
 </details>
 
-#### `database.createTable()`:
+### `database.createTable()`:
 
 <details><summary>
 Dynamically run a <code>CREATE TABLE</code> operation.
@@ -417,7 +417,7 @@ Some additional parameters via `options`:
 
 </details>
 
-#### `database.alterTable()`:
+### `database.alterTable()`:
 
 <details><summary>
 Dynamically run an <code>ALTER TABLE</code> operation.
@@ -442,7 +442,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `database.dropTable()`:
+### `database.dropTable()`:
 
 <details><summary>
 Dynamically run a <code>DROP TABLE</code> operation.
@@ -476,7 +476,7 @@ Some additional parameters via `options`:
 
 </details>
 
-#### `database.hasTable()`:
+### `database.hasTable()`:
 
 <details><summary>
 Check if a table exists.
@@ -495,7 +495,7 @@ const exists = await database.hasTable('table_1');
 
 </details>
 
-#### `database.describeTable()`:
+### `database.describeTable()`:
 
 <details><summary>
 Get the schema structure for a table.
@@ -516,7 +516,7 @@ console.log(schema.columns);
 
 </details>
 
-#### `database.tables()`:
+### `database.tables()`:
 
 <details><summary>
 Get a list of available tables.
@@ -535,7 +535,7 @@ console.log(tables); // ['table_1', 'table_2', ...]
 
 </details>
 
-#### `database.table()`:
+### `database.table()`:
 
 <details><summary>
 Obtain a <code>Table</code> instance.
@@ -554,7 +554,7 @@ const table = database.table('table_1');
 
 </details>
 
-#### `database.savepoint()`:
+### `database.savepoint()`:
 
 <details><summary>
 Obtain the next available <i>savepoint</i> for given database.
@@ -589,7 +589,7 @@ Some additional parameters via `options`:
 
 ------------
 
-### The `Table` API
+## The `Table` API
 
 *Table* is the API for table-level operations. This object is obtained via [`database.table()`](#databasetable)
 
@@ -605,7 +605,7 @@ Some additional parameters via `options`:
 
 </details>
 
-#### `table.name`:
+### `table.name`:
 
 <details><summary>
 The name associated with the <i>Table</i> instance.
@@ -620,7 +620,7 @@ console.log(table.name); // table_1
 
 </details>
 
-#### `table.count()`:
+### `table.count()`:
 
 <details><summary>
 Count total entries in table.
@@ -644,7 +644,7 @@ const rowCount = await table.count('column_1');
 
 </details>
 
-#### `table.select()`:
+### `table.select()`:
 
 <details><summary>
 Dynamically run a <code>SELECT</code> query.
@@ -681,7 +681,7 @@ const result = await table.select({ first_name: 'John', last_name: 'Doe' });
 
 </details>
 
-#### `table.insert()`:
+### `table.insert()`:
 
 <details><summary>
 Dynamically run an <code>INSERT</code> operation. (With automatic parameter binding.)
@@ -726,7 +726,7 @@ const insertedRows = await table.insert({ first_name: 'John', last_name: 'Doe', 
 
 </details>
 
-#### `table.upsert()`:
+### `table.upsert()`:
 
 <details><summary>
 Dynamically run an <code>UPSERT</code> operation. (With automatic parameter binding.)
@@ -747,7 +747,7 @@ An `UPSERT` operation is an `INSERT` operation that automatically converts to an
 
 </details>
 
-#### `table.update()`:
+### `table.update()`:
 
 <details><summary>
 Dynamically run an <code>UPDATE</code> operation. (With automatic parameter binding.)
@@ -778,7 +778,7 @@ await table.update(true, { updated_at: new Date });
 ```
 </details>
 
-#### `table.delete()`:
+### `table.delete()`:
 
 <details><summary>
 Dynamically run a <code>DELETE</code> operation. (With automatic parameter binding.)
@@ -810,7 +810,7 @@ await table.delete(true);
 
 ------------
 
-### The `Savepoint` API
+## The `Savepoint` API
 
 *Savepoint* is an object representation of a database's savepoint. This object is obtained either via [`database.savepoint()`](#databasesavepoint) or via a `CREATE`, `ALTER`, or `DROP` operation.
 
@@ -833,7 +833,7 @@ await table.delete(true);
 
 </details>
 
-#### `savepoint.id`:
+### `savepoint.id`:
 
 <details><summary>
 The UUID associated with the savepoint.
@@ -848,7 +848,7 @@ console.log(savepoint.id); // f740d66a-df5f-4a34-a281-8ef3ba6fe754
 
 </details>
 
-#### `savepoint.databaseTag`:
+### `savepoint.databaseTag`:
 
 <details><summary>
 The subject database's generic identifier that transcends name changes.
@@ -877,7 +877,7 @@ console.log(savepoint.databaseTag); // db:18m6z
 
 </details>
 
-#### `savepoint.versionTag`:
+### `savepoint.versionTag`:
 
 <details><summary>
 The savepoint's version tag.
@@ -914,7 +914,7 @@ console.log(savepoint.versionTag); // 2
 
 </details>
 
-#### `savepoint.versionMax`:
+### `savepoint.versionMax`:
 
 <details><summary>
 The database's peak version regardless of its current rollback level.
@@ -940,7 +940,7 @@ console.log(savepoint.versionMax); // 2
 
 </details>
 
-#### `savepoint.cursor`:
+### `savepoint.cursor`:
 
 <details><summary>
 The savepoint's current level in the database's list of available savepoints.
@@ -955,7 +955,7 @@ console.log(savepoint.cursor); // 1/2
 
 </details>
 
-#### `savepoint.description`:
+### `savepoint.description`:
 
 <details><summary>
 The description for the changes associated with the savepoint.
@@ -978,7 +978,7 @@ console.log(savepoint.description); // Create test_tbl2
 
 </details>
 
-#### `savepoint.savepointDate`:
+### `savepoint.savepointDate`:
 
 <details><summary>
 The savepoint's creation date.
@@ -993,7 +993,7 @@ console.log(savepoint.savepointDate); // 2024-07-20T15:31:06.096Z
 
 </details>
 
-#### `savepoint.rollbackDate`:
+### `savepoint.rollbackDate`:
 
 <details><summary>
 The savepoint's rollback date.
@@ -1022,7 +1022,7 @@ console.log(savepoint.rollbackDate); // 2024-07-20T15:31:06.096Z
 
 </details>
 
-#### `savepoint.rollbackEffect`:
+### `savepoint.rollbackEffect`:
 
 <details><summary>
 A single-word summary of the effect that rolling back to this savepoint will have on subject DB.
@@ -1090,7 +1090,7 @@ console.log(savepoint.rollbackEffect); // ALTER
 
 </details>
 
-#### `savepoint.rollbackQuery`:
+### `savepoint.rollbackQuery`:
 
 <details><summary>
 A query preview of the rollback.
@@ -1114,7 +1114,7 @@ console.log(savepoint.rollbackQuery.toString()); // DROP SCHEMA test_db CASCADE
 
 </details>
 
-#### `savepoint.isNextPointInTime()`:
+### `savepoint.isNextPointInTime()`:
 
 <details><summary>
 Check if the savepoint is the next actual <i>point in time</i> for the database.
@@ -1157,7 +1157,7 @@ console.log(await dbCreationSavepoint.isNextPointInTime()); // true
 
 </details>
 
-#### `savepoint.rollback()`:
+### `savepoint.rollback()`:
 
 <details><summary>
 Rollback all changes associated with given savepoint.
@@ -1189,7 +1189,7 @@ await savepoint.rollback();
 
 </details>
 
-#### `savepoint.toJson()`:
+### `savepoint.toJson()`:
 
 <details><summary>
 Get a plain object representation of the savepoint.
@@ -1208,7 +1208,7 @@ console.log(savepoint.toJson());
 
 </details>
 
-#### `savepoint.schema()`:
+### `savepoint.schema()`:
 
 <details><summary>
 Get the subject DB's schema snapshot at this point in time.
@@ -1238,7 +1238,7 @@ await savepoint.schema();
 
 </details>
 
-#### `savepoint.name()`:
+### `savepoint.name()`:
 
 <details><summary>
 Get the subject database's name.
@@ -1264,7 +1264,7 @@ console.log(savepoint.name(true)); // test_db
 
 ------------
 
-### The `DatabaseSchemaAPI` API
+## The `DatabaseSchemaAPI` API
 
 *DatabaseSchemaAPI* is the programmatic interface to `DatabaseSchemaSpec` *(in [schema.json](#schemajson))*. This object is obtained via [`client.alterDatabase()`](#clientalterdatabase)'s callback function.
 
@@ -1284,7 +1284,7 @@ console.log(savepoint.name(true)); // test_db
 
 </details>
 
-#### `databaseSchemaApi.name()`:
+### `databaseSchemaApi.name()`:
 
 <details><summary>
 Set or get the database name. <i>(Overrides <code><a href="#abstractschemaapiname">abstractSchemaApi.name()</a></code>.)</i>
@@ -1310,7 +1310,7 @@ const savepoint = await client.alterDatabase('database_1', databaseSchemaApi => 
 
 </details>
 
-#### `databaseSchemaApi.table()`:
+### `databaseSchemaApi.table()`:
 
 <details><summary>
 Add a table to the database or get an existing one.
@@ -1339,7 +1339,7 @@ const savepoint = await client.alterDatabase('database_1', databaseSchemaApi => 
 
 ------------
 
-### The `TableSchemaAPI` API
+## The `TableSchemaAPI` API
 
 *TableSchemaAPI* is the programmatic interface to `TableSchemaSpec` *(in [schema.json](#schemajson))*. This object is obtained via [`databaseSchemaApi.table()`](#databaseschemaapitable) and [`database.alterTable()`](#databasealtertable)'s callback function.
 
@@ -1362,7 +1362,7 @@ const savepoint = await client.alterDatabase('database_1', databaseSchemaApi => 
 
 </details>
 
-#### `tableSchemaApi.name()`:
+### `tableSchemaApi.name()`:
 
 <details><summary>
 Set or get the table name. <i>(Overrides <code><a href="#abstractschemaapiname">abstractSchemaApi.name()</a></code>.)</i>
@@ -1404,7 +1404,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `tableSchemaApi.column()`:
+### `tableSchemaApi.column()`:
 
 <details><summary>
 Add a column to the table or get an existing one.
@@ -1431,7 +1431,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `tableSchemaApi.primaryKey()`:
+### `tableSchemaApi.primaryKey()`:
 
 <details><summary>
 Add a Primary Key constraint to the table or get the existing one. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS">PRIMARY KEY</a></code> constraint.)</i>
@@ -1456,7 +1456,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `tableSchemaApi.constraint()`:
+### `tableSchemaApi.constraint()`:
 
 <details><summary>
 Add a Primary Key, Foreign Key, Unique Key, or Check constraint to the table or get an existing one. (Provides a unified way to set/get table constraints.)
@@ -1496,7 +1496,7 @@ console.log(constraint.name()); // auto_name_25kjd
 
 </details>
 
-#### `tableSchemaApi.index()`:
+### `tableSchemaApi.index()`:
 
 <details><summary>
 Add a Fulltext or Spartial Index to the table or get an existing one.
@@ -1538,7 +1538,7 @@ console.log(index.name()); // auto_name_4gkbc
 
 ------------
 
-### Table Constraint Schema APIs
+## Table Constraint Schema APIs
 
 The getter/setter APIs to the various table-level constraints.
 
@@ -1588,7 +1588,7 @@ interface TableCheckConstraintSchemaAPI extends CheckConstraintSchemaAPI {
 
 ------------
 
-### The `ColumnSchemaAPI` API
+## The `ColumnSchemaAPI` API
 
 *ColumnSchemaAPI* is the programmatic interface to `ColumnSchemaSpec` *(in [schema.json](#schemajson))*. This object is obtained via [`tableSchemaApi.column()`](#tableschemaapicolumn).
 
@@ -1620,7 +1620,7 @@ interface TableCheckConstraintSchemaAPI extends CheckConstraintSchemaAPI {
 
 </details>
 
-#### `columnSchemaApi.type()`:
+### `columnSchemaApi.type()`:
 
 <details><summary>
 Set the column type or get the current value.
@@ -1648,7 +1648,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.primaryKey()`:
+### `columnSchemaApi.primaryKey()`:
 
 <details><summary>
 Designate the column as Primary Key for the table or get the column's current <code>PRIMARY_KEY</code> instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS">PRIMARY KEY</a></code> constraint.)</i>
@@ -1680,7 +1680,7 @@ console.log(tableSchemaApi.column('column_1').primaryKey().name()); // auto_name
 
 </details>
 
-#### `columnSchemaApi.foreignKey()`:
+### `columnSchemaApi.foreignKey()`:
 
 <details><summary>
 Add the <code>FOREIGN_KEY</code> constraint type to the column or get the column's current <code>FOREIGN_KEY</code> instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK">FOREIGN KEY</a></code> constraint.)</i>
@@ -1716,7 +1716,7 @@ console.log(tableSchemaApi.column('column_1').foreignKey().name()); // auto_name
 
 </details>
 
-#### `columnSchemaApi.uniqueKey()`:
+### `columnSchemaApi.uniqueKey()`:
 
 <details><summary>
 Add the <code>UNIQUE_KEY</code> constraint type to the column or get the column's current <code>UNIQUE_KEY</code> instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS">UNIQUE</a></code> constraint.)</i>
@@ -1748,7 +1748,7 @@ console.log(tableSchemaApi.column('column_1').uniqueKey().name()); // auto_name_
 
 </details>
 
-#### `columnSchemaApi.check()`:
+### `columnSchemaApi.check()`:
 
 <details><summary>
 Add the <code>CHECK</code> constraint type to the column or get the column's current <code>CHECK</code> constraint instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html">CHECK</a></code> constraint.)</i>
@@ -1780,7 +1780,7 @@ console.log(tableSchemaApi.column('column_1').check().name()); // auto_name_25kj
 
 </details>
 
-#### `columnSchemaApi.default()`:
+### `columnSchemaApi.default()`:
 
 <details><summary>
 Add the <code>DEFAULT</code> constraint type to the column or get the column's current <code>DEFAULT</code> constraint instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-default.html">DEFAULT</a></code> constraint.)</i>
@@ -1805,7 +1805,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.expression()`:
+### `columnSchemaApi.expression()`:
 
 <details><summary>
 Add the <code>EXPRESSION</code> constraint type to the column or get the column's current <code>EXPRESSION</code> instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-generated-columns.html">GENERATED COLUMN</a></code> type.)</i>
@@ -1830,7 +1830,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.identity()`:
+### `columnSchemaApi.identity()`:
 
 <details><summary>
 Add the <code>IDENTITY</code> constraint type to the column or get the column's current <code>IDENTITY</code> constraint instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/17/ddl-identity-columns.html">IDENTITY COLUMN</a></code> type.)</i>
@@ -1855,7 +1855,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.notNull()`:
+### `columnSchemaApi.notNull()`:
 
 <details><summary>
 Add the <code>NOT_NULL</code> constraint type to the column or get the column's current <code>NOT_NULL</code> constraint instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL">NOT NULL</a></code> constraint.)</i>
@@ -1880,7 +1880,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.null()`:
+### `columnSchemaApi.null()`:
 
 <details><summary>
 Add the <code>NULL</code> constraint type to the column or get the column's current <code>NULL</code> constraint instance. <i>(Translates to the SQL <code><a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-NOT-NULL">NULL</a></code> constraint.)</i>
@@ -1905,7 +1905,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.autoIncrement()`:
+### `columnSchemaApi.autoIncrement()`:
 
 <details><summary>
 Add the <code>AUTO_INCREMENT</code> constraint type to the column or get the column's current <code>AUTO_INCREMENT</code> constraint instance. <i>(Translates to the MySQL-specific <code><a href="https://dev.mysql.com/doc/refman/8.4/en/example-auto-increment.html">AUTO_INCREMENT</a></code> constraint.)</i>
@@ -1930,7 +1930,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaAPI => {
 
 </details>
 
-#### `columnSchemaApi.onUpdate()`:
+### `columnSchemaApi.onUpdate()`:
 
 <details><summary>
 Add the <code>ON_UPDATE</code> clause to the column or get the column's current <code>ON_UPDATE</code> constraint instance. <i>(Translates to the MySQL-specific <code><a href="https://dev.mysql.com/doc/refman/8.4/en/timestamp-initialization.html">ON UPDATE</a></code> clause for timestamp/datetime columns.)</i>
@@ -1955,7 +1955,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `columnSchemaApi.constraint()`:
+### `columnSchemaApi.constraint()`:
 
 <details><summary>
 Add a Primary Key, Foreign Key, Unique Key, Check, or other constraint, to the column or get an existing one. (Provides a unified way to set/get column constraints.)
@@ -1987,7 +1987,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 ------------
 
-### Column Constraint Schema APIs
+## Column Constraint Schema APIs
 
 The getter/setter APIs to the various column-level constraints.
 
@@ -2075,7 +2075,7 @@ interface OnUpdateClauseSchemaAPI extends AbstractSchemaAPI {
 
 ------------
 
-### The `AbstractSchemaAPI` API
+## The `AbstractSchemaAPI` API
 
 *AbstractSchema* is a base class inheritted by all Schema APIs - e.g. [`DatabaseSchemaAPI`](#the-databaseschemaapi-api), [`TableSchemaAPI`](#the-tableschemaapi-api), [`ColumnSchemaAPI`](#the-columnschemaapi-api).
 
@@ -2089,7 +2089,7 @@ interface OnUpdateClauseSchemaAPI extends AbstractSchemaAPI {
 
 </details>
 
-#### `abstractSchemaApi.name()`:
+### `abstractSchemaApi.name()`:
 
 <details><summary>
 Set or get the name the schema instance.
@@ -2115,7 +2115,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `abstractSchemaApi.toJson()`:
+### `abstractSchemaApi.toJson()`:
 
 <details><summary>
 Render the Schema instance to a JSON object.
@@ -2141,7 +2141,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `abstractSchemaApi.toString()`:
+### `abstractSchemaApi.toString()`:
 
 <details><summary>
 Render the Schema instance to SQL.
@@ -2167,7 +2167,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `abstractSchemaApi.keep()`:
+### `abstractSchemaApi.keep()`:
 
 <details><summary>
 Specify whether to keep or drop the schema instance, or get the current <i>keep</i> status.
@@ -2190,7 +2190,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-#### `abstractSchemaApi.drop()`:
+### `abstractSchemaApi.drop()`:
 
 <details><summary>
 Set the schema instance to the <code>keep === false</code> state.
@@ -2211,3 +2211,5 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 ```
 
 </details>
+
+------------
