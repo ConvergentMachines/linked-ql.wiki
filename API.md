@@ -812,7 +812,7 @@ await table.delete(true);
 
 ## The `Savepoint` API
 
-*Savepoint* is an object representation of a database's savepoint. This object is obtained either via [`database.savepoint()`](#databasesavepoint) or via a `CREATE`, `ALTER`, or `DROP` operation.
+*Savepoint* is the object representation of a database's savepoint. This object is obtained either via [`database.savepoint()`](#databasesavepoint) or via a `CREATE`, `ALTER`, or `DROP` operation.
 
 <details><summary>See content</summary>
 
