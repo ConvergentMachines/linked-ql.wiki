@@ -624,14 +624,15 @@ console.log(table.name); // table_1
 
 <details><summary>
 Count total entries in table.
-<pre><code>table.count(expr?: string | Function = *): Promise&lt;number&gt;</code></pre></summary>
+<pre><code>table.count(): Promise&lt;number&gt;</code></pre></summary>
 
 ⚙️ Spec:
 
-+ `expr` (string | Function = *, *optional*): a string denoting column name, or a function that recieves a *Field* object with which to build an expression. Defaults to `*`.
 + Return value: number.
 
 ⚽️ Usage:
+
+Same signature as `table.select()` but for performing a *count* query.
 
 ```js
 const rowCount = await table.count();
@@ -639,7 +640,17 @@ const rowCount = await table.count();
 
 ```js
 // Number of rows where column_1 isn't null
-const rowCount = await table.count('column_1');
+const rowCount = await table.count(['column_1']);
+```
+
+```js
+// Number of rows where column_1 isn't null and the extra conditions are also satisfied
+const rowCount = await table.count(['column_1'], { where: { col1: 'val1' } });
+```
+
+```js
+// Number of rows where conditions are satisfied
+const rowCount = await table.count({ where: { col1: 'val1' } });
 ```
 
 </details>
@@ -648,14 +659,16 @@ const rowCount = await table.count('column_1');
 
 <details><summary>
 Dynamically run a <code>SELECT</code> query.
-<pre><code>table.select(fields?: (string | Function)[] = *, where?: number | object | Function | true): Promise&lt;Array&lt;object&gt;&gt;</code></pre>
-<pre><code>table.select(where?: number | object | Function): Promise&lt;Array&lt;object&gt;&gt;</code></pre></summary>
+<pre><code>table.select(fields?: (string | Function)[] = *, modifiers?: object | Function | number | true): Promise&lt;Array&lt;object&gt; | object&gt;</code></pre>
+<pre><code>table.select(modifiers?: object | Function | number | true): Promise&lt;Array&lt;object&gt; | object&gt;</code></pre></summary>
 
 ⚙️ Spec:
 
-+ `fields` ((string | Function)[] = *, *optional*): an array of fields to select. (A field being either a column name string, or a function that recieves a *Field* object with which to build an expression.)
-+ `where` (number | object | Function | true, *optional*): a number targeting the primary key value of the target row, or an object specifying some column name/column value conditions, or a function that recieves an *Assertion* object with which to build the conditions, or the value `true` denoting all records. Defaults to `true`.
-+ Return value: an array (the result set).
++ `fields` ((string | Function)[] = *, *optional*): an array of fields to select. (A field being either a column name string, or a function that recieves a new *Field* builder with which to build an expression.)
++ `modifiers` (object | Function | number | true, *optional*): additional query modifiers. If a number, then the query's LIMIT clause implied. If a function, then a callback function implied to recieve the underlying query builder. If an object, then an object with any of the following properties:
+    `where` (string | number | object | Function, *optional*): the query's WHERE clause. If a string or number, a condition over primary key column implied. (With the primary key column name automatically figured.) If an object, an object of column name/column value conditions implied. If a function, a callback function implied to recieve the underlying *Condition* builder. If the value `true`, all records implied. Defaults to `true`.
+    `limit` (number, *optional*): the query's LIMIT clause.
++ Return value: an array (the result set) for a multi-row SELECT operation (where `modifiers.where` isn't string or number), but an object for a single-row SELECT operation (where `modifiers.where` is string or number).
 
 ⚽️ Usage:
 
@@ -665,18 +678,23 @@ const result = await table.select();
 ```
 
 ```js
-// Select specified fields from the record having primary key value of 4
+// Select specified fields and limit to 4 records
 const result = await table.select(['first_name', 'last_name', 'email'], 4);
 ```
 
 ```js
-// Select record by primary key value, ommiting fields (implying all fields)
+// Select first 4 records, ommiting fields (implying all fields)
 const result = await table.select(4);
 ```
 
 ```js
-// Select record by some column name/column value conditions, ommiting fields (implying all fields)
-const result = await table.select({ first_name: 'John', last_name: 'Doe' });
+// Select record with primary key of 1. (This time returning single result object.)
+const result = await table.select({ where: 1 });
+```
+
+```js
+// Select record by some column name/column value conditions
+const result = await table.select({ where: { first_name: 'John', last_name: 'Doe' } });
 ```
 
 </details>
@@ -685,16 +703,17 @@ const result = await table.select({ first_name: 'John', last_name: 'Doe' });
 
 <details><summary>
 Dynamically run an <code>INSERT</code> operation. (With automatic parameter binding.)
-<pre><code>table.insert(payload: object | object[], returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | number&gt;</code></pre>
-<pre><code>table.insert(columns: string[], values: any[][], returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | number&gt;</code></pre></summary>
+<pre><code>table.insert(payload: object | object[], modifiers?: object | Function): Promise&lt;Array&lt;object&gt; | object | number&gt;</code></pre>
+<pre><code>table.insert(columns: string[], values: any[][], modifiers?: object | Function): Promise&lt;Array&lt;object&gt; | object | number&gt;</code></pre></summary>
 
 ⚙️ Spec:
 
 + `payload` (object | object[]): an object denoting a single entry, or an array of said objects denoting multiple entries. (An entry having the general form: `{ [key: string]: string | number | boolean | null | Date | object | any[] }` where arrays and objects as values are automatically JSON-stringified.)
 + `columns` (string[]): just column names (as against the key/value `payload` in the first call pattern).
 + `values` (any[][]): a two-dimensional array of just values (as against the key/value `payload` in the first call pattern), denoting multiple entries.
-+ `returnList` (((string | Function)[] | false), *optional*): a list of fields, corresponding to a [select list](#tableselect), specifying data to be returned from the just inserted row. (Equivalent to Postgres' [RETURNING clause](https://www.postgresql.org/docs/current/dml-returning.html), but supported for other DB kinds in Linked QL.)
-+ Return value: a number indicating number of rows processed by the query, or where `returnList` was provided, an array of the processed row(s).
++ `modifiers` (object | Function, *optional*): additional modifiers for the query. If a function, then a callback function implied to recieve the underlying query builder. If an object, then an object with any of the following properties:
+    + `returning` ((string | Function)[], *optional*): a list of fields, corresponding to a [select list](#tableselect), specifying values to be returned from the just inserted row. (Equivalent to Postgres' [RETURNING clause](https://www.postgresql.org/docs/current/dml-returning.html), but supported for other DB kinds in Linked QL.)
++ Return value: where no `modifiers.returning` is specified, a number indicating number of rows processed by the query, otherwise an array (the result set) for a multi-row INSERT operation (where `payload` isn't an object), but an object for a single-row INSERT operation (where `payload` is an object is specified).
 
 ⚽️ Usage:
 
@@ -720,8 +739,8 @@ await table.insert(['first_name', 'last_name', 'email'], [
 ```
 
 ```js
-// Insert single entry, obtaining inserted rows - which is itself streamlined to just the "id" column
-const insertedRows = await table.insert({ first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}, ['id']);
+// Insert single entry, obtaining inserted row - limited to just the "id" column
+const insertedRows = await table.insert({ first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}, { returning: ['id'] });
 ```
 
 </details>
@@ -730,15 +749,15 @@ const insertedRows = await table.insert({ first_name: 'John', last_name: 'Doe', 
 
 <details><summary>
 Dynamically run an <code>UPSERT</code> operation. (With automatic parameter binding.)
-<pre><code>table.upsert(payload: object | object[], returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | number&gt;</code></pre>
-<pre><code>table.upsert(columns: string[], values: any[][], returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | number&gt;</code></pre></summary>
+<pre><code>table.upsert(payload: object | object[], returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | object | number&gt;</code></pre>
+<pre><code>table.upsert(columns: string[], values: any[][], returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | object | number&gt;</code></pre></summary>
 
 ⚙️ Spec:
 
 + `payload` (object | object[]): as described in [`insert()`](#tableinsert).
 + `columns` (string[]): as described in [`insert()`](#tableinsert).
 + `values` (any[][]): as described in [`insert()`](#tableinsert).
-+ `returnList` ((string | Function)[], *optional*): as described in [`insert()`](#tableinsert).
++ `modifiers` (object | Function, *optional*): as described in [`insert()`](#tableinsert).
 + Return value: as described in [`insert()`](#tableinsert).
 
 ⚽️ Usage:
@@ -751,30 +770,30 @@ An `UPSERT` operation is an `INSERT` operation that automatically converts to an
 
 <details><summary>
 Dynamically run an <code>UPDATE</code> operation. (With automatic parameter binding.)
-<pre><code>table.update(where: number | object | Function | true, payload: object, returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | number&gt;</code></pre></summary>
+<pre><code>table.update(payload: object, modifiers: object | Function | number | true): Promise&lt;Array&lt;object&gt; | object | number&gt;</code></pre></summary>
 
 ⚙️ Spec:
 
-+ `where` (number | object | Function | true): as described in [`select()`](#tableselect).
 + `payload` (object): an object having the general form: `{ [key: string]: string | number | boolean | null | Date | object | any[] }` where arrays and objects as values are automatically JSON-stringified.
-+ `returnList` ((string | Function)[], *optional*): as described in [`insert()`](#tableinsert).
-+ Return value: as described in [`insert()`](#tableinsert).
++ `modifiers` (object | Function | number | true): as described in [`select()`](#tableselect) including any of the following properties:
+    + `returning` ((string | Function)[], *optional*): as described in [`insert()`](#tableinsert)
++ Return value: where `modifiers.returning` clause is specified, a number indicating number of rows processed by the query, otherwise an array (the result set) for a multi-row UPDATE operation (where `modifiers.where` isn't string or number), but an object for a single-row UPDATE operation (where `modifiers.where` is string or number).
 
 ⚽️ Usage:
 
 ```js
 // Update the record having primary key value of 4
-await table.update(4, { first_name: 'John', last_name: 'Doe' });
+await table.update({ first_name: 'John', last_name: 'Doe' }, { where: 4 });
 ```
 
 ```js
 // Update the record having specified email value, obtaining the updated rows
-const updatedRows = await table.update({ email: 'johndoe@example.com' }, { first_name: 'John', last_name: 'Doe' }, ['*']);
+const updatedRows = await table.update({ first_name: 'John', last_name: 'Doe' }, { where: { email: 'johndoe@example.com' }, returning: ['*'] });
 ```
 
 ```js
 // Update all records
-await table.update(true, { updated_at: new Date });
+await table.update({ updated_at: new Date }, { where: true });
 ```
 </details>
 
@@ -782,24 +801,24 @@ await table.update(true, { updated_at: new Date });
 
 <details><summary>
 Dynamically run a <code>DELETE</code> operation. (With automatic parameter binding.)
-<pre><code>table.delete(where: number | object | Function | true, returnList?: (string | Function)[]): Promise&lt;Array&lt;object&gt; | number&gt;</code></pre></summary>
+<pre><code>table.delete(modifiers: object | Function | number | true): Promise&lt;Array&lt;object&gt; | object | number&gt;</code></pre></summary>
 
 ⚙️ Spec:
 
-+ `where` (number | object | Function | true): as described in [`select()`](#tableselect).
-+ `returnList` ((string | Function)[], *optional*): as described in [`insert()`](#tableinsert).
-+ Return value: as described in [`insert()`](#tableinsert).
++ `modifiers` (object | Function | number | true): as described in [`select()`](#tableselect) including any of the following properties:
+    + `returning` ((string | Function)[], *optional*): as described in [`insert()`](#tableinsert)
++ Return value: where `modifiers.returning` clause is specified, a number indicating number of rows processed by the query, otherwise an array (the result set) for a multi-row DELETE operation (where `modifiers.where` isn't string or number), but an object for a single-row DELETE operation (where `modifiers.where` is string or number).
 
 ⚽️ Usage:
 
 ```js
 // Delete the record having primary key value of 4
-await table.delete(4);
+await table.delete({ where: 4 });
 ```
 
 ```js
 // Delete the record having specified email, obtaining the deleted row
-const deletedRow = await table.delete({ email: 'johndoe@example.com' });
+const deletedRow = await table.delete({ where: { email: 'johndoe@example.com' } });
 ```
 
 ```js
@@ -827,7 +846,7 @@ await table.delete(true);
 + [`savepoint.rollbackEffect`](#savepointrollbackoutcome)
 + [`savepoint.isNextPointInTime()`](#savepointisnextpointintime)
 + [`savepoint.rollback()`](#savepointrollback)
-+ [`savepoint.toJson()`](#savepointtojson)
++ [`savepoint.toJSON()`](#savepointtojson)
 + [`savepoint.schema()`](#savepointschema)
 + [`savepoint.name()`](#savepointname)
 
@@ -1189,11 +1208,11 @@ await savepoint.rollback();
 
 </details>
 
-### `savepoint.toJson()`:
+### `savepoint.toJSON()`:
 
 <details><summary>
 Get a plain object representation of the savepoint.
-<pre><code>savepoint.toJson(): object</code></pre></summary>
+<pre><code>savepoint.toJSON(): object</code></pre></summary>
 
 ⚙️ Spec:
 
@@ -1203,7 +1222,7 @@ Get a plain object representation of the savepoint.
 
 ```js
 const savepoint = await client.createDatabase('test_db', { descripton: 'Create db' });
-console.log(savepoint.toJson());
+console.log(savepoint.toJSON());
 ```
 
 </details>
@@ -1277,7 +1296,7 @@ console.log(savepoint.name(true)); // test_db
 
     *Inherited:*
 
-+ [`abstractSchemaApi.toJson()`](#abstractschemaapitojson)
++ [`abstractSchemaApi.toJSON()`](#abstractschemaapitojson)
 + [`abstractSchemaApi.toString()`](#abstractschemaapitostring)
 + [`abstractSchemaApi.keep()`](#abstractschemaapikeep)
 + [`abstractSchemaApi.drop()`](#abstractschemaapidrop)
@@ -1302,7 +1321,7 @@ Rename the database:
 ```js
 const savepoint = await client.alterDatabase('database_1', databaseSchemaApi => {
     // Inspect existing name
-    console.log(databaseSchemaApi.name().toJson()); // database_1
+    console.log(databaseSchemaApi.name().toJSON()); // database_1
     // Rename
     databaseSchemaApi.name('new_database_1');
 }, { description: 'Renaming for testing purposes' });
@@ -1355,7 +1374,7 @@ const savepoint = await client.alterDatabase('database_1', databaseSchemaApi => 
 
     *Inherited:*
 
-+ [`abstractSchemaApi.toJson()`](#abstractschemaapitojson)
++ [`abstractSchemaApi.toJSON()`](#abstractschemaapitojson)
 + [`abstractSchemaApi.toString()`](#abstractschemaapitostring)
 + [`abstractSchemaApi.keep()`](#abstractschemaapikeep)
 + [`abstractSchemaApi.drop()`](#abstractschemaapidrop)
@@ -1380,7 +1399,7 @@ Rename the table:
 ```js
 const savepoint = await database.alterTable('table_1', tableSchemaApi => {
     // Inspect existing name
-    console.log(tableSchemaApi.name().toJson()); // table_1
+    console.log(tableSchemaApi.name().toJSON()); // table_1
     // Rename
     tableSchemaApi.name('new_table_1');
 }, { description: 'Renaming for testing purposes' });
@@ -1613,7 +1632,7 @@ interface TableCheckConstraintSchemaAPI extends CheckConstraintSchemaAPI {
     *Inherited:*
 
 + [`abstractSchemaApi.name()`](#abstractschemaapiname)
-+ [`abstractSchemaApi.toJson()`](#abstractschemaapitojson)
++ [`abstractSchemaApi.toJSON()`](#abstractschemaapitojson)
 + [`abstractSchemaApi.toString()`](#abstractschemaapitostring)
 + [`abstractSchemaApi.keep()`](#abstractschemaapikeep)
 + [`abstractSchemaApi.drop()`](#abstractschemaapidrop)
@@ -1640,7 +1659,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
     // New type
     tableSchemaApi.column('column_1').type(['varchar', 255]);
     // Current type as JSON
-    console.log(tableSchemaApi.column('column_1').type().toJson()); // ['varchar', 255]
+    console.log(tableSchemaApi.column('column_1').type().toJSON()); // ['varchar', 255]
     // Current type as SQL
     console.log(tableSchemaApi.column('column_1').type().toString()); // varchar(255)
 }, { description: 'Altering for testing purposes' });
@@ -2082,7 +2101,7 @@ interface OnUpdateClauseSchemaAPI extends AbstractSchemaAPI {
 <details><summary>See content</summary>
 
 + [`abstractSchemaApi.name()`](#abstractschemaapiname)
-+ [`abstractSchemaApi.toJson()`](#abstractschemaapitojson)
++ [`abstractSchemaApi.toJSON()`](#abstractschemaapitojson)
 + [`abstractSchemaApi.toString()`](#abstractschemaapitostring)
 + [`abstractSchemaApi.keep()`](#abstractschemaapikeep)
 + [`abstractSchemaApi.drop()`](#abstractschemaapidrop)
@@ -2115,11 +2134,11 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
 
 </details>
 
-### `abstractSchemaApi.toJson()`:
+### `abstractSchemaApi.toJSON()`:
 
 <details><summary>
 Render the Schema instance to a JSON object.
-<pre><code>instance.toJson(): object</code></pre></summary>
+<pre><code>instance.toJSON(): object</code></pre></summary>
 
 ⚙️ Spec:
 
@@ -2135,7 +2154,7 @@ const savepoint = await database.alterTable('table_1', tableSchemaApi => {
     tableSchemaApi.column('column_2'); // Drop index_2
 
     // Now inspect what you've done so far
-    console.log(tableSchemaApi.toJson());
+    console.log(tableSchemaApi.toJSON());
 });
 ```
 
