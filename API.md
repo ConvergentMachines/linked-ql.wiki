@@ -666,8 +666,8 @@ Dynamically run a <code>SELECT</code> query.
 
 + `fields` ((string | Function)[] = *, *optional*): an array of fields to select. (A field being either a column name string, or a function that recieves a new *Field* builder with which to build an expression.)
 + `modifiers` (object | Function | number | true, *optional*): additional query modifiers. If a number, then the query's LIMIT clause implied. If a function, then a callback function implied to recieve the underlying query builder. If an object, then an object with any of the following properties:
-    `where` (string | number | object | Function, *optional*): the query's WHERE clause. If a string or number, a condition over primary key column implied. (With the primary key column name automatically figured.) If an object, an object of column name/column value conditions implied. If a function, a callback function implied to recieve the underlying *Condition* builder. If the value `true`, all records implied. Defaults to `true`.
-    `limit` (number, *optional*): the query's LIMIT clause.
+    + `where` (string | number | object | Function, *optional*): the query's WHERE clause. If a string or number, a condition over primary key column implied. (With the primary key column name automatically figured.) If an object, an object of column name/column value conditions implied. If a function, a callback function implied to recieve the underlying *Condition* builder. If the value `true`, all records implied. Defaults to `true`.
+    + `limit` (number, *optional*): the query's LIMIT clause.
 + Return value: an array (the result set) for a multi-row SELECT operation (where `modifiers.where` isn't string or number), but an object for a single-row SELECT operation (where `modifiers.where` is string or number).
 
 ⚽️ Usage:
