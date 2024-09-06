@@ -8,13 +8,13 @@ Linked QL migrations are a **small** addition to Linked QL. And it comes ready-t
 The `linkedql` command comes as part of your local Linked QL installation and not as a global package, and that means you'll need the `npx` prefix to run the commands below. E.g.
 
 ```cmd
-npx linkedql migrate
+npx linkedql commit
 ```
 
 On each command, you can use the `--dir` flag to point Linked QL to your "database" directory (where you have your `schema.json` and `driver.js` files), that's if you have chosen a different location other than `./database`:
 
 ```cmd
-npx linkedql migrate --dir="./src/database-stuff"
+npx linkedql commit --dir="./src/database-stuff"
 ```
 
 *(Relative paths will resolve against your current working directory (CWD).)*
@@ -22,41 +22,44 @@ npx linkedql migrate --dir="./src/database-stuff"
 To run a command for a specific database out of your list of databases, use the `--db` flag:
 
 ```cmd
-npx linkedql migrate --db=database_1
+npx linkedql commit --db=database_1
 ```
 
 To turn off prompts and get Linked QL to just take the "sensible-default" action, use the flag `--auto`:
 
 ```cmd
-npx linkedql migrate --auto
+npx linkedql commit --auto
 ```
+
+> Note that as of `@linked-db/linked-ql@0.11.0`, the following commands `forget`, `leaderboard`, `migr
+ate` have been depreciated in favour of `clear-histories`, `state`, `commit` respectively, and a new command `generate` introduced.
 
 ## Commands
 
-### `linkedql migrate`
+### `linkedql commit`
 
-*Interactively run new migrations.* Linked QL looks through your local schema and compares with your active DB structure to see what's new. It works interactively by default and you're able to preview each SQL query to be run.
+*Interactively commit your schema changes against your DB.* Linked QL looks through your local schema and compares with your active DB structure to see what's new. It works interactively by default and you're able to preview each SQL query to be run.
 
 <details><summary>🐹 Usage:</summary>
 
 ```cmd
-npx linkedql migrate
+npx linkedql commit
 ```
 
 ```cmd
-npx linkedql migrate --db=database_1
+npx linkedql commit --db=database_1
 ```
 
 Use the `--desc` flag to provide the description for your new changes:
 
 ```cmd
-npx linkedql migrate --desc="Initial DB creation"
+npx linkedql commit --desc="Initial DB creation"
 ```
 
 Use the flag `--quiet` to turn off SQL previews:
 
 ```cmd
-npx linkedql migrate --quiet
+npx linkedql commit --quiet
 ```
 
 </details>
@@ -89,24 +92,24 @@ npx linkedql migrate --quiet
 
 </details>
 
-### `linkedql leaderboard`
+### `linkedql state`
 
-*View the latest savepoint at each database.* Linked QL displays details about the next savepoint at each database.
+*View the state of each database.* Linked QL displays details about the latest savepoint at each database.
 
 <details><summary>🐹 Usage:</summary>
 
 ```cmd
-npx linkedql leaderboard
+npx linkedql state
 ```
 
 ```cmd
-npx linkedql leaderboard --db=database_1
+npx linkedql state --db=database_1
 ```
 
 Use the flag `--direction` to specify either a "back in time" lookup (the default) or "forward in time" lookup if already at a certain rollback state:
 
 ```cmd
-npx linkedql leaderboard --direction=forward
+npx linkedql state --direction=forward
 ```
 
 </details>
@@ -127,18 +130,34 @@ npx linkedql refresh --db=database_1
 
 </details>
 
-### `linkedql forget`
+### `linkedql generate`
+
+*Same as `linkedql generate`*, except that it will also eagerly generate the schema for an explicitly-named DB that has not been managed by Linked QL.
+
+<details><summary>🐹 Usage:</summary>
+
+```cmd
+npx linkedql generate
+```
+
+```cmd
+npx linkedql generate --db=database_1
+```
+
+</details>
+
+### `linkedql clear-histories`
 
 *Permanently erase savepoint histories.* Linked QL deletes the savepoint history of all databases, or a specific database from the `--db` flag. This is irreversible.
 
 <details><summary>🐹 Usage:</summary>
 
 ```cmd
-npx linkedql forget
+npx linkedql clear-histories
 ```
 
 ```cmd
-npx linkedql forget --db=database_1
+npx linkedql clear-histories --db=database_1
 ```
 
 </details>
