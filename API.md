@@ -80,9 +80,10 @@ Click on a definition to expand.
 + [`client.alterDatabase()`](#clientalterdatabase)
 + [`client.dropDatabase()`](#clientdropdatabase)
 + [`client.hasDatabase()`](#clienthasdatabase)
-+ [`client.describeDatabase()`](#clientdescribedatabase)
 + [`client.databases()`](#clientdatabases)
 + [`client.database()`](#clientdatabase)
++ [`client.savepoints()`](#clientsavepoints)
++ [`client.schemas()`](#clientschemas)
 
 </details>
 
@@ -286,27 +287,6 @@ const exists = await client.hasDatabase('database_1');
 
 </details>
 
-### `client.describeDatabase()`:
-
-<details><summary>
-Get the schema structure for a database.
-<pre><code>client.describeDatabase(databaseName: string): Promise&lt;DatabaseSchemaSpec&gt;</code></pre></summary>
-
-⚙️ Spec:
-
-+ `databaseName` (string): the database name.
-+ Return value: an object corresponding to [`DatabaseSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson); the requested schema.
-
-⚽️ Usage:
-
-```js
-const schema = await client.describeDatabase('database_1');
-console.log(schema.name);
-console.log(schema.tables);
-```
-
-</details>
-
 ### `client.databases()`:
 
 <details><summary>
@@ -358,10 +338,10 @@ const database = client.database('database_1');
 + [`database.alterTable()`](#databasealtertable)
 + [`database.dropTable()`](#databasedroptable)
 + [`database.hasTable()`](#databasehastable)
-+ [`database.describeTable()`](#databasedescribetable)
 + [`database.tables()`](#databasetables)
 + [`database.table()`](#databasetable)
 + [`database.savepoint()`](#databasesavepoint)
++ [`database.schema()`](#databaseschema)
 
 </details>
 
@@ -495,27 +475,6 @@ const exists = await database.hasTable('table_1');
 
 </details>
 
-### `database.describeTable()`:
-
-<details><summary>
-Get the schema structure for a table.
-<pre><code>database.describeTable(tableName: string): Promise&lt;TableSchemaSpec&gt;</code></pre></summary>
-
-⚙️ Spec:
-
-+ `tableName` (string): the table name.
-+ Return value: an object corresponding to [`TableSchemaSpec`](https://github.com/linked-db/linked-ql#schemajson); the requested schema.
-
-⚽️ Usage:
-
-```js
-const schema = await database.describeTable('table_1');
-console.log(schema.name);
-console.log(schema.columns);
-```
-
-</details>
-
 ### `database.tables()`:
 
 <details><summary>
@@ -587,6 +546,27 @@ Some additional parameters via `options`:
 
 </details>
 
+### `database.schema()`:
+
+<details><summary>
+Get the schema structure for a database. (From <code>v0.12.0</code>)
+<pre><code>database.schema(tableList: string[] = ['*']): Promise&lt;DatabaseSchemaAPI&gt;</code></pre></summary>
+
+⚙️ Spec:
+
++ `tableList` (string[] = ['*'], *optional*): an optional list of tables to include in the structure. Defaults to all tables.
++ Return value: a [`DatabaseSchemaAPI`](#the-databaseschemaapi-api) instance; the requested schema.
+
+⚽️ Usage:
+
+```js
+const schema = await database.schema();
+console.log(schema.name());
+console.log(schema.tables());
+```
+
+</details>
+
 ------------
 
 ## The `Table` API
@@ -602,6 +582,7 @@ Some additional parameters via `options`:
 + [`table.upsert()`](#tableupsert)
 + [`table.update()`](#tableupdate)
 + [`table.delete()`](#tabledelete)
++ [`table.schema()`](#tableschema)
 
 </details>
 
@@ -825,6 +806,26 @@ const deletedRow = await table.delete({ where: { email: 'johndoe@example.com' } 
 // Delete all records
 await table.delete(true);
 ```
+</details>
+
+### `table.schema()`:
+
+<details><summary>
+Get the schema structure for a table. (From <code>v0.12.0</code>)
+<pre><code>table.schema(): Promise&lt;TableSchemaAPI&gt;</code></pre></summary>
+
+⚙️ Spec:
+
++ Return value: a [`TableSchemaAPI`](#the-tableschemaapi-api) instance; the requested schema.
+
+⚽️ Usage:
+
+```js
+const schema = await table.schema();
+console.log(schema.name());
+console.log(schema.columns());
+```
+
 </details>
 
 ------------
