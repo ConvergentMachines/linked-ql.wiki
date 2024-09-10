@@ -25,10 +25,10 @@ To run a command for a specific database out of your list of databases, use the 
 npx linkedql commit --db=database_1
 ```
 
-To turn off prompts and get Linked QL to just take the "sensible-default" action, use the flag `--auto`:
+To turn off prompts and get Linked QL to just take the "sensible-default" action, use the flag `--yes` (formally `--auto`, before `v0.12.0`):
 
 ```cmd
-npx linkedql commit --auto
+npx linkedql commit --yes
 ```
 
 > Note that as of `@linked-db/linked-ql@0.11.0`, the following commands `forget`, `leaderboard`, `migr
