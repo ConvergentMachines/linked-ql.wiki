@@ -4,6 +4,26 @@
 
 What it does: diffs two database instances by schema histories and replicates any changes in first database in second database; typically used for migration.
 
+### Usage
+
+For *online replication*, use the `--origin` flag. (REQUIRED)
+
+```cmd
+npx linkedql replicate --origin
+```
+
+Use the `--swap` flag to have the databases switch roles:
+
+```cmd
+npx linkedql replicate --origin --swap
+```
+
+For *offline replication*, use the `--histories` flag. (REQUIRED)
+
+```cmd
+npx linkedql replicate --histories
+```
+
 ### Concepts
 
 #### Target and origin databases
@@ -44,7 +64,7 @@ What it does: diffs two database instances by schema histories and replicates an
 
 #### Replication
 
-The final execution of the `linkedql replicate` command, typically done as part of your application's deployment process:
+The actual execution of the `linkedql replicate` command, typically done as part of your application's deployment process:
 
 `./package.json`
 
@@ -54,24 +74,4 @@ The final execution of the `linkedql replicate` command, typically done as part 
         "deploy": "linkedql replicate --origin && other things"
     }
 }
-```
-
-### Usage
-
-For *online replication*, use the `--origin` flag. (REQUIRED)
-
-```cmd
-npx linkedql replicate --origin
-```
-
-Use the `--swap` flag to have the databases switch roles:
-
-```cmd
-npx linkedql replicate --origin --swap
-```
-
-For *offline replication*, use the `--histories` flag. (REQUIRED)
-
-```cmd
-npx linkedql replicate --histories
 ```
