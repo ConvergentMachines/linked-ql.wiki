@@ -1,17 +1,19 @@
 
-# The Linked QL CLI
+# CLI
 
-Linked QL migrations are a **small** addition to Linked QL. And it comes ready-to-use, via the `linkedql` command, upon Linked QL's installation. (No extra setup is required.)
+The Linked QL CLI is a beautiful little utility that comes with your Linked QL installation. It gives you a seamless command-line interface over some of Linked QL's most powerful features: Automatic Schema Savepoints and Rollbacks and Diff-Based Migrations!
+
+The command name is `linkedql`.
 
 ## Overview
 
-The `linkedql` command comes as part of your local Linked QL installation and not as a global package, and that means you'll need the `npx` prefix to run the commands below. E.g.
+The `linkedql` command operates at the scope of your Linked QL installation, and so, for non-global installation of Linked QL, you'll need the `npx` prefix to run. E.g.
 
 ```cmd
 npx linkedql commit
 ```
 
-On each command, you can use the `--dir` flag to point Linked QL to your "database" directory (where you have your `schema.json` and `driver.js` files), that's if you have chosen a different location other than `./database`:
+If you have chosen a different location for your "database" directory (where you have your `schema.json` and `driver.js` files defined) other than the default `./database` location, you can use the `--dir` flag along with each command to point Linked QL to this location:
 
 ```cmd
 npx linkedql commit --dir="./src/database-stuff"
@@ -19,145 +21,306 @@ npx linkedql commit --dir="./src/database-stuff"
 
 *(Relative paths will resolve against your current working directory (CWD).)*
 
-To run a command for a specific database out of your list of databases, use the `--db` flag:
-
-```cmd
-npx linkedql commit --db=database_1
-```
-
-To turn off prompts and get Linked QL to just take the "sensible-default" action, use the flag `--yes` (formally `--auto`, before `v0.12.0`):
+To turn off prompts and get Linked QL to take a predefined *sensible-default* action, use the flag `--yes`:
 
 ```cmd
 npx linkedql commit --yes
 ```
 
-> Note that as of `@linked-db/linked-ql@0.11.0`, the following commands `forget`, `leaderboard`, `migr
-ate` have been depreciated in favour of `clear-histories`, `state`, `commit` respectively, and a new command `generate` introduced.
-
 ## Commands
 
 ### `linkedql commit`
 
-*Interactively commit your schema changes against your DB.* Linked QL looks through your local schema and compares with your active DB structure to see what's new. It works interactively by default and you're able to preview each SQL query to be run.
+*Interactively commit your local file changes to your DB.*
 
-<details><summary>🐹 Usage:</summary>
+What it does: looks through your local schema file and diffs against your active database structure to see what changed, and commits said changes; works interactively by default and lets you preview each query to be run.
 
-```cmd
-npx linkedql commit
-```
+#### Usage
 
-```cmd
-npx linkedql commit --db=database_1
-```
-
-Use the `--desc` flag to provide the description for your new changes:
+Use the `--desc` flag to provide a *commit description*. (REQUIRED)
 
 ```cmd
 npx linkedql commit --desc="Initial DB creation"
 ```
 
-Use the flag `--quiet` to turn off SQL previews:
+*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a commit description. This can be useful, depending!)*
+
+Use the `--select` flag to explicitly list local schemas to commit:
+
+```cmd
+npx linkedql commit --select=database_1,database_3 --desc="Initial DB creations"
+```
+
+*(In this case, any changes ommitted by the selection are discarded!)*
+
+Use the `--quiet` flag to turn off SQL previews:
 
 ```cmd
 npx linkedql commit --quiet
 ```
 
-</details>
-
 ### `linkedql rollback`
 
-*Interactively perform a rollback.* Linked QL looks for the next savepoint at each database and initiates a rollback. It works interactively by default and you're able to preview each SQL query to be run.
+*Interactively perform a rollback operation.*
 
-<details><summary>🐹 Usage:</summary>
+What it does: loops through each database and initiates a *rollback* to their latest savepoint if any; works interactively by default and lets you preview each query to be run.
 
-```cmd
-npx linkedql rollback
-```
+#### Usage
 
-```cmd
-npx linkedql rollback --db=database_1
-```
-
-Use the `--direction` flag to specify either a "backward" rollback (the default) or a "forward" rollback if already at a certain rollback state:
+Use the `--desc` flag to provide a *rollback description*. (REQUIRED):
 
 ```cmd
-npx linkedql rollback --direction=forward
+npx linkedql rollback --desc="Changes no more relevant"
 ```
 
-Use the flag `--quiet` to turn off SQL previews:
+*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a rollback description. This can be useful, depending!)*
+
+Use the `--select` flag to explicitly list databases to roll back:
 
 ```cmd
-npx linkedql migrate --quiet
+npx linkedql rollback --select=database_1,database_3
 ```
 
-</details>
-
-### `linkedql state`
-
-*View the state of each database.* Linked QL displays details about the latest savepoint at each database.
-
-<details><summary>🐹 Usage:</summary>
+Use the `--quiet` flag to turn off SQL previews:
 
 ```cmd
-npx linkedql state
+npx linkedql rollback --quiet
 ```
+
+### `linkedql rollforward`
+
+*Interactively perform a rollforward operation.*
+
+What it does: loops through each database and initiates a *rollforward* to its latest restore point if any; works interactively by default and lets you preview each query to be run.
+
+#### Usage
+
+Use the `--desc` flag to provide a *re-commit description*. (REQUIRED)
 
 ```cmd
-npx linkedql state --db=database_1
+npx linkedql rollforward --desc="Changes relevant again"
 ```
 
-Use the flag `--direction` to specify either a "back in time" lookup (the default) or "forward in time" lookup if already at a certain rollback state:
+*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a re-commit description. This can be useful, depending!)*
+
+Use the `--select` flag to explicitly list databases to roll forward:
 
 ```cmd
-npx linkedql state --direction=forward
+npx linkedql rollforward --select=database_1,database_3
 ```
 
-</details>
+Use the `--quiet` flag to turn off SQL previews:
+
+```cmd
+npx linkedql rollforward --quiet
+```
+
+### `linkedql restore`
+
+*Interactively perform a rollback or rollforward operation.*
+
+What it does: works as an alias of the `linkedql rollback` and `linkedql rollforward` commands.
+
+*By default, `linkedql rollback` is implied, but you can add the flag `--forward` to imply `linkedql rollforward`.*
+
+#### Usage
+
+Use the `--desc` flag to provide a *restore description*. (REQUIRED)
+
+```cmd
+npx linkedql restore --desc="Rollback description"
+```
+
+Use the `--forward` flag to specify a rollforward operation:
+
+```cmd
+npx linkedql restore --forward --desc="Re-commit description"
+```
+
+*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a restore description. This can be useful, depending!)*
+
+Use the `--select` flag to explicitly list databases to restore:
+
+```cmd
+npx linkedql restore --select=database_1,database_3
+```
+
+Use the `--quiet` flag to turn off SQL previews:
+
+```cmd
+npx linkedql restore --quiet
+```
 
 ### `linkedql refresh`
 
-*Refresh local schema file.* Linked QL regenerates the schema from current DB structure for each database it has managed; refreshes local copy.
+*Refresh local schema file.*
 
-<details><summary>🐹 Usage:</summary>
+What it does: updates your local schema file to reflect current state of the DB (with local file changes that have not been committed discarded).
+
+#### Usage
 
 ```cmd
 npx linkedql refresh
 ```
 
+Use the `--select` flag to explicitly list schemas to refresh:
+
 ```cmd
-npx linkedql refresh --db=database_1
+npx linkedql refresh --select=database_1,database_3
 ```
 
-</details>
+Use the `--live` flag to automatically refresh in realtime for changes made by other Linked QL clients:
+
+```cmd
+npx linkedql refresh --live
+```
 
 ### `linkedql generate`
 
-*Same as `linkedql generate`*, except that it will also eagerly generate the schema for an explicitly-named DB that has not been managed by Linked QL.
+*Generate arbitrary schemas into local schema file*
 
-<details><summary>🐹 Usage:</summary>
+What it does: generates schemas not yet managed by Linked QL into local schema file. 
+
+#### Usage
 
 ```cmd
 npx linkedql generate
 ```
 
+Use the `--select` flag to explicitly list schemas to generate:
+
 ```cmd
-npx linkedql generate --db=database_1
+npx linkedql generate --select=database_1,database_3
 ```
 
-</details>
+### `linkedql savepoints`
+
+*View all latest savepoints across databases.*
+
+What it does: displays a table of the latest savepoints across databases.
+
+#### Usage
+
+```cmd
+npx linkedql savepoints
+```
+
+Use the `--select` flag to explicitly list schemas to display:
+
+```cmd
+npx linkedql savepoints --select=database_1,database_3
+```
+
+Use the `--forward` flag to specify a forward lookup:
+
+```cmd
+npx linkedql savepoints --forward
+```
+
+### `linkedql dump-histories`
+
+*Dump database histories to a local histories file.*
+
+What it does: dumps all database histories to a local *histories* file: `histories.json` (or `histories.yml` if found already exists); typically used in combination with [`linkedql replicate`](#linkedql-replicate) to perform a migration.
+
+#### Usage
+
+```cmd
+npx linkedql dump-histories
+```
 
 ### `linkedql clear-histories`
 
-*Permanently erase savepoint histories.* Linked QL deletes the savepoint history of all databases, or a specific database from the `--db` flag. This is irreversible.
+*Permanently erase savepoint histories.*
 
-<details><summary>🐹 Usage:</summary>
+What it does: irreversibly deletes savepoint records for all databases.
+
+#### Usage
+
+Use the `--select` flag to explicitly list histories to clear. (REQUIRED)
 
 ```cmd
-npx linkedql clear-histories
+npx linkedql clear-histories --select=database_1,database_3
 ```
 
 ```cmd
-npx linkedql clear-histories --db=database_1
+npx linkedql clear-histories --select=*
 ```
 
-</details>
+### `linkedql replicate`
+
+*Replicate schema histories in a second database.*
+
+What it does: diffs two database instances by schema histories and replicates any changes in first database in second database; typically used for migration.
+
+#### Concepts
+
+##### Target and origin databases
+
++ *Target database*: the database where changes are to be replicated; typically, your production database.
++ *Origin database*: the database where changes have been made; typically, your development database.
+
+##### Online and offline replication
+
++ *Online replication*: "target database" replicates "origin database" using "origin database"'s Linked QL client. This is applicable where "origin database" is reachable from "target database"; e.g. where both databases are online databases or where both are local databases.
+
+    Here, you export the additional database client (i.e. the "origin database"'s Linked QL client) from your [`driver.js`](#driverjs) file as `origin`:
+
+    > `./database/driver.js`
+
+    ```js
+    export default async function() {
+        return // your default Linked QL client (being the "target database")
+    }
+    export async function origin() {
+        return // your origin Linked QL client (being the "origin database")
+    }
+    ```
+
++ *Offline replication*: "target database" replicates "origin database" using "origin database"'s [histories dump](#linkedql-dump-histories).
+
+    Here, you have your "origin database"'s histories [dumped](#linkedql-dump-histories) ahead of replication, typically during your application's build process:
+
+    `./package.json`
+
+    ```js
+    {
+        "scripts": {
+            "build": "linkedql dump-histories && other things"
+        }
+    }
+    ```
+
+##### Replication
+
+The final execution of the `linkedql replicate` command, typically done as part of your application's deployment process:
+
+`./package.json`
+
+```js
+{
+    "scripts": {
+        "deploy": "linkedql replicate --origin && other things"
+    }
+}
+```
+
+#### Usage
+
+For *online replication*, use the `--origin` flag. (REQUIRED)
+
+```cmd
+npx linkedql replicate --origin
+```
+
+Use the `--swap` flag to have the databases switch roles:
+
+```cmd
+npx linkedql replicate --origin --swap
+```
+
+For *offline replication*, use the `--histories` flag. (REQUIRED)
+
+```cmd
+npx linkedql replicate --histories
+```
