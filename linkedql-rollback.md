@@ -12,7 +12,7 @@ Use the `--desc` flag to provide a *rollback description*. (REQUIRED):
 npx linkedql rollback --desc="Changes no more relevant"
 ```
 
-*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a rollback description. This can be useful, depending!)*
+*(If you ommit the `--desc` flag, you are prompted for a rollback description on a db-by-db basis. This can be useful, depending!)*
 
 Use the `--select` flag to explicitly list databases to roll back:
 

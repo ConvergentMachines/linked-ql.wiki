@@ -12,7 +12,7 @@ Use the `--desc` flag to provide a *commit description*. (REQUIRED)
 npx linkedql commit --desc="Initial DB creation"
 ```
 
-*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a commit description. This can be useful, depending!)*
+*(If you ommit the `--desc` flag, you are prompted for a commit description on a db-by-db basis. This can be useful, depending!)*
 
 Use the `--select` flag to explicitly list local schemas to commit:
 

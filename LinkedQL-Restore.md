@@ -20,7 +20,7 @@ Use the `--forward` flag to specify a rollforward operation:
 npx linkedql restore --forward --desc="Re-commit description"
 ```
 
-*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a restore description. This can be useful, depending!)*
+*(If you ommit the `--desc` flag, you are prompted for a restore description on a db-by-db basis. This can be useful, depending!)*
 
 Use the `--select` flag to explicitly list databases to restore:
 

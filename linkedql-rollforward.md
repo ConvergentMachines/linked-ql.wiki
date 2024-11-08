@@ -12,7 +12,7 @@ Use the `--desc` flag to provide a *re-commit description*. (REQUIRED)
 npx linkedql rollforward --desc="Changes relevant again"
 ```
 
-*(On ommitting the `--desc` flag, you are prompted on a db-by-db basis for a re-commit description. This can be useful, depending!)*
+*(If you ommit the `--desc` flag, you are prompted for a re-commit description on a db-by-db basis. This can be useful, depending!)*
 
 Use the `--select` flag to explicitly list databases to roll forward:
 
