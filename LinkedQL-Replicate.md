@@ -2,7 +2,7 @@
 
 *Replicate schema histories in a second database.*
 
-What it does: diffs two database instances by schema histories and replicates any changes in first database in second database; typically used for migration.
+What it does: diffs two database instances by schema histories and replicates any changes in first database in second database; typically used for [migration](Migration).
 
 ### Usage
 
