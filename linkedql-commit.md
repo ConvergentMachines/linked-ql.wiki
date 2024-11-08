@@ -1,4 +1,4 @@
-## `linkedql commit`
+## Command: `linkedql commit`
 
 *Interactively commit your local file changes to your DB.*
 

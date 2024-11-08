@@ -1,4 +1,4 @@
-## `linkedql replicate`
+## Command: `linkedql replicate`
 
 *Replicate schema histories in a second database.*
 

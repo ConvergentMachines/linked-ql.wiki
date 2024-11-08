@@ -1,4 +1,4 @@
-## `linkedql rollforward`
+## Command: `linkedql rollforward`
 
 *Interactively perform a rollforward operation.*
 

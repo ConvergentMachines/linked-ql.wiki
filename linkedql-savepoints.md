@@ -1,4 +1,4 @@
-## `linkedql savepoints`
+## Command: `linkedql savepoints`
 
 *View all latest savepoints across databases.*
 

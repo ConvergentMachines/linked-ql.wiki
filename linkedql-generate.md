@@ -1,4 +1,4 @@
-## `linkedql generate`
+## Command: `linkedql generate`
 
 *Generate arbitrary schemas into local schema file*
 

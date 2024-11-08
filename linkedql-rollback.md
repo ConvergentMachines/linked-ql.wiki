@@ -1,4 +1,4 @@
-## `linkedql rollback`
+## Command: `linkedql rollback`
 
 *Interactively perform a rollback operation.*
 

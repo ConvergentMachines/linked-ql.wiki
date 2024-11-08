@@ -1,4 +1,4 @@
-## `linkedql dump-histories`
+## Command: `linkedql dump-histories`
 
 *Dump database histories to a local histories file.*
 

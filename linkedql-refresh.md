@@ -1,4 +1,4 @@
-## `linkedql refresh`
+## Command: `linkedql refresh`
 
 *Refresh local schema file.*
 

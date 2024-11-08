@@ -1,4 +1,4 @@
-## `linkedql clear-histories`
+## Command: `linkedql clear-histories`
 
 *Permanently erase savepoint histories.*
 

@@ -1,4 +1,4 @@
-## `linkedql restore`
+## Command: `linkedql restore`
 
 *Interactively perform a rollback or rollforward operation.*
 
