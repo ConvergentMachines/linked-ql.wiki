@@ -33,24 +33,24 @@ npx linkedql replicate --histories
 
 #### Online and offline replication
 
-+ *Online replication*: "target database" replicates "origin database" using "origin database"'s Linked QL client. This is applicable where "origin database" is reachable from "target database"; e.g. where both databases are online databases or where both are local databases.
++ *Online replication*: *target* database replicates *origin* database using *origin* database's Linked QL client. This is applicable where *origin* database is reachable from *target* database; e.g. where both databases are online databases or where both are local databases.
 
-    Here, you export the additional database client (i.e. the "origin database"'s Linked QL client) from your [`driver.js`](#driverjs) file as `origin`:
+    Here, you export the additional database client (i.e. the *origin* database's Linked QL client) from your [`driver.js`](#driverjs) file as `origin`:
 
     > `./database/driver.js`
 
     ```js
     export default async function() {
-        return // your default Linked QL client (being the "target database")
+        return // your default Linked QL client (being the *target* database)
     }
     export async function origin() {
-        return // your origin Linked QL client (being the "origin database")
+        return // your origin Linked QL client (being the *origin* database)
     }
     ```
 
-+ *Offline replication*: "target database" replicates "origin database" using "origin database"'s [histories dump](#linkedql-dump-histories).
++ *Offline replication*: *target* database replicates *origin* database using *origin* database's [histories dump](LinkedQL-Dump-Histories).
 
-    Here, you have your "origin database"'s histories [dumped](#linkedql-dump-histories) ahead of replication, typically during your application's build process:
+    Here, you have your *origin* database's histories [dumped](LinkedQL-Dump-Histories) ahead of replication, typically during your application's build process:
 
     `./package.json`
 
@@ -64,7 +64,7 @@ npx linkedql replicate --histories
 
 #### Replication
 
-The actual execution of the `linkedql replicate` command, typically done as part of your application's deployment process:
+The actual replication process via the `linkedql replicate` command, typically done as part of your application's deployment process:
 
 `./package.json`
 
@@ -75,3 +75,9 @@ The actual execution of the `linkedql replicate` command, typically done as part
     }
 }
 ```
+
+#### Conflict
+
+A situation caused when target database is modified outside of the replication process and thus goes out of sync with *origin* database. Currently Linked QL does not implement any conflict resolution mechanism; conflicts are thrown and the replication process is aborted.
+
+Conflicts happen when target database is directly modified with a DDL operation: `CREATE`, `ALTER`, `DROP`, `RENAME`. But it is OK to directly *rollback* or *rollforward* existing savepoints in a *target* database. Those savepoints are realigned with corresponding *origin* savepoints during replication. (Well, then, that comes as a light form of conflict resolution.)
