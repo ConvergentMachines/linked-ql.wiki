@@ -35,7 +35,7 @@ npx linkedql replicate --histories
 
 + *Online replication*: *target* database replicates *origin* database using *origin* database's Linked QL client. This is applicable where *origin* database is reachable from *target* database; e.g. where both databases are online databases or where both are local databases.
 
-    Here, you export the additional database client (i.e. the *origin* database's Linked QL client) from your [`driver.js`](#driverjs) file as `origin`:
+    Here, you export the additional database client (i.e. the *origin* database's Linked QL client) from your [`driver.js`](driverjs) file as `origin`:
 
     > `./database/driver.js`
 

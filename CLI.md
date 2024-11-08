@@ -27,13 +27,13 @@ npx linkedql commit --yes
 
 ## Commands
 
-+ [`linkedql commit`](linkedql-commit)
-+ [`linkedql rollback`](linkedql-rollback)
-+ [`linkedql rollforward`](linkedql-rollforward)
-+ [`linkedql restore`](linkedql-restore)
-+ [`linkedql refresh`](linkedql-refresh)
-+ [`linkedql generate`](linkedql-generate)
-+ [`linkedql savepoints`](linkedql-savepoints)
-+ [`linkedql dump-histories`](linkedql-dump-histories)
-+ [`linkedql clear-histories`](linkedql-clear-histories)
-+ [`linkedql replicate`](linkedql-replicate)
++ Command: [`linkedql commit`](LinkedQL-Commit)
++ Command: [`linkedql rollback`](LinkedQL-Rollback)
++ Command: [`linkedql rollforward`](LinkedQL-Rollforward)
++ Command: [`linkedql restore`](LinkedQL-Restore)
++ Command: [`linkedql refresh`](LinkedQL-Refresh)
++ Command: [`linkedql generate`](LinkedQL-Generate)
++ Command: [`linkedql savepoints`](LinkedQL-Savepoints)
++ Command: [`linkedql dump-histories`](LinkedQL-Dump-Histories)
++ Command: [`linkedql clear-histories`](LinkedQL-Clear-Histories)
++ Command: [`linkedql replicate`](LinkedQL-Replicate)

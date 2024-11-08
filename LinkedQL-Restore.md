@@ -2,7 +2,7 @@
 
 *Interactively perform a rollback or rollforward operation.*
 
-What it does: works as an alias of the `linkedql rollback` and `linkedql rollforward` commands.
+What it does: works as an alias of the [`linkedql rollback`](LinkedQL-Rollback) and [`linkedql rollforward`](LinkedQL-Rollforward) commands.
 
 *By default, `linkedql rollback` is implied, but you can add the flag `--forward` to imply `linkedql rollforward`.*
 
