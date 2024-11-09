@@ -119,20 +119,10 @@ console.log(rowCount); // 1
 
 ```js
 // Descripted DDL operation
+// With parser-level details logged to the console
 const rows = await client.query(
     `ALTER TABLE users 
     MODIFY COLUMN id int`,
-    { desc: 'Query description' }
-);
-```
-
-```js
-// Parameterized query
-// With parser-level details logged to the console
-const rows = await client.query(
-    `SELECT * FROM users 
-    WHERE id = $1`,
-    [4],
-    { inspect: true }
+    { desc: 'Query description', inspect: true }
 );
 ```
