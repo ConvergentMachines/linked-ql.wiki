@@ -4,14 +4,12 @@ This is a progressive documentation of the Linked QL API.
 
 These are the high-level database abstraction APIs in Linked QL.
 
-| API  | Description   |
+| API      | Description   |
 | :------- | :------------ |
 | [`Client`](Client-API) | The top-level Linked QL API |
 | [`Database`](Database-API) | The database-level Linked QL API |
 | [`Table`](Table-API) | The table-level Linked QL API |
 | [`Savepoint`](Savepoint-API) | The Savepoint API |
-
-### Usage
 
 Above, the `Client`, `Database`, and `Table` APIs have the following relationship:
 

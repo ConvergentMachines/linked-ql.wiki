@@ -1,6 +1,6 @@
 *Client* is the top-level interface in Linked QL. Each instance implements the following methods:
 
-| Command  | Description   |
+| API      | Description   |
 | :------- | :------------ |
 | [`client.query()`](#clientquery) | Run an arbitrary query. |
 | [`client.createDatabase()`](#clientcreatedatabase) | Programmatically perform a `CREATE DATABASE` operation. |
