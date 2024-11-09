@@ -1,8 +1,6 @@
-## Introducing Magic Paths
-
 💥 *Express relationships graphically! You shouldn't always have to write JOINS!*
 
-Meet Linked QL's magic path operators, a syntax extension to SQL, that lets you connect to columns on other tables without writing a single JOIN clause. Linked QL uses heuristics on your DB structure to figure out the details and the relevant JOINS behind the scenes.
+Linked QL's magic path operators are a syntax extension to SQL that lets you connect to columns on other tables without writing a single JOIN clause. Linked QL uses heuristics on your DB structure to figure out the details and the relevant JOINS behind the scenes.
 
 Where you normally would write...
 
@@ -81,48 +79,7 @@ WHERE author <~ books ~> title = 'Beauty and the Beast'
 
 giving you just the right tool for the job in every scenario: the regular JOINS for whatever calls for them; magic paths for when the very JOINS are an overkill!
 
-*✨ We think this will make a lot of your tooling and manual work around SQL obsolete and your codebase saner! You essentially get back SQL - and with it, a dose of magic!*
-
 ## Example 1:
-
-```js
-// A basic query with JSON formatting
-const result = await client.query(
-    `SELECT
-        name,
-        { email, phone AS mobile } AS contact1,
-        [ email, phone ] AS contact2
-    FROM users`
-);
-console.log(result);
-```
-
-> <details><summary>Console</summary>
->
-> ```js
-> [
->     {
->         name: 'John Doe',
->         contact1: {
->             email: 'johndoed@example.com',
->             mobile: '(555) 123-4567'
->         },
->         contact2: [ 'johndoed@example.com', '(555) 123-4567' ]
->     },
->     {
->         name: 'Alice Blue',
->         contact1: {
->             email: 'aliceblue@example.com',
->             mobile: '(888) 123-4567'
->         },
->         contact2: [ 'aliceblue@example.com', '(888) 123-4567' ]
->     }
-> ]
-> ```
-> 
-> </details>
-
-## Example 2:
 
 > <details><summary>Schema</summary>
 >
@@ -181,7 +138,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 3:
+## Example 2:
 
 > <details><summary>Schema</summary>
 >
@@ -246,7 +203,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 4:
+## Example 3:
 
 > <details><summary>Schema</summary>
 >
@@ -297,7 +254,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 5:
+## Example 4:
 
 > <details><summary>Schema</summary>
 >
@@ -365,7 +322,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 6:
+## Example 5:
 
 > <details><summary>Schema (as before)</summary>
 >
@@ -441,7 +398,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 7:
+## Example 6:
 
 > <details><summary>Schema (as before)</summary>
 >
@@ -523,7 +480,7 @@ const result = await client.query(
 console.log(result); // true
 ```
 
-## Example 8:
+## Example 7:
 
 > <details><summary>Schema (as before)</summary>
 >
@@ -616,7 +573,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 9:
+## Example 8:
 
 > <details><summary>Schema (as before)</summary>
 >
@@ -713,7 +670,7 @@ console.log(result);
 > 
 > </details>
 
-## Example 10:
+## Example 9:
 
 > <details><summary>Schema (as before)</summary>
 >
