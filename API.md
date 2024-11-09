@@ -1,4 +1,4 @@
-This is a coverage of the Linked QL API docs.
+This is a progressive documentation of the Linked QL API.
 
 ## High Level APIs
 
@@ -9,7 +9,7 @@ These are the high-level database abstraction APIs in Linked QL.
 + [`Table`](Table-API)
 + [`Savepoint`](Savepoint-API)
 
-<detail><summary>Concepts<summary>
+<details><summary>Concepts</summary>
 
 For a good mental model, the `Client`, `Database`, and `Table` APIs are related in the following hierarchy:
 
@@ -49,7 +49,7 @@ await client.database('database_1').table('table_1').insert({
 
 While the primary query API in here is `client.query()`, Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
 
-</detail>
+</details>
 
 ## DQL APIs
 
