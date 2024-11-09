@@ -218,6 +218,8 @@ On having made changes:
 + Use [`linkedql rollback`](LinkedQL-Rollback) to walk through the latest savepoint at each database and interactively perform a rollback operation.
 + Use [`linkedql rollforward`](LinkedQL-Rollforward) to walk through the latest savepoint at each database and interactively perform a roll forward operation.
 
+Details of these commands and others are in the [CLI](CLI) area.
+
 Notice that Linked QL automatically adds a version number to each database schema in your local schema file after running any of the above commands:
 
 ```js
@@ -240,8 +242,6 @@ Notice that Linked QL automatically adds a version number to each database schem
     }
 ]
 ```
-
-Details of these commands and others are in the [CLI](CLI) area.
 
 ## To Deploy
 
