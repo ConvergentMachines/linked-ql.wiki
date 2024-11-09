@@ -9,9 +9,9 @@ client.query(sql: string | StatementInterface, options?: Options): Promise&lt;Sa
 | Param    | Type          | Description   |
 | :------- | :------------ | :------------ |
 | `query` | string | an SQL query. |
-| `options?` | Options | extra parameters for the query. |
+| `options?` | [options](#using-options) | extra parameters for the query. |
 
-### Return value
+## Return Value
 
 + [`Savepoint`](Savepoint-API) - when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`)
 + *Array* (the result set) - when it's a DQL operation (`SELECT`) or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause
@@ -67,10 +67,10 @@ console.log(rowCount); // 1
 
 | Param    | Type          | Applicable to | Description   |
 | :------- | :------------ | :------------ | :------------ |
-| `desc` | string | DDL operations (`CREATE`, `ALTER`, `DROP`, `RENAME`) | the *commit* description. |
-| `noCreateSavepoint` | string | DDL operations (`CREATE`, `ALTER`, `DROP`, `RENAME`) | a disable savepoint creation. |
+| `desc` | string | DDL operations | the *commit* description. |
+| `noCreateSavepoint` | string | DDL operations | a disable savepoint creation. |
 | `values` | Array | Non-DDL operations | values for parameters in the query |
-| `inspect` | Boolean | All | Log details of the query to the console. |
+| `inspect` | Boolean | All operations | Log details of the query to the console. |
 
 ```js
 // Parameterize a query

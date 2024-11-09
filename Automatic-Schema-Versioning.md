@@ -128,4 +128,4 @@ You essentially get time travel in any direction - and as seamlessly as you move
 
 _✨ Meanwhile, your schema histories now live **as data** (**instead of as files**), making them queryable, analyzable, and even visualizable, just as regular data! Plus, the DB now essentially becomes the absolute source of truth for both itself and its client applications!_
 
-See Linked QL [Migration](https://github.com/linked-db/linked-ql/wiki/Migration) to see how versioning works in during migrations.
+See Linked QL [Migration](https://github.com/linked-db/linked-ql/wiki/Migration) to see how versioning works in migrations.
