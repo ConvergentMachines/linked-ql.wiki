@@ -21,7 +21,7 @@ You are able obtain same savepoint on-demand:
 const savepoint = await client.database('public').savepoint();
 ```
 
-Inspect savepoint:
+Inspect savepoint *(See ➞ [Savepoint API](https://github.com/linked-db/linked-ql/wiki/Savepoint-API))*:
 
 ```js
 // Some details
