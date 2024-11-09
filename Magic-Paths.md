@@ -1,6 +1,6 @@
 💥 *Express relationships graphically! You shouldn't always have to write JOINS!*
 
-Linked QL's magic path operators are a syntax extension to SQL that lets you connect to columns on other tables without writing a single JOIN clause. Linked QL uses heuristics on your DB structure to figure out the details and the relevant JOINS behind the scenes.
+Linked QL supports special path operators, a syntax extension to SQL, that lets you tie-in columns from other tables without writing a single JOIN clause. Linked QL draws on its 100% schema awareness to figure out the relevant JOINS behind the scenes.
 
 Where you normally would write...
 
@@ -17,7 +17,7 @@ Linked QL lets you draw a path to express the relationship:
 SELECT title, author ~> fname AS author_name FROM posts
 ```
 
-And here's a scenario showing a typical schema and an example query each:
+For the sample schema below:
 
 ```sql
 -- The users table
@@ -38,11 +38,15 @@ CREATE TABLE books (
 );
 ```
 
+A typical relational query would look like:
+
 ```sql
 -- Regular SQL
 SELECT book.id, book.title, content, book.created_time, user.id AS author_id, user.title AS author_title, user.name AS author_name 
 FROM books AS book LEFT JOIN users AS user ON user.id = book.author
 ```
+
+But that can be as simple as:
 
 ```sql
 -- Linked QL
@@ -50,7 +54,7 @@ SELECT id, title, content, created_time, author ~> id, author ~> title, author ~
 FROM books
 ```
 
-✨ _Now, that translates to about 50% code, plus whole namespacing exercise, having been eliminated! Yet, no questions asked about your schema, and none of the usual upfront relationship mapping!_
+✨ _Being about 50% of the original code and with whole namespacing exercise gone!
 
 Taking things further, you are able to chain these operators to any level for your multi-level relationships:
 
@@ -68,7 +72,7 @@ SELECT * FROM users
 WHERE author <~ books ~> title = 'Beauty and the Beast'
 ```
 
-Plus, with Linked QL being a *superset* of SQL, you can combine the new magic together with the old LEFT JOIN/RIGHT JOIN/etc clauses with zero implications:
+Plus, with Linked QL being a *superset* of SQL, you can combine the new magic together with the old LEFT JOIN/RIGHT JOIN/etc clauses to weild the full power of the language:
 
 ```sql
 -- Linked QL
@@ -77,7 +81,7 @@ LEFT JOIN some_other_table USING some_other_condition
 WHERE author <~ books ~> title = 'Beauty and the Beast'
 ```
 
-giving you just the right tool for the job in every scenario: the regular JOINS for whatever calls for them; magic paths for when the very JOINS are an overkill!
+together giving you a new way to be productive!
 
 ## Example 1:
 
@@ -106,7 +110,8 @@ giving you just the right tool for the job in every scenario: the regular JOINS 
 > </details>
 
 ```js
-// A basic JOIN using magic paths | On a MANY-TO-ONE relationship
+// Basic relational query | MANY-TO-ONE
+// DESC: Tie-in fields from the users table
 const result = await client.query(
     `SELECT
         title,
@@ -165,7 +170,8 @@ console.log(result);
 > </details>
 
 ```js
-// Same query but structured via JSON sugars | On a MANY-TO-ONE relationship
+// Structured relational query | MANY-TO-ONE
+// DESC: Tie-in structure from the users table
 const result = await client.query(
     `SELECT
         title,
@@ -223,14 +229,15 @@ console.log(result);
 > </details>
 
 ```js
-// A multi-level JOIN using magic paths | On a MANY-TO-ONE relationship
+// Multi-level relational query | MANY-TO-ONE
+// DESC: Tie-in multi-level fields from same users table
 const result = await client.query(
     `SELECT
         name,
         email,
         parent ~> parent ~> name AS grand_parent
     FROM users
-    LIMIT 2
+    LIMIT 2`
 );
 console.log(result);
 ```
@@ -281,13 +288,14 @@ console.log(result);
 > </details>
 
 ```js
-// A basic JOIN using reverse magic paths | On a ONE-TO-MANY relationship
+// Reversed relational query | ONE-TO-MANY
+// DESC: Tie-in entries from the books table
 const result = await client.query(
     `SELECT
         name,
         email,
         author <~ books ~> title AS book_title
-    FROM books
+    FROM users
     WHERE author <~ books ~> content LIKE '%(C) 2024%'`,
 );
 console.log(result);
@@ -349,13 +357,14 @@ console.log(result);
 > </details>
 
 ```js
-// Same query but structured and aggregated via JSON sugars | On a ONE-TO-MANY relationship
+// Reversed, aggregated relational query | ONE-TO-MANY
+// DESC: Tie-in structured and aggregated entries from the books table
 const result = await client.query(
     `SELECT
         name,
         email,
         author <~ books: { title, content }[] AS books
-    FROM books
+    FROM users
     WHERE author <~ books ~> content LIKE '%(C) 2024%'`,
 );
 console.log(result);
@@ -425,8 +434,8 @@ console.log(result);
 > </details>
 
 ```js
-// A basic multi-dimensional INSERT | On a MANY-TO-ONE relationship
-// TIP: for each book entry CREATED, CREATE a user with specified email
+// Basic multi-dimensional INSERT | MANY-TO-ONE
+// DESC: for each book entry CREATED, CREATE a user with specified email
 const result = await client.query(
     `INSERT INTO books (
         title,
@@ -446,8 +455,8 @@ console.log(result); // true
 ```
 
 ```js
-// A basic multi-dimensional UPSERT | On a MANY-TO-ONE relationship
-// TIP: for each book entry CREATED or UPDATED, CREATE or UPDATE a user with specified email
+// Basic multi-dimensional UPSERT | MANY-TO-ONE
+// DESC: for each book entry CREATED or UPDATED, CREATE or UPDATE a user with specified email
 const result = await client.query(
     `UPSERT INTO books (
         title,
@@ -467,8 +476,8 @@ console.log(result); // true
 ```
 
 ```js
-// A basic multi-dimensional UPDATE | On a MANY-TO-ONE relationship
-// TIP: for each book entry UPDATED, CREATE or UPDATE a user with specified email
+// Basic multi-dimensional UPDATE | MANY-TO-ONE
+// DESC: for each book entry UPDATED, CREATE or UPDATE a user with specified email
 const result = await client.query(
     `UPDATE books
     SET
@@ -507,8 +516,8 @@ console.log(result); // true
 > </details>
 
 ```js
-// A multi-dimensional INSERT
-// TIP: for each book entry CREATED, CREATE a user with specified name and email, RETURNING entire tree
+// Structured multi-dimensional INSERT | MANY-TO-ONE
+// DESC: for each book entry CREATED, CREATE a user with specified name and email, RETURNING entire tree
 const result = await client.query(
     `INSERT INTO books (
         title,
@@ -600,8 +609,8 @@ console.log(result);
 > </details>
 
 ```js
-// A multi-dimensional INSERT
-// TIP: for each user CREATED, CREATE a book entry with specified title and content, RETURNING entire tree
+// Structured multi-dimensional INSERT | MANY-TO-ONE
+// DESC: for each user CREATED, CREATE a book entry with specified title and content, RETURNING entire tree
 const result = await client.query(
     `INSERT INTO users (
         name,
@@ -697,8 +706,8 @@ console.log(result);
 > </details>
 
 ```js
-// A multi-dimensional INSERT
-// TIP: for each user CREATED, CREATE two book entries with specified titles and contents, RETURNING entire tree
+// Structured multi-dimensional INSERT | MANY-TO-ONE
+// DESC: for each user CREATED, CREATE two book entries with specified titles and contents, RETURNING entire tree
 const result = await client.query(
     `INSERT INTO users (
         name,
