@@ -1,11 +1,11 @@
 ⚡️ *Create, alter, and drop schemas without needing to worry about versioning.*
 
-Linked QL comes with the concept of versioning to your database, and along with it, a powerful rollback and rollforward system! Meet Automatic Schema Savepoints and Rollbacks!
+Linked QL comes with the concept of versioning to your database, and along with it, a powerful rollback and rollforward mechanism! Meet Linked QL's Automatic Schema Savepoints and Rollbacks!
 
 Here, you alter your schema and get back a reference to a "savepoint" automatically created for you:
 
 ```js
-// Alter schema
+// Alter schema and obtain savepoint
 const savepoint = await client.query(
     `CREATE TABLE public.users (
         id int,
@@ -15,7 +15,7 @@ const savepoint = await client.query(
 );
 ```
 
-And you are able obtain same savepoint on-demand:
+You are able obtain same savepoint on-demand:
 
 ```js
 const savepoint = await client.database('public').savepoint();
@@ -75,13 +75,13 @@ console.log(savepoint.jsonfy());
 Roll back savepoint:
 
 ```js
-// SQL preview
+// Preview the rollback SQL
 console.log(savepoint.restorePreview());
 // "DROP TABLE public.users CASCADE"
 ```
 
 ```js
-// Execute now (drops "users" table)
+// Execute rollback (drops "users" table)
 await savepoint.rollback({
     desc: 'Users table unnecessary'
 });
@@ -90,13 +90,13 @@ await savepoint.rollback({
 Roll forward savepoint:
 
 ```js
-// SQL preview
+// Preview the re-commit SQL
 console.log(savepoint.restorePreview());
 // "CREATE TABLE public.users (...)"
 ```
 
 ```js
-// Execute now (recreates "users" table)
+// Execute recommit (recreates "users" table)
 await savepoint.recommit({
     desc: 'Users table necessary again'
 });
@@ -128,4 +128,4 @@ You essentially get time travel in any direction - and as seamlessly as you move
 
 _✨ Meanwhile, your schema histories now live **as data** (**instead of as files**), making them queryable, analyzable, and even visualizable, just as regular data! Plus, the DB now essentially becomes the absolute source of truth for both itself and its client applications!_
 
-See Linked QL [Migrations](https://github.com/linked-db/linked-ql/wiki/Migration) to see how versioning comes in during migrations.
+See Linked QL [Migration](https://github.com/linked-db/linked-ql/wiki/Migration) to see how versioning works in during migrations.
