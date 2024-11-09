@@ -77,8 +77,38 @@ type QueryResult = Savepoint | Array<object> | number | null;
 <details open><summary>Call patterns</summary>
 
 ```js
-// Descripted DDL operation
-// With parser-level details logged to the console
+// Three-parameter call pattern
+await client.query(
+    `SELECT * FROM users WHERE name = $1`,
+    ['John'],
+    options
+);
+```
+
+```js
+// Two-parameter call pattern
+await client.query(
+    `SELECT * FROM users WHERE name = $1`, {
+    values: ['John'],
+    ...options
+});
+```
+
+```js
+// One-parameter call pattern
+await client.query({
+    query: `SELECT * FROM users WHERE name = $1`,
+    values: ['John'],
+    ...options
+});
+```
+
+</details>
+
+<details open><summary>Additional options</summary>
+
+```js
+// DDL operation with parser-level details logged to the console
 const rows = await client.query(
     `ALTER TABLE users 
     MODIFY COLUMN id int`,
@@ -93,6 +123,7 @@ const rows = await client.query(
 Run a DML operation (`CREATE`, `ALTER`, `DROP`, `RENAME`) and get back a reference to the savepoint associated with it *(See ➞ [Automatic-Schema-Versioning](Automatic-Schema-Versioning))*:
 
 ```js
+// Savepoint as return type
 const savepoint = await client.query(
     `ALTER TABLE users
     RENAME TO accounts`
@@ -105,6 +136,7 @@ await savepoint.rollback(); // true
 or a DQL operation (`SELECT`), and get back a result set:
 
 ```js
+// Array as return type
 const rows = await client.query(
     `SELECT * FROM users
     WHERE id = 4`
@@ -115,6 +147,7 @@ console.log(rows.length); // 1
 or a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause, and get back a result set:
 
 ```js
+// Array as return type
 const rows = await client.query(
     `INSERT INTO users
     SET name = 'John Doe'
@@ -126,6 +159,7 @@ console.log(rows.length); // 1
 or same DML operation without a `RETURNING` clause, and get back a number indicating the number of rows processed by the query:
 
 ```js
+// Number as return type
 const rowCount = await client.query(
     `INSERT INTO users
     SET name = 'John Doe'`
