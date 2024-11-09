@@ -1,4 +1,4 @@
-*Client* is the top-level object in Linked QL. Each instance implements the following interface:
+*Client* is the top-level interface in Linked QL. Each instance implements the following methods:
 
 | Command  | Description   |
 | :------- | :------------ |
@@ -13,6 +13,10 @@
 | [`client.schema()`](#clientschema) | Obtain the root schema instance. |
 | [`client.listen()`](#clientlisten) | Bind an event listener. |
 | [`client.getPID()`](#clientgetpid) | Get your client connection ID. |
+
+## Usage
+
+Obtain the Linked QL client for your database as shown in the [getting started](https://github.com/linked-db/linked-ql/) guide.
 
 ## `client.query()`:
 
