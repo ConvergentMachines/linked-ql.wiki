@@ -1,19 +1,21 @@
 # The Linked QL Docs
 
-## DQL
+## Lang
 
-+ [`SELECT`](#SELECT.md)
+### DQL
 
-## DML
++ [`SELECT`](SELECT)
 
-+ [`INSERT`](#INSERT.md)
-+ [`UPSERT`](#UPSERT.md)
-+ [`UPDATE`](#UPDATE.md)
-+ [`DELETE`](#DELETE.md)
+### DML
 
-## DDL
++ [`INSERT`](INSERT)
++ [`UPSERT`](UPSERT)
++ [`UPDATE`](UPDATE)
++ [`DELETE`](DELETE)
 
-+ [`CREATE`](#CREATE.md)
-+ [`ALTER`](#ALTER.md)
-+ [`DROP`](#DROP.md)
-+ [`RENAME`](#RENAME.md)
+### DDL
+
++ [`CREATE`](CREATE)
++ [`ALTER`](ALTER)
++ [`DROP`](DROP)
++ [`RENAME`](RENAME)

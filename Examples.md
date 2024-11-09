@@ -1,4 +1,4 @@
-Here are some examples written in both SQL and the Object-Based and Function-Based Query Builders.
+Here are some examples showing the same query in three equivalent styles: SQL, object-based syntax, function-based syntax. Regarding the last two, note that it is possible to interpolate syntaxes.
 
 ## Example 1:
 
