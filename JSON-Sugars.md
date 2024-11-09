@@ -27,6 +27,7 @@ console.log(result);
 > [
 >     {
 >         name: 'John Doe',
+>         email: 'johndoed@example.com',
 >         contact1: {
 >             email: 'johndoed@example.com',
 >             mobile: '(555) 123-4567'
@@ -35,6 +36,7 @@ console.log(result);
 >     },
 >     {
 >         name: 'Alice Blue',
+>         email: 'aliceblue@example.com',
 >         contact1: {
 >             email: 'aliceblue@example.com',
 >             mobile: '(888) 123-4567'
