@@ -127,3 +127,5 @@ while((savepoint = await client.database('public').savepoint({ lookAhead: true }
 You essentially get time travel in any direction - and as seamlessly as you move on a movie track!
 
 _✨ Meanwhile, your schema histories now live **as data** (**instead of as files**), making them queryable, analyzable, and even visualizable, just as regular data! Plus, the DB now essentially becomes the absolute source of truth for both itself and its client applications!_
+
+See Linked QL [Migrations](https://github.com/linked-db/linked-ql/wiki/Migration) to see how versioning comes in during migrations.
