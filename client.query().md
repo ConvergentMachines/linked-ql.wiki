@@ -51,15 +51,13 @@ interface Options {
 type QueryResult = Savepoint | Array<object> | number | null;
 ```
 
-### Parameters
-
 | Param    | Type          | Description   |
 | :------- | :------------ | :------------ |
 | `query` | `string` or `Statement` | An SQL query or a Statement instance. |
 | `values` | `Array` | For non-DDL operations, values for parameters in the query. |
-| `options` | [`Options`](#options) | Extra parameters for the query. |
+| `options` | `Options` | Extra parameters for the query. |
 
-### Options
+**└ `Options`**
 
 | Param    | Type          | Applicable to | Description   |
 | :------- | :------------ | :------------ | :------------ |
@@ -75,6 +73,22 @@ type QueryResult = Savepoint | Array<object> | number | null;
 + *Null* - in all other cases
 
 ## Usage
+
+<details open><summary>Call patterns</summary>
+
+```js
+// Descripted DDL operation
+// With parser-level details logged to the console
+const rows = await client.query(
+    `ALTER TABLE users 
+    MODIFY COLUMN id int`,
+    { desc: 'Query description', inspect: true }
+);
+```
+
+</details>
+
+<details open><summary>Return types</summary>
 
 Run a DML operation (`CREATE`, `ALTER`, `DROP`, `RENAME`) and get back a reference to the savepoint associated with it *(See ➞ [Automatic-Schema-Versioning](Automatic-Schema-Versioning))*:
 
@@ -119,14 +133,4 @@ const rowCount = await client.query(
 console.log(rowCount); // 1
 ```
 
-## Using `options`
-
-```js
-// Descripted DDL operation
-// With parser-level details logged to the console
-const rows = await client.query(
-    `ALTER TABLE users 
-    MODIFY COLUMN id int`,
-    { desc: 'Query description', inspect: true }
-);
-```
+</details>
