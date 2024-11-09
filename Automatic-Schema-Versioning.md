@@ -1,8 +1,6 @@
-## Introducing Auto-Versioning
-
 ⚡️ *Create, alter, and drop schemas without needing to worry about versioning.*
 
-Meet Linked QL's Automatic Schema Savepoint and Rollback feature - a little addition to your database that does the heavy-lifting of schema versiong at the database level!
+Linked QL comes with the concept of versioning to your database, and along with it, a powerful rollback and rollforward system! Meet Automatic Schema Savepoints and Rollbacks!
 
 Here, you alter your schema and get back a reference to a "savepoint" automatically created for you:
 
@@ -17,7 +15,7 @@ const savepoint = await client.query(
 );
 ```
 
-And you can obtain said savepoint on-demand:
+And you are able obtain same savepoint on-demand:
 
 ```js
 const savepoint = await client.database('public').savepoint();
@@ -78,7 +76,11 @@ Roll back savepoint:
 
 ```js
 // SQL preview
-console.log(savepoint.restorePreview()); // DROP TABLE public.users CASCADE
+console.log(savepoint.restorePreview());
+// "DROP TABLE public.users CASCADE"
+```
+
+```js
 // Execute now (drops "users" table)
 await savepoint.rollback({
     desc: 'Users table unnecessary'
@@ -89,9 +91,39 @@ Roll forward savepoint:
 
 ```js
 // SQL preview
-console.log(savepoint.restorePreview()); // CREATE TABLE public.users (...)
+console.log(savepoint.restorePreview());
+// "CREATE TABLE public.users (...)"
+```
+
+```js
 // Execute now (recreates "users" table)
 await savepoint.recommit({
     desc: 'Users table necessary again'
 });
 ```
+
+Roll all the way back (or forward) to a point in time:
+
+```js
+// Rollback to a point
+let savepoint;
+while((savepoint = await client.database('public').savepoint()) && savepoint.versionTag() > 3) {
+    await savepoint.rollback({
+        desc: 'These changes are no more necessary'
+    });
+}
+```
+
+```js
+// Rollforward to a point
+let savepoint;
+while((savepoint = await client.database('public').savepoint({ lookAhead: true })) && savepoint.versionTag() <= 5) {
+    await savepoint.recommit({
+        desc: 'These changes are necessary again'
+    });
+}
+```
+
+You essentially get time travel in any direction - and as seamlessly as you move on a movie track!
+
+_✨ Meanwhile, your schema histories now live **as data** (**instead of as files**), making them queryable, analyzable, and even visualizable, just as regular data! Plus, the DB now essentially becomes the absolute source of truth for both itself and its client applications!_
