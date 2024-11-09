@@ -76,8 +76,10 @@ type QueryResult = Savepoint | Array<object> | number | null;
 
 <details open><summary>Call patterns</summary>
 
+Three-parameter call pattern:
+
 ```js
-// Three-parameter call pattern
+// Each parameter passed distinctly
 await client.query(
     `SELECT * FROM users WHERE name = $1`,
     ['John'],
@@ -85,17 +87,20 @@ await client.query(
 );
 ```
 
-```js
-// Two-parameter call pattern
-await client.query(
-    `SELECT * FROM users WHERE name = $1`, {
-    values: ['John'],
-    ...options
-});
-```
+Two-parameter call pattern:
 
 ```js
-// One-parameter call pattern
+// Values passed via second parameter
+await client.query(
+    `SELECT * FROM users WHERE name = $1`,
+    { values: ['John'], ...options }
+);
+```
+
+Single-parameter call pattern:
+
+```js
+// Everything in an object
 await client.query({
     query: `SELECT * FROM users WHERE name = $1`,
     values: ['John'],
@@ -105,10 +110,12 @@ await client.query({
 
 </details>
 
-<details open><summary>Additional options</summary>
+<details open><summary>The Options object</summary>
+
+Pass relevant additional options to a query:
 
 ```js
-// DDL operation with parser-level details logged to the console
+// Inspect query in the console
 const rows = await client.query(
     `ALTER TABLE users 
     MODIFY COLUMN id int`,
