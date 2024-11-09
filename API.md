@@ -52,12 +52,37 @@ While the primary query API in here is `client.query()`, Linked QL comes with th
 
 ## DQL APIs
 
-*(Docs coming soon)*
+These are the Data Query APIs.
+
+| API      | Description   |
+| :------- | :------------ |
+| [`SelectStatement`](SelectStatement-API) | The `SelectStatement` API |
 
 ## DML APIs
 
-*(Docs coming soon)*
+These are the Data Manipulation APIs.
+
+| API      | Description   |
+| :------- | :------------ |
+| [`InsertStatement`](InsertStatement-API) | The `InsertStatement` API |
+| [`UpsertStatement`](UpsertStatement-API) | The `UpsertStatement` API |
+| [`UpdateStatement`](UpdateStatement-API) | The `UpdateStatement` API |
+| [`DeleteStatement`](DeleteStatement-API) | The `DeleteStatement` API |
 
 ## DDL APIs
 
-*(Docs coming soon)*
+These are the Data Definition APIs.
+
+| API      | Description   |
+| :------- | :------------ |
+| [`CreateDatabase`](CreateDatabase-API) | The `CreateDatabase` API |
+| [`RenameDatabase`](RenameDatabase-API) | The `RenameDatabase` API |
+| [`AlterDatabase`](AlterDatabase-API) | The `AlterDatabase` API |
+| [`DropDatabase`](DropDatabase-API) | The `DropDatabase` API |
+
+| API      | Description   |
+| :------- | :------------ |
+| [`CreateTable`](CreateTable-API) | The `CreateTable` API |
+| [`RenameTable`](RenameTable-API) | The `RenameTable` API |
+| [`AlterTable`](AlterTable-API) | The `AlterTable` API |
+| [`DropTable`](DropTable-API) | The `DropTable` API |
