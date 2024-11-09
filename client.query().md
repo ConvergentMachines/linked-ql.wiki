@@ -115,23 +115,24 @@ console.log(rowCount); // 1
 | :------- | :------------ | :------------ | :------------ |
 | `desc` | string | DDL operations | the *commit* description. |
 | `noCreateSavepoint` | Boolean | DDL operations | a disable savepoint creation. |
-| `values` | Array | Non-DDL operations | values for parameters in the query |
 | `inspect` | Boolean | All operations | Log details of the query to the console. |
 
 ```js
-// Parameterize a query
+// Descripted DDL operation
 const rows = await client.query(
-    `SELECT * FROM users 
-    WHERE id = $1`,
-    { values: [4] }
+    `ALTER TABLE users 
+    MODIFY COLUMN id int`,
+    { desc: 'Query description' }
 );
 ```
 
 ```js
-// Log Parser-level details to the console
+// Parameterized query
+// With parser-level details logged to the console
 const rows = await client.query(
-    `ALTER TABLE users 
-    MODIFY COLUMN id int`,
+    `SELECT * FROM users 
+    WHERE id = $1`,
+    [4],
     { inspect: true }
 );
 ```
