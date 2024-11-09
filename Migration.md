@@ -30,26 +30,26 @@ You gain it in operational simplicity! No need to maintain a growing list of mig
 
 ## To Setup
 
-1. Make a directory within your application for database concerns. Linked QL will look in `./database` by default, but you are able to point Linked QL to your custom location when running Linked QL command.
+First, make a directory within your application for database concerns. Linked QL will look in `./database` by default, but you are able to point Linked QL to your custom location when running Linked QL command.
 
-2. Have your DB structure defined in a `schema.json` (or `schema.yml`) file in that directory. (Use the above `schema.json` file as a guide.)
+Next, have a `driver.js` file in that directory that has a *default export* function that returns a Linked QL instance. This will be imported and used by Linked QL to interact with your database. This could look something like:
 
-3. Have a `driver.js` file in that directory that has a *default export* function that returns a Linked QL instance. This will be imported and used by Linked QL to interact with your database. This could look something like:
+```js
+import pg from 'pg';
+import { SQLClient } from '@linked-db/linked-ql/sql';
 
-    ```js
-    import pg from 'pg';
-    import { SQLClient } from '@linked-db/linked-ql/sql';
+export default async function() {
+    const pgClient = new pg.Client({
+        host: 'localhost',
+        port: 5432,
+    });
+    await pgClient.connect();
+    const client = new SQLClient(pgClient, { dialect: 'postgres' });
+    return client;
+}
+```
 
-    export default async function() {
-        const pgClient = new pg.Client({
-            host: 'localhost',
-            port: 5432,
-        });
-        await pgClient.connect();
-        const client = new SQLClient(pgClient, { dialect: 'postgres' });
-        return client;
-    }
-    ```
+Now, have your DB structure defined in a `schema.json` (or `schema.yml`) file in that directory. (Use the above `schema.json` file as a guide.)
 
 ## To Operate
 
