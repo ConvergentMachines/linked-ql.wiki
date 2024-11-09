@@ -1,23 +1,6 @@
+Here are some examples written in both SQL and the Object-Based and Function-Based Query Builders.
 
-## DQL
-
-+ [`SELECT`](#SELECT.md)
-
-## DML
-
-+ [`INSERT`](#INSERT.md)
-+ [`UPSERT`](#UPSERT.md)
-+ [`UPDATE`](#UPDATE.md)
-+ [`DELETE`](#DELETE.md)
-
-## DDL
-
-+ [`CREATE`](#CREATE.md)
-+ [`ALTER`](#ALTER.md)
-+ [`DROP`](#DROP.md)
-+ [`RENAME`](#RENAME.md)
-
-## EXPR
+## Example 1:
 
 
 ```js
@@ -76,7 +59,7 @@ const result = await client.database('public').table('users').select(
 );
 ```
 
-<details><summary><i>Example 3:</i></summary>
+## Example 3:
 
 ```js
 // (a): A non-basic query with order by
@@ -142,9 +125,7 @@ const result = await client.database('public').table('users').select(
 );
 ```
 
-</details>
-
-<details><summary><i>Example 4:</i></summary>
+## Example 4:
 
 ```js
 // (a): A basic query with JSON formatting
@@ -183,9 +164,7 @@ const result = await client.database('public').table('users').select([
 ]);
 ```
 
-</details>
-
-<details><summary><i>Example 5:</i></summary>
+## Example 5:
  
 ```js
 // (a): A path-based relational query
@@ -236,9 +215,7 @@ const result = await client.database('public').table('books').select(
 );
 ```
 
-</details>
-
-<details><summary><i>Example 6:</i></summary>
+## Example 6:
 
 ```js
 // (a): Same relational query with formatting
@@ -288,6 +265,3 @@ const result = await client.database('public').table('books').select(
     ] }
 );
 ```
-
-</details>
-

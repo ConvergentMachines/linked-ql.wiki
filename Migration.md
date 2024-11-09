@@ -97,7 +97,7 @@ Simply edit your schema file in-place: add new objects, drop existsing ones, or 
 >                         // array or string like "varchar" - required
 >                         "type": ["varchar", 101],
 >                         // string or ExpressionConstraintSchemaSpec
->                         "expression": "(first_name || ' ' || last_name)"
+>                         "expression": { "join": ["first_name", " ", "last_name"]}
 >                     },
 >                     {
 >                         // string - required
@@ -109,7 +109,7 @@ Simply edit your schema file in-place: add new objects, drop existsing ones, or 
 >                         // boolean
 >                         "notNull": true,
 >                         // string or CheckConstraintSchemaSpec
->                         "matches": "(email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')"
+>                         "check": { "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] } }
 >                     },
 >                     {
 >                         // string - required
@@ -119,7 +119,7 @@ Simply edit your schema file in-place: add new objects, drop existsing ones, or 
 >                         // boolean
 >                         "notNull": true,
 >                         // ForeignKeySchemaSpec
->                         "references": {
+>                         "foreignKey": {
 >                             // string or string[] like ["database_2", "users"] - required
 >                             "targetTable": "users",
 >                             // string[] - required
@@ -169,7 +169,7 @@ Simply edit your schema file in-place: add new objects, drop existsing ones, or 
 >                         // string - required
 >                         "type": "CHECK",
 >                         // string - required
->                         "expr": "(email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')"
+>                         "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] }
 >                     }
 >                 ],
 >                 // IndexSchemaSpec[]
