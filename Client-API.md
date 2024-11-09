@@ -2,7 +2,7 @@
 
 | API      | Description   |
 | :------- | :------------ |
-| [`client.query()`](#clientquery) | Run an arbitrary query. |
+| [`client.query()`](client.query()) | Run an arbitrary query. |
 | [`client.createDatabase()`](#clientcreatedatabase) | Programmatically perform a `CREATE DATABASE` operation. |
 | [`client.renameDatabase()`](#clientrenamedatabase) | Programmatically perform a `RENAME DATABASE` operation. |
 | [`client.alterDatabase()`](#clientalterdatabase) | Programmatically perform an `ALTER DATABASE` operation. |
@@ -21,7 +21,7 @@ Obtain the Linked QL client for your database as shown in the [getting started](
 ## `client.query()`:
 
 <details><summary>
-Run any SQL query.
+Run an arbitrary query.
 <pre><code>client.query(sql: string, options?: Options): Promise&lt;Savepoint | Array&lt;object&gt;&gt;</code></pre></summary>
 
 ⚙️ Spec:
