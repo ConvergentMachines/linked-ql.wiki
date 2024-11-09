@@ -68,6 +68,7 @@ const rowCount = await table.count({ where: { col1: 'val1' } });
 <details><summary>
 Dynamically run a <code>SELECT</code> query.
 <pre><code>table.select(fields?: (string | Function)[] = *, modifiers?: object | Function | number | true): Promise&lt;Array&lt;object&gt; | object&gt;</code></pre>
+
 <pre><code>table.select(modifiers?: object | Function | number | true): Promise&lt;Array&lt;object&gt; | object&gt;</code></pre></summary>
 
 ⚙️ Spec:
