@@ -1,17 +1,15 @@
 Linked QL supports a few JSON-like syntaxes for modelling structure.
 
-| Syntax | Equivalent Function (Postgres) | Equivalent Function (MySQL) |
-| :---: | :---: | :---: |
-| `{ expr1, expr2 AS key, ... }` | `JSON_BUILD_OBJECT()` | `JSON_OBJECT()` |
-| `[ expr1, expr2 ]` | `JSON_BUILD_ARRAY()` | `JSON_ARRAY()` |
-| `expr1[]` | `JSON_AGG()` | `JSON_ARRAYAGG()` |
+| Syntax | Syntax | Equivalent Function (Postgres) | Equivalent Function (MySQL) |
+| :---: | :---: | :---: | :---: |
+| Model objects | `{ expr1, expr2 AS key, ... }` | `JSON_BUILD_OBJECT()` | `JSON_OBJECT()` |
+| Model arrays | `[ expr1, expr2 ]` | `JSON_BUILD_ARRAY()` | `JSON_ARRAY()` |
+| Aggregate an expr | `expr1[]` | `JSON_AGG()` | `JSON_ARRAYAGG()` |
 
 ## Example 1:
 
-*Select fields in both object and array forms*
-
 ```js
-// Object and array sugars
+// Model objects and arrays
 const result = await client.query(
     `SELECT
         name,
@@ -50,10 +48,8 @@ console.log(result);
 
 ## Example 2:
 
-*Select an aggregate of a column*
-
 ```js
-// Aggregation sugar
+// Aggregate a column
 const result = await client.query(
     `SELECT
         email[] as emails
