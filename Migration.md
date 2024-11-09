@@ -241,8 +241,11 @@ Notice that Linked QL automatically adds a version number to each database schem
 ]
 ```
 
-That said, if you have your production database separate from the default database that you directly commit to:
-
-+ Use [`linkedql replicate`](LinkedQL-Replicate) to replicate all changes in your development database in your production database.
-
 Details of these commands and others are in the [CLI](CLI) area.
+
+## To Deploy
+
+If you have your production database separate from the default database that you directly commit to:
+
++ Use [`linkedql replicate`](LinkedQL-Replicate) to replicate all changes in your development database in your production database. (See [`linkedql replicate`](LinkedQL-Replicate) for details.)
+
