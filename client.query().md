@@ -51,11 +51,21 @@ interface Options {
 type QueryResult = Savepoint | Array<object> | number | null;
 ```
 
+### Parameters
+
 | Param    | Type          | Description   |
 | :------- | :------------ | :------------ |
 | `query` | `string` or `Statement` | An SQL query or a Statement instance. |
 | `values` | `Array` | For non-DDL operations, values for parameters in the query. |
-| `options` | [`Options`](#using-options) | Extra parameters for the query. |
+| `options` | [`Options`](#options) | Extra parameters for the query. |
+
+### Options
+
+| Param    | Type          | Applicable to | Description   |
+| :------- | :------------ | :------------ | :------------ |
+| `desc` | string | DDL operations | the *commit* description. |
+| `noCreateSavepoint` | Boolean | DDL operations | a disable savepoint creation. |
+| `inspect` | Boolean | All operations | Log details of the query to the console. |
 
 ## Return Value
 
@@ -110,12 +120,6 @@ console.log(rowCount); // 1
 ```
 
 ## Using `options`
-
-| Param    | Type          | Applicable to | Description   |
-| :------- | :------------ | :------------ | :------------ |
-| `desc` | string | DDL operations | the *commit* description. |
-| `noCreateSavepoint` | Boolean | DDL operations | a disable savepoint creation. |
-| `inspect` | Boolean | All operations | Log details of the query to the console. |
 
 ```js
 // Descripted DDL operation
