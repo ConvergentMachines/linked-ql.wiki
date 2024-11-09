@@ -1,42 +1,31 @@
-Here we talk about the `client.query()` method in more detail along with other Linked QL APIs that essentially let you programmatically do the same things possible with `client.query()`.
+This is a coverage of the Linked QL API docs.
 
-As an example of one of these APIs, a `CREATE DATABASE` operation...
+## High Level APIs
 
-```js
-const savepoint = await client.query('CREATE DATABASE IF NOT EXISTS database_1');
-```
+These are the high-level database abstraction APIs in Linked QL.
 
-could be programmatically achieved as:
++ [`Client`](Client-API)
++ [`Database`](Database-API)
++ [`Table`](Table-API)
++ [`Savepoint`](Savepoint-API)
 
-```js
-const savepoint = await client.createDatabase('database_1', { ifNotExists: true });
-```
+<detail><summary>Concepts<summary>
 
-That said, while the `createDatabase()` method is associated with the base `Client` object, the different programmatic query APIs in Linked QL are actually organized into three hierarchical scopes:
+For a good mental model, the `Client`, `Database`, and `Table` APIs are related in the following hierarchy:
 
-+ the top-level scope (represented by the [`Client`](Client-API) interface), featuring methods such as: `createDatabase()`, `alterDatabase()`, `dropDatabase()`, `hasDatabase()`, `describeDatabase()`
++ `Client`:
+    + `.database()` ➞ `Database`:
+        + `.table()` ➞ `Table`:
+            + `.select()`, `.insert()`, `.upsert()`, `.update()`, `.delete()`
 
-+ the database-level scope (represented by a certain [`Database`](Database-API) interface), featuring methods such as: `createTable()`, `alterTable()`, `dropTable()`, `hasTable()`, `describeTable()`
-
-+ the table-level scope (represented by a certain [`Table`](Table-API) interface), featuring methods such as: `select()`, `insert()`, `upsert()`, `update()`, `delete()`
-
-Each object provides a way to narrow in to the next; e.g. from the top-level scope to a database scope...
-
-```js
-const database_1 = client.database('database_1');
-```
-
-and from there to a table scope:
-
-```js
-const table_1 = database.table('table_1');
-```
-
-These APIs at play would look something like:
+These APIs at play could look something like:
 
 ```js
 // Create database "database_1"
-await client.createDatabase('database_1', { ifNotExists: true });
+await client.createDatabase(
+    'database_1',
+    { ifNotExists: true }
+);
 ```
 
 ```js
@@ -58,11 +47,18 @@ await client.database('database_1').table('table_1').insert({
 });
 ```
 
-## Primary APIs
+While the primary query API in here is `client.query()`, Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
 
-+ [`Client`](Client-API)
-+ [`Database`](Database-API)
-+ [`Table`](Table-API)
-+ [`Savepoint`](Savepoint-API)
+</detail>
 
-## Schema APIs
+## DQL APIs
+
+*(Docs coming soon)*
+
+## DML APIs
+
+*(Docs coming soon)*
+
+## DDL APIs
+
+*(Docs coming soon)*
