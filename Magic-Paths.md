@@ -1,3 +1,87 @@
+## Introducing Magic Paths
+
+💥 *Express relationships graphically! You shouldn't always have to write JOINS!*
+
+Meet Linked QL's magic path operators, a syntax extension to SQL, that lets you connect to columns on other tables without writing a single JOIN clause. Linked QL uses heuristics on your DB structure to figure out the details and the relevant JOINS behind the scenes.
+
+Where you normally would write...
+
+```sql
+-- Regular SQL
+SELECT title, users.fname AS author_name FROM posts
+LEFT JOIN users ON users.id = posts.author
+```
+
+Linked QL lets you draw a path to express the relationship:
+
+```sql
+-- Linked QL
+SELECT title, author ~> fname AS author_name FROM posts
+```
+
+And here's a scenario showing a typical schema and an example query each:
+
+```sql
+-- The users table
+CREATE TABLE users (
+    id int primary key generated always as identity,
+    title varchar,
+    name varchar,
+    role int references roles (id),
+    created_time timestamp
+);
+-- The books table
+CREATE TABLE books (
+    id int primary key generated always as identity,
+    title varchar,
+    content varchar,
+    author int references users (id),
+    created_time timestamp
+);
+```
+
+```sql
+-- Regular SQL
+SELECT book.id, book.title, content, book.created_time, user.id AS author_id, user.title AS author_title, user.name AS author_name 
+FROM books AS book LEFT JOIN users AS user ON user.id = book.author
+```
+
+```sql
+-- Linked QL
+SELECT id, title, content, created_time, author ~> id, author ~> title, author ~> name 
+FROM books
+```
+
+✨ _Now, that translates to about 50% code, plus whole namespacing exercise, having been eliminated! Yet, no questions asked about your schema, and none of the usual upfront relationship mapping!_
+
+Taking things further, you are able to chain these operators to any level for your multi-level relationships:
+
+```sql
+-- Linked QL
+SELECT * FROM books
+WHERE author ~> role ~> codename = 'admin'
+```
+
+and for the different forms of relationships out there (one-to-many, many-to-one, many-to-many), path operators can go in any direction:
+
+```sql
+-- Linked QL
+SELECT * FROM users
+WHERE author <~ books ~> title = 'Beauty and the Beast'
+```
+
+Plus, with Linked QL being a *superset* of SQL, you can combine the new magic together with the old LEFT JOIN/RIGHT JOIN/etc clauses with zero implications:
+
+```sql
+-- Linked QL
+SELECT users.* FROM users, some_other_table.id
+LEFT JOIN some_other_table USING some_other_condition
+WHERE author <~ books ~> title = 'Beauty and the Beast'
+```
+
+giving you just the right tool for the job in every scenario: the regular JOINS for whatever calls for them; magic paths for when the very JOINS are an overkill!
+
+*✨ We think this will make a lot of your tooling and manual work around SQL obsolete and your codebase saner! You essentially get back SQL - and with it, a dose of magic!*
 
 ## Example 1:
 

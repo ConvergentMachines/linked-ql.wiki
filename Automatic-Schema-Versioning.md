@@ -1,5 +1,10 @@
+## Introducing Auto-Versioning
 
-> ✨ Alter your database and get back a reference to a "savepoint" automatically created for you
+⚡️ *Create, alter, and drop schemas without needing to worry about versioning.*
+
+Meet Linked QL's Automatic Schema Savepoint and Rollback feature - a little addition to your database that does the heavy-lifting of schema versiong at the database level!
+
+Here, you alter your schema and get back a reference to a "savepoint" automatically created for you:
 
 ```js
 // Alter schema
@@ -12,13 +17,13 @@ const savepoint = await client.query(
 );
 ```
 
-> ✨ Or obtain said savepoint on-demand
+And you can obtain said savepoint on-demand:
 
 ```js
 const savepoint = await client.database('public').savepoint();
 ```
 
-> ✨ Inspect savepoint
+Inspect savepoint:
 
 ```js
 // Some details
@@ -69,7 +74,7 @@ console.log(savepoint.jsonfy());
 > 
 > </details>
 
-> ✨ Roll back savepoint
+Roll back savepoint:
 
 ```js
 // SQL preview
@@ -80,7 +85,7 @@ await savepoint.rollback({
 });
 ```
 
-> ✨ Roll forward savepoint
+Roll forward savepoint:
 
 ```js
 // SQL preview

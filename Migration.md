@@ -7,15 +7,15 @@ A `schema.json` file has the general form:
 ```js
 [
     {
-        // string
+        // Database name
         "name": "database_1",
-        // TableSchemaSpec[]
+        // List of tables
         "tables": []
     },
     {
-        // string
+        // Database name
         "name": "database_2",
-        // TableSchemaSpec[]
+        // List of tables
         "tables": []
     }
 ]
@@ -28,34 +28,9 @@ If you had the above somewhere in your application, say at `./database/schema.js
 
 You gain it in operational simplicity! No need to maintain a growing list of migration files or manually write your DDL commands and their corresponding rollback commands.
 
-⚡️ You also get to see a version number on each database object in your local schema file automatically managed by Linked QL—essentially incrementing on each commit operation, and decrementing on each restore operation.
-
-Here's how that may look after each commit or restore operation:
-
-```js
-[
-    {
-        // string
-        "name": "database_1",
-        // Version tag automatically managed by Linked QL
-        "version": 2,
-        // TableSchemaSpec[]
-        "tables": []
-    },
-    {
-        // string
-        "name": "database_2",
-        // Version tag automatically managed by Linked QL
-        "version": 7,
-        // TableSchemaSpec[]
-        "tables": []
-    }
-]
-```
-
 ## To Setup
 
-1. Make a directory within your application for database concerns. Linked QL will look in `./database` by default, but you are able to point Linked QL to your custom location per Linked QL command.
+1. Make a directory within your application for database concerns. Linked QL will look in `./database` by default, but you are able to point Linked QL to your custom location when running Linked QL command.
 
 2. Have your DB structure defined in a `schema.json` (or `schema.yml`) file in that directory. (Use the above `schema.json` file as a guide.)
 
@@ -63,7 +38,7 @@ Here's how that may look after each commit or restore operation:
 
     ```js
     import pg from 'pg';
-    import SQLClient from '@linked-db/linked-ql/sql';
+    import { SQLClient } from '@linked-db/linked-ql/sql';
 
     export default async function() {
         const pgClient = new pg.Client({
@@ -226,7 +201,7 @@ Simply edit your schema file in-place: add new objects, drop existsing ones, or 
 > 
 > </details>
 
-To rename a database or table or column or constraint or index, use a temporary attribute (called a diff tag) to specify the new name: `$name`, while the old name remains in place:
+To rename a database or table or column or constraint or index, use a temporary attribute (called a diff tag) to specify the new name: `$name`, while leaving the old name in place:
 
 ```js
 {
@@ -235,13 +210,38 @@ To rename a database or table or column or constraint or index, use a temporary 
 }
 ```
 
-Old names are needed in-place to have an object map with their corresponding instance during migration. The temporary diff tag (`$name`) is automatically removed after new name has been picked up by Linked QL during migration.
+Old names are needed in-place as a means of identification when diffing against your active DB schema. The temporary diff tag (`$name`) is automatically removed after new name has been picked up by Linked QL during migration.
+
+On having made changes:
 
 + Use [`linkedql commit`](LinkedQL-Commit) to walk through your staged local changes and interactively perform a commit against your database.
 + Use [`linkedql rollback`](LinkedQL-Rollback) to walk through the latest savepoint at each database and interactively perform a rollback operation.
 + Use [`linkedql rollforward`](LinkedQL-Rollforward) to walk through the latest savepoint at each database and interactively perform a roll forward operation.
 
-If you have your production database separate from the default database that you directly commit to:
+Notice that Linked QL automatically adds a version number to each database schema in your local schema file after running any of the above commands:
+
+```js
+[
+    {
+        // Database name
+        "name": "database_1",
+        // Version tag automatically managed by Linked QL
+        "version": 2,
+        // List of tables
+        "tables": []
+    },
+    {
+        // Database name
+        "name": "database_2",
+        // Version tag automatically managed by Linked QL
+        "version": 7,
+        // List of tables
+        "tables": []
+    }
+]
+```
+
+That said, if you have your production database separate from the default database that you directly commit to:
 
 + Use [`linkedql replicate`](LinkedQL-Replicate) to replicate all changes in your development database in your production database.
 
