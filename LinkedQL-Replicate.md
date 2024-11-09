@@ -76,7 +76,7 @@ The actual replication process via the `linkedql replicate` command, typically d
 }
 ```
 
-#### Conflict
+#### Conflicts
 
 A situation caused when target database is modified outside of the replication process and thus goes out of sync with *origin* database. Currently Linked QL does not implement any conflict resolution mechanism; conflicts are thrown and the replication process is aborted.
 
