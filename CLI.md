@@ -15,12 +15,14 @@ The command name is `linkedql` abd its assiciated commands are:
 | [`linkedql clear-histories`](LinkedQL-Clear-Histories) | Permanently erase savepoint histories. |
 | [`linkedql replicate`](LinkedQL-Replicate) | Replicate schema histories in a second database. |
 
+<!--
 Some commands have been renamed from earlier versions of Linked QL (`< 0.2.x`):
 
 + `linkedql migrate` -> `linkedql commit`
 + `linkedql state` -> `linkedql savepoints`
 
 Flags have changed significantly. You're are encouraged to migrate to Linked QL `0.2`.
+-->
 
 ## Usage
 
