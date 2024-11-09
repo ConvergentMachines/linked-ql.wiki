@@ -3,7 +3,10 @@ Run an arbitrary query.
 ## Syntax
 
 ```js
-client.query(sql: string | StatementInterface, options?: Options): Promise&lt;Savepoint | Array&lt;object&gt;&gt;
+client.query(
+    query: string | StatementInterface,
+    options?: Options
+): Promise<Savepoint | Array<object>>
 ```
 
 | Param    | Type          | Description   |
