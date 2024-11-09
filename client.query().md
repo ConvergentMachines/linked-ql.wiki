@@ -6,7 +6,7 @@ Run an arbitrary query.
 client.query(
     query: string | Statement,
     values?: any[],
-    options?: Options
+    options?: QueryOptions
 ): Promise<QueryResult>;
 ```
 
@@ -15,7 +15,7 @@ client.query(
     query: string | Statement, 
     arg: {
         values?: any[];
-    } & Options
+    } & QueryOptions
 ): Promise<QueryResult>;
 ```
 
@@ -24,7 +24,7 @@ client.query(
     arg: {
         query: string | Statement;
         values?: any[];
-    } & Options
+    } & QueryOptions
 ): Promise<QueryResult>;
 ```
 
@@ -44,7 +44,7 @@ type Statement =
     | AlterTable 
     | DropTable;
 
-interface Options {
+interface QueryOptions {
     [key: string]: any;
 }
 
@@ -55,9 +55,9 @@ type QueryResult = Savepoint | Array<object> | number | null;
 | :------- | :------------ | :------------ |
 | `query` | `string` or `Statement` | An SQL query or a Statement instance. |
 | `values` | `Array` | For non-DDL operations, values for parameters in the query. |
-| `options` | `Options` | Extra parameters for the query. |
+| `options` | `QueryOptions` | Extra parameters for the query. |
 
-**└ `Options`**
+**└ `QueryOptions`**
 
 | Param    | Type          | Applicable to | Description   |
 | :------- | :------------ | :------------ | :------------ |
@@ -67,10 +67,10 @@ type QueryResult = Savepoint | Array<object> | number | null;
 
 ## Return Value
 
-+ *Array*: the query result set - when it's a DQL operation (`SELECT`) or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause
-+ *Number*: a number indicating number of rows processed by the query - when it's a DML operation without a `RETURNING` clause
-+ *Savepoint*: a Savepoint instance - when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`) *(See ➞ [`Savepoint`](Savepoint-API))*
-+ *Null* - in all other cases
++ `Array`: the query result set - when it's a DQL operation (`SELECT`) or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause
++ `number`: a number indicating number of rows processed by the query - when it's a DML operation without a `RETURNING` clause
++ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` - when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`)
++ `Null` - in all other cases
 
 ## Usage
 
@@ -110,7 +110,7 @@ await client.query({
 
 </details>
 
-<details open><summary>The Options object</summary>
+<details open><summary>The <code>QueryOptions</code> object</summary>
 
 Pass relevant additional options to a query:
 

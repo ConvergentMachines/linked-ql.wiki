@@ -3,20 +3,30 @@
 | API      | Description   |
 | :------- | :------------ |
 | [`client.query()`](client.query()) | Run an arbitrary query. |
-| [`client.createDatabase()`](#clientcreatedatabase) | Programmatically perform a `CREATE DATABASE` operation. |
-| [`client.renameDatabase()`](#clientrenamedatabase) | Programmatically perform a `RENAME DATABASE` operation. |
-| [`client.alterDatabase()`](#clientalterdatabase) | Programmatically perform an `ALTER DATABASE` operation. |
-| [`client.dropDatabase()`](#clientdropdatabase) | Programmatically perform a `DROP DATABASE` operation. |
-| [`client.hasDatabase()`](#clienthasdatabase) | Programmatically see if a database exists. |
-| [`client.databases()`](#clientdatabases) | Get the list of databases. |
-| [`client.database()`](#clientdatabase) | Obtain a `Database` instance. |
-| [`client.schema()`](#clientschema) | Obtain the root schema instance. |
-| [`client.listen()`](#clientlisten) | Bind an event listener. |
-| [`client.getPID()`](#clientgetpid) | Get your client connection ID. |
+| [`client.createDatabase()`](client.createDatabase()) | Programmatically perform a `CREATE DATABASE` operation. |
+| [`client.renameDatabase()`](client.renameDatabase()) | Programmatically perform a `RENAME DATABASE` operation. |
+| [`client.alterDatabase()`](client.alterDatabase()) | Programmatically perform an `ALTER DATABASE` operation. |
+| [`client.dropDatabase()`](client.dropDatabase()) | Programmatically perform a `DROP DATABASE` operation. |
+| [`client.hasDatabase()`](client.hasDatabase()) | Programmatically see if a database exists. |
+| [`client.databases()`](client.databases()) | Get the list of databases. |
+| [`client.database()`](client.database()) | Obtain a `Database` instance. |
+| [`client.schema()`](client.schema()) | Obtain the root schema instance. |
+| [`client.listen()`](client.listen()) | Bind an event listener. |
+| [`client.getPID()`](client.getPID()) | Get your client connection ID. |
 
 ## Usage
 
 Obtain the Linked QL client for your database as shown in the [getting started](https://github.com/linked-db/linked-ql/) guide.
+
+
+
+
+
+
+
+
+
+
 
 ## `client.query()`:
 
@@ -130,6 +140,16 @@ Some additional parameters via `options`:
 
 </details>
 
+
+
+
+
+
+
+
+
+
+
 ## `client.alterDatabase()`:
 
 <details><summary>
@@ -164,6 +184,20 @@ const savepoint = await client.alterDatabase({ name: 'database_1', tables: ['tab
 ```
 
 </details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## `client.dropDatabase()`:
 
