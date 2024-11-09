@@ -78,7 +78,7 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-Alter to the column level:
+Alter to the columns level:
 
 ```js
 // Manipulate columns
@@ -99,6 +99,8 @@ const savepoint = await client.alterDatabase(
     { desc: 'Exteensive changes to support planned features' }
 );
 ```
+
+Alter to the constraints level:
 
 ```js
 // Manipulate constraints
