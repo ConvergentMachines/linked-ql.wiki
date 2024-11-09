@@ -8,11 +8,14 @@ Linked QL supports a few JSON-like syntaxes for modelling structure.
 
 ## Example 1:
 
+*Select fields in both object and array forms*
+
 ```js
 // Object and array sugars
 const result = await client.query(
     `SELECT
         name,
+        email,
         { email, phone AS mobile } AS contact1,
         [ email, phone ] AS contact2
     FROM users`
@@ -46,6 +49,8 @@ console.log(result);
 > </details>
 
 ## Example 2:
+
+*Select an aggregate of a column*
 
 ```js
 // Aggregation sugar
