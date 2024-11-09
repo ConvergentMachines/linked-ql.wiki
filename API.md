@@ -4,16 +4,14 @@ This is a progressive documentation of the Linked QL API.
 
 These are the high-level database abstraction APIs in Linked QL.
 
-| Command  | Description   |
+| API  | Description   |
 | :------- | :------------ |
 | [`Client`](Client-API) | The top-level Linked QL API |
 | [`Database`](Database-API) | The database-level Linked QL API |
 | [`Table`](Table-API) | The table-level Linked QL API |
 | [`Savepoint`](Savepoint-API) | The Savepoint API |
 
-<details><summary>Usage</summary>
-
-The `Client`, `Database`, and `Table` APIs are related hierarchically. A good mental model for this relationship is:
+The `Client`, `Database`, and `Table` APIs have the following relationship:
 
 ```js
 Client
@@ -51,8 +49,6 @@ await client.database('database_1').table('table_1').insert({
 ```
 
 While the primary query API in here is `client.query()`, Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
-
-</details>
 
 ## DQL APIs
 
