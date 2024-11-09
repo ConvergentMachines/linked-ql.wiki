@@ -30,7 +30,7 @@ You gain it in operational simplicity! No need to maintain a growing list of mig
 
 ## To Setup
 
-First, make a directory within your application for database concerns. Linked QL will look in `./database` by default, but you are able to point Linked QL to your custom location when running Linked QL command.
+First, make a directory within your application for database concerns. Linked QL will look in `./database` by default, but you are able to point Linked QL to your custom location when running Linked QL commands.
 
 Next, have a `driver.js` file in that directory that has a *default export* function that returns a Linked QL instance. This will be imported and used by Linked QL to interact with your database. This could look something like:
 
