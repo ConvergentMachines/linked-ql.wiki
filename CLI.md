@@ -1,21 +1,26 @@
 The Linked QL CLI is a beautiful little utility that comes with your Linked QL installation. It gives you a seamless command-line interface over some of Linked QL's most powerful features: Automatic Schema Savepoints and Rollbacks and Diff-Based Migrations!
 
-The command name is `linkedql`.
+The command name is `linkedql` abd its assiciated commands are:
+
++ [`linkedql commit`](LinkedQL-Commit)
++ [`linkedql rollback`](LinkedQL-Rollback)
++ [`linkedql rollforward`](LinkedQL-Rollforward)
++ [`linkedql restore`](LinkedQL-Restore)
++ [`linkedql refresh`](LinkedQL-Refresh)
++ [`linkedql generate`](LinkedQL-Generate)
++ [`linkedql savepoints`](LinkedQL-Savepoints)
++ [`linkedql dump-histories`](LinkedQL-Dump-Histories)
++ [`linkedql clear-histories`](LinkedQL-Clear-Histories)
++ [`linkedql replicate`](LinkedQL-Replicate)
+
+Some commands have been renamed from earlier versions of Linked QL (`< 0.2.x`):
+
++ `linkedql migrate` -> `linkedql commit`
++ `linkedql state` -> `linkedql savepoints`
+
+Flags have changed significantly. You're are encouraged to migrate to Linked QL `0.2`.
 
 ## Usage
-
-+ $ [`linkedql commit`](LinkedQL-Commit)
-+ $ [`linkedql rollback`](LinkedQL-Rollback)
-+ $ [`linkedql rollforward`](LinkedQL-Rollforward)
-+ $ [`linkedql restore`](LinkedQL-Restore)
-+ $ [`linkedql refresh`](LinkedQL-Refresh)
-+ $ [`linkedql generate`](LinkedQL-Generate)
-+ $ [`linkedql savepoints`](LinkedQL-Savepoints)
-+ $ [`linkedql dump-histories`](LinkedQL-Dump-Histories)
-+ $ [`linkedql clear-histories`](LinkedQL-Clear-Histories)
-+ $ [`linkedql replicate`](LinkedQL-Replicate)
-
-## Concepts
 
 The `linkedql` command operates at the scope of your Linked QL installation, and so, for non-global installation of Linked QL, you'll need the `npx` prefix to run. E.g.
 
