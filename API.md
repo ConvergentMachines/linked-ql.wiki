@@ -11,7 +11,9 @@ These are the high-level database abstraction APIs in Linked QL.
 | [`Table`](Table-API) | The table-level Linked QL API |
 | [`Savepoint`](Savepoint-API) | The Savepoint API |
 
-The `Client`, `Database`, and `Table` APIs have the following relationship:
+### Usage
+
+Above, the `Client`, `Database`, and `Table` APIs have the following relationship:
 
 ```js
 Client
