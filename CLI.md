@@ -2,7 +2,7 @@ The Linked QL CLI is a beautiful little utility that comes with your Linked QL i
 
 The command name is `linkedql` abd its assiciated commands are:
 
-| Command   | Description  |
+| Command  | Description   |
 | :------- | :------------ |
 | [`linkedql commit`](LinkedQL-Commit) | Interactively commit local chnages to your database. |
 | [`linkedql rollback`](LinkedQL-Rollback) | Interactively roll back latest changes on your database. |

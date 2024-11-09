@@ -1,18 +1,18 @@
 *Client* is the top-level object in Linked QL. Each instance implements the following interface:
 
-<details><summary>See content</summary>
-
-+ [`client.query()`](#clientquery)
-+ [`client.createDatabase()`](#clientcreatedatabase)
-+ [`client.renameDatabase()`](#clientrenamedatabase)
-+ [`client.alterDatabase()`](#clientalterdatabase)
-+ [`client.dropDatabase()`](#clientdropdatabase)
-+ [`client.hasDatabase()`](#clienthasdatabase)
-+ [`client.databases()`](#clientdatabases)
-+ [`client.database()`](#clientdatabase)
-+ [`client.schema()`](#clientschema)
-
-</details>
+| Command  | Description   |
+| :------- | :------------ |
+| [`client.query()`](#clientquery) | Run an arbitrary query. |
+| [`client.createDatabase()`](#clientcreatedatabase) | Programmatically perform a `CREATE DATABASE` operation. |
+| [`client.renameDatabase()`](#clientrenamedatabase) | Programmatically perform a `RENAME DATABASE` operation. |
+| [`client.alterDatabase()`](#clientalterdatabase) | Programmatically perform an `ALTER DATABASE` operation. |
+| [`client.dropDatabase()`](#clientdropdatabase) | Programmatically perform a `DROP DATABASE` operation. |
+| [`client.hasDatabase()`](#clienthasdatabase) | Programmatically see if a database exists. |
+| [`client.databases()`](#clientdatabases) | Get the list of databases. |
+| [`client.database()`](#clientdatabase) | Obtain a `Database` instance. |
+| [`client.schema()`](#clientschema) | Obtain the root schema instance. |
+| [`client.listen()`](#clientlisten) | Bind an event listener. |
+| [`client.getPID()`](#clientgetpid) | Get your client connection ID. |
 
 ## `client.query()`:
 
