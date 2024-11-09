@@ -11,12 +11,13 @@ These are the high-level database abstraction APIs in Linked QL.
 
 <details><summary>Concepts</summary>
 
-For a good mental model, the `Client`, `Database`, and `Table` APIs are related in the following hierarchy:
+The `Client`, `Database`, and `Table` APIs are related hierarchically. A good mental model for this relationship is:
 
-+ `Client`:
-    + `.database()` ➞ `Database`:
-        + `.table()` ➞ `Table`:
-            + `.select()`, `.insert()`, `.upsert()`, `.update()`, `.delete()`
+```js
+Client
+    .database(): Database
+        .table(): Table
+```
 
 These APIs at play could look something like:
 
