@@ -106,7 +106,7 @@ giving you just the right tool for the job in every scenario: the regular JOINS 
 > </details>
 
 ```js
-// A basic JOIN using magic paths | MANY-TO-ONE
+// A basic JOIN using magic paths | On a MANY-TO-ONE relationship
 const result = await client.query(
     `SELECT
         title,
@@ -165,7 +165,7 @@ console.log(result);
 > </details>
 
 ```js
-// Same query but structured via JSON formatting | MANY-TO-ONE
+// Same query but structured via JSON sugars | On a MANY-TO-ONE relationship
 const result = await client.query(
     `SELECT
         title,
@@ -223,7 +223,7 @@ console.log(result);
 > </details>
 
 ```js
-// A multi-level JOIN using magic paths | MANY-TO-ONE
+// A multi-level JOIN using magic paths | On a MANY-TO-ONE relationship
 const result = await client.query(
     `SELECT
         name,
@@ -281,7 +281,7 @@ console.log(result);
 > </details>
 
 ```js
-// A basic one-to-many JOIN using magic paths | ONE-TO-MANY
+// A basic JOIN using reverse magic paths | On a ONE-TO-MANY relationship
 const result = await client.query(
     `SELECT
         name,
@@ -349,7 +349,7 @@ console.log(result);
 > </details>
 
 ```js
-// Same query but structured and aggregated via JSON formatting | ONE-TO-MANY
+// Same query but structured and aggregated via JSON sugars | On a ONE-TO-MANY relationship
 const result = await client.query(
     `SELECT
         name,
@@ -425,7 +425,7 @@ console.log(result);
 > </details>
 
 ```js
-// A basic multi-dimensional INSERT | MANY-TO-ONE
+// A basic multi-dimensional INSERT | On a MANY-TO-ONE relationship
 // TIP: for each book entry CREATED, CREATE a user with specified email
 const result = await client.query(
     `INSERT INTO books (
@@ -446,7 +446,7 @@ console.log(result); // true
 ```
 
 ```js
-// A basic multi-dimensional UPSERT | MANY-TO-ONE
+// A basic multi-dimensional UPSERT | On a MANY-TO-ONE relationship
 // TIP: for each book entry CREATED or UPDATED, CREATE or UPDATE a user with specified email
 const result = await client.query(
     `UPSERT INTO books (
@@ -467,7 +467,7 @@ console.log(result); // true
 ```
 
 ```js
-// A basic multi-dimensional UPDATE | MANY-TO-ONE
+// A basic multi-dimensional UPDATE | On a MANY-TO-ONE relationship
 // TIP: for each book entry UPDATED, CREATE or UPDATE a user with specified email
 const result = await client.query(
     `UPDATE books
