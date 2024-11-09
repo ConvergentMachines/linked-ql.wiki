@@ -2,16 +2,18 @@ The Linked QL CLI is a beautiful little utility that comes with your Linked QL i
 
 The command name is `linkedql` abd its assiciated commands are:
 
-+ [`linkedql commit`](LinkedQL-Commit)
-+ [`linkedql rollback`](LinkedQL-Rollback)
-+ [`linkedql rollforward`](LinkedQL-Rollforward)
-+ [`linkedql restore`](LinkedQL-Restore)
-+ [`linkedql refresh`](LinkedQL-Refresh)
-+ [`linkedql generate`](LinkedQL-Generate)
-+ [`linkedql savepoints`](LinkedQL-Savepoints)
-+ [`linkedql dump-histories`](LinkedQL-Dump-Histories)
-+ [`linkedql clear-histories`](LinkedQL-Clear-Histories)
-+ [`linkedql replicate`](LinkedQL-Replicate)
+| Command   | Description  |
+| :-------: | :------------|
+| [`linkedql commit`](LinkedQL-Commit) | Interactively commit local chnages to your database. |
+| [`linkedql rollback`](LinkedQL-Rollback) | Interactively roll back latest changes on your database. |
+| [`linkedql rollforward`](LinkedQL-Rollforward) | Interactively roll forward from latest rollback. |
+| [`linkedql restore`](LinkedQL-Restore) | Alias of `linkedql rollback` and `linkedql rollforward`. |
+| [`linkedql refresh`](LinkedQL-Refresh) | Refresh local schema file to reflect active database structure. |
+| [`linkedql generate`](LinkedQL-Generate) | Generate arbitrary schemas into local schema file. |
+| [`linkedql savepoints`](LinkedQL-Savepoints) | Display a table of latest savepoints across databases. |
+| [`linkedql dump-histories`](LinkedQL-Dump-Histories) | Dump savepoints to a *histories* file. |
+| [`linkedql clear-histories`](LinkedQL-Clear-Histories) | Permanently erase savepoint histories. |
+| [`linkedql replicate`](LinkedQL-Replicate) | Replicate schema histories in a second database. |
 
 Some commands have been renamed from earlier versions of Linked QL (`< 0.2.x`):
 
