@@ -112,7 +112,7 @@ const savepoint = await client.alterDatabase(
         databaseSchema.table('table_1').column('column_1').uniqueKey(true);
         databaseSchema.table('table_1').column('column_1').check({ expr: { in: ['column_1', { value: 'value_1' }, { value: 'value_1' }] } });
         databaseSchema.table('table_1').column('column_1').foreignKey({
-            targetTable: 'table_1',
+            targetTable: 'table_2',
             targetColumns: ['column_1'],
         });
         // Drop a constraint

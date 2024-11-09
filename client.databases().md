@@ -6,10 +6,6 @@ Get the list of databases.
 client.databases(): Promise<Array<string>>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `name` | `string` | A database name. |
-
 ## Return Value
 
 + `Array`: An array of database names
