@@ -1,0 +1,53 @@
+Create empty database:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `CREATE SCHEMA database_1`,
+    { desc: 'Create description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.createDatabase(
+    `database_1`,
+    { desc: 'Create description' }
+);
+```
+
+> Note that while the function-based syntax may read "create database", the "schema" type is implied by default.
+
+Create conditionally:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `CREATE SCHEMA IF NOT EXISTS database_1`,
+    { desc: 'Create description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.createDatabase(
+    `database_1`,
+    { desc: 'Create description', assert: false }
+);
+```
+
+Create with tables:
+
+```js
+// Function-based syntax
+const savepoint = await client.createDatabase({
+    name: 'database_1',
+    tables: [{
+        name: 'table_1',
+        columns: []
+    }, {
+        name: 'table_2',
+        columns: []
+    }]
+}, { desc: 'Create description' });
+```

@@ -80,7 +80,6 @@ These are the Data Definition APIs.
 | API      | Description   |
 | :------- | :------------ |
 | [`CreateDatabase`](CreateDatabase-API) | The `CreateDatabase` API |
-| [`RenameDatabase`](RenameDatabase-API) | The `RenameDatabase` API |
 | [`AlterDatabase`](AlterDatabase-API) | The `AlterDatabase` API |
 | [`DropDatabase`](DropDatabase-API) | The `DropDatabase` API |
 
@@ -89,7 +88,6 @@ These are the Data Definition APIs.
 | API      | Description   |
 | :------- | :------------ |
 | [`CreateTable`](CreateTable-API) | The `CreateTable` API |
-| [`RenameTable`](RenameTable-API) | The `RenameTable` API |
 | [`AlterTable`](AlterTable-API) | The `AlterTable` API |
 | [`DropTable`](DropTable-API) | The `DropTable` API |
 

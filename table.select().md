@@ -52,8 +52,6 @@ type QueryResult = Array<object> | object;
 
 ## Usage
 
-### Call patterns
-
 Two-parameter call pattern:
 
 ```js
@@ -100,9 +98,7 @@ Zero-parameter call pattern:
 const result = await table.select();
 ```
 
-### The `where` clause
-
-Find by primary key (of an arbitrary name):
+Find by ID (with actual ID column name automatically figured by Linked QL):
 
 ```js
 /**
@@ -111,142 +107,4 @@ Find by primary key (of an arbitrary name):
  */
 const result = await table.select({ where: 1 });
 console.log(result); // single result object
-```
-
-Find by expression:
-
-```js
-/**
- * SELECT *
- * WHERE first_name = 'John' AND last_name = 'Doe'
- */
-const result = await table.select({
-    where: [
-        { eq: ['first_name', { value: 'John' }] },
-        { eq: ['last_name', { value: 'Doe' }] }
-    ]
-});
-```
-
-```js
-/**
- * SELECT name, email
- * WHERE role IS NOT NULL AND COALESCE(email, phone) IS NOT NULL)
- */
-const result = await table.select(
-    [ 'name', 'email' ],
-    { where: [
-        { isNotNull: 'role' },
-        { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
-    ] }
-);
-```
-
-Find by complex expression:
-
-```js
-/**
- * SELECT name, email
- * WHERE (role = $1 OR role = $2) AND (
- *   email IS NOT NULL OR (
- *     phone IS NOT NULL AND country_code IS NOT NULL
- *   )
- * )
- */
-const result = await table.select(
-    [ 'name', 'email' ],
-    { where: [
-        { some: [
-            { eq: ['role', { binding: 'admin' }] },
-            { eq: ['role', { binding: 'contributor' }] }
-        ] },
-        { some: [
-            { isNotNull: 'email' },
-            { every: [
-                { isNotNull: 'phone' },
-                { isNotNull: 'country_code' }
-            ] }
-        ] }
-    ] }
-);
-```
-
-### The `orderBy` clause
-
-Order by expression:
-
-```js
-/**
- * SELECT name, email
- * ORDER BY
- *   CASE role WHEN 'admin' THEN 1 WHEN 'contributor' THEN 2 ELSE 3 END ASC,
- *   CASE WHEN phone IS NULL THEN 0 ELSE 1 END DESC,
- *   name ASC
- */
-const result = await table.select(
-    [ 'name', 'email' ],
-    { orderBy: [
-        { expr: {
-            switch: 'role',
-            cases: [
-                { when: { value: 'admin' }, then: 1 },
-                { when: { value: 'contributor' }, then: 2 }
-            ],
-            default: 0
-        }, asc: true },
-        { expr: {
-            cases: [ { when: { isNull: 'phone' }, then: 0 } ],
-            default: 1
-        }, desc: true },
-        { expr: 'name', asc: true }
-    ] }
-);
-```
-
-### Using paths
-
-Scalar paths:
-
-```js
-/**
- * SELECT title, content, author ~> name AS author_name
- * WHERE author ~> role = $1
- */
-const result = await table.select(
-    { fields: [
-        { expr: 'title' },
-        { expr: 'content' },
-        { expr: {
-            path: ['author', '~>', 'name']
-        }, as: 'author_name' }
-    ], where: [
-        { eq: [
-            { path: ['author', '~>', 'role'] },
-            { binding: ['admin'] }
-        ] }
-    ] }
-);
-```
-
-Structured paths:
-
-```js
-/**
- * SELECT title, content, author: { name, email } AS author
- * WHERE author ~> role = $1
- */
-const result = await table.select(
-    { fields: [
-        { expr: 'title' },
-        { expr: 'content' },
-        { expr: {
-            path: ['author', '~>', { jsonObject: ['name', 'email'] }]
-        }, as: 'author' }
-    ], where: [
-        { eq: [
-            { path: ['author', '~>', 'role'] },
-            { binding: ['admin'] }
-        ] }
-    ] }
-);
 ```

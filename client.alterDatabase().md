@@ -106,15 +106,16 @@ const savepoint = await client.alterDatabase(
     { name: 'database_1', tables: ['table_1', 'table_2'] },
     (databaseSchema) => {
         // Change a column's constraints
-        databaseSchema.table('table_1').column('column_1').notNull(true);
-        databaseSchema.table('table_1').column('column_1').uniqueKey(true);
-        databaseSchema.table('table_1').column('column_1').check({
+        databaseSchema.table('table_1').column('column_1').primaryKey(true);
+        databaseSchema.table('table_1').column('column_2').uniqueKey(true);
+        databaseSchema.table('table_1').column('column_3').check({
             expr: { in: ['column_1', { value: 'value_1' }, { value: 'value_1' }] }
         });
-        databaseSchema.table('table_1').column('column_1').foreignKey({
+        databaseSchema.table('table_1').column('column_4').foreignKey({
             targetTable: 'table_2',
             targetColumns: ['column_1'],
         });
+        databaseSchema.table('table_1').column('column_5').notNull(true);
         // Drop a constraint
         databaseSchema.table('table_1').column('column_2').foreignKey(false);
         // Drop a table-level constraint

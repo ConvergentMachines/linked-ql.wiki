@@ -1,0 +1,59 @@
+Create empty table:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `CREATE TABLE database_1.table_1 ()`,
+    { desc: 'Create description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.database('database_1').createTable(
+    { name: `table_1`, columns: [] },
+    { desc: 'Create description' }
+);
+```
+
+Create conditionally:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `CREATE TABLE IF NOT EXISTS database_1.table_1 ()`,
+    { desc: 'Create description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.database('database_1').createTable(
+    { name: `table_1`, columns: [] },
+    { desc: 'Create description', assert: false }
+);
+```
+
+Create with columns:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `CREATE TABLE database_1.table_1 (
+        col_1 int PRIMARY KEY,
+        col_2 varchar
+    )`,
+    { desc: 'Create description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.database('database_1').createTable({
+    name: 'table_1',
+    columns: [
+        { name: 'col_1', type: 'int', primaryKey: true },
+        { name: 'col_2', type: 'varchar' }
+    ]
+}, { desc: 'Create description' });
+```
