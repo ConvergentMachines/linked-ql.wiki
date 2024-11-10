@@ -10,11 +10,11 @@ database.renameTable(
 ): Promise<Savepoint | boolean>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `fromName` | `string` | An existing table name. |
-| `toName` | `string` | The intended new table name. |
-| `options` | `QueryOptions` | Standard [`QueryOptions`](database.query()#syntax). |
+| Param    | Description   |
+| :------- | :------------ |
+| `fromName` | An existing table name. |
+| `toName` | The intended new table name. |
+| `options` | Standard [`QueryOptions`](database.query()#syntax). |
 
 ## Return Value
 

@@ -10,15 +10,15 @@ client.alterDatabase(
 ): Promise<Savepoint | boolean>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `alterSpec` | `string` or `object` | A database name, or an object specifying the name and, optionally, a list of tables to be included in the retrieved database schema instance. |
-| `callback` | `function` | A callback function that recieves the requested schema. This can be async. |
-| `options` | `QueryOptions` | Standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Description   |
+| :------- | :------------ |
+| `alterSpec` | A database name, or an object specifying the name and, optionally, a list of tables to be included in the retrieved database schema instance. |
+| `callback` | A callback function that recieves the requested schema. This can be async. |
+| `options` | Standard [`QueryOptions`](client.query()#syntax). |
 
 ## Return Value
 
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
++ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
 
 ## Usage
 

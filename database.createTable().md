@@ -15,20 +15,20 @@ type CreateOptions {
 } & QueryOptions
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `createSpec` | `string` or `TableSchemaJson` | A table name, or an object specifying the intended table structure to create. |
-| `options` | `CreateOptions` | Extra parameters for the query—which extends standard [`QueryOptions`](database.query()#syntax). |
+| Param    | Description   |
+| :------- | :------------ |
+| `createSpec` | A table name, or an object specifying the intended table structure to create. |
+| `options` | Extra parameters for the query—which extends standard [`QueryOptions`](database.query()#syntax). |
 
 **└ `CreateOptions`**
 
-| Param    | Type          | Applicable to | Description   |
-| :------- | :------------ | :------------ | :------------ |
-| `ifNotExists` | boolean | A flag to conditionally create the table. |
+| Param    | Applicable to | Description   |
+| :------- | :------------ | :------------ |
+| `ifNotExists` | A flag to conditionally create the table. |
 
 ## Return Value
 
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](database.query()#return-value))*
++ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](database.query()#return-value))*
 
 ## Usage
 

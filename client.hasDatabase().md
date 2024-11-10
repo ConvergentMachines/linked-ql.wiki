@@ -8,13 +8,13 @@ client.hasDatabase(
 ): Promise<boolean>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `name` | `string` | A database name. |
+| Param    | Description   |
+| :------- | :------------ |
+| `name`   | A database name. |
 
 ## Return Value
 
-+ `boolean`: A boolean indicating whether exists or not
++ A boolean indicating whether exists or not
 
 ## Usage
 

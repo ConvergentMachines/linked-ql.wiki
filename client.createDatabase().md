@@ -15,20 +15,20 @@ type CreateOptions {
 } & QueryOptions
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `createSpec` | `string` or `DatabaseSchemaJson` | A database name, or an object specifying the intended database structure to create. |
-| `options` | `CreateOptions` | Extra parameters for the query—which extends standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Description   |
+| :------- | :------------ |
+| `createSpec` | A database name, or an object specifying the intended database structure to create. |
+| `options` | Extra parameters for the query—which extends standard [`QueryOptions`](client.query()#syntax). |
 
 **└ `CreateOptions`**
 
-| Param    | Type          | Applicable to | Description   |
-| :------- | :------------ | :------------ | :------------ |
-| `ifNotExists` | boolean | A flag to conditionally create the database. |
+| Param    | Applicable to | Description   |
+| :------- | :------------ | :------------ |
+| `ifNotExists` | A flag to conditionally create the database. |
 
 ## Return Value
 
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
++ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
 
 ## Usage
 

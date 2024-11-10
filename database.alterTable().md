@@ -10,15 +10,15 @@ database.alterTable(
 ): Promise<Savepoint | boolean>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `alterSpec` | `string` | A table name. |
-| `callback` | `function` | A callback function that recieves the requested schema. This can be async. |
-| `options` | `QueryOptions` | Standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Description   |
+| :------- | :------------ |
+| `alterSpec` | A table name. |
+| `callback` | A callback function that recieves the requested schema. This can be async. |
+| `options` | Standard [`QueryOptions`](client.query()#syntax). |
 
 ## Return Value
 
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
++ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
 
 ## Usage
 
@@ -88,5 +88,3 @@ const savepoint = await database.alterTable(
     { desc: 'Exteensive changes to support planned features' }
 );
 ```
-
-</details>

@@ -10,15 +10,15 @@ client.renameDatabase(
 ): Promise<Savepoint | boolean>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `fromName` | `string` | An existing database name. |
-| `toName` | `string` | The intended new database name. |
-| `options` | `QueryOptions` | Standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Description   |
+| :------- | :------------ |
+| `fromName` | An existing database name. |
+| `toName` | The intended new database name. |
+| `options` | Standard [`QueryOptions`](client.query()#syntax). |
 
 ## Return Value
 
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
++ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
 
 ## Usage
 

@@ -13,7 +13,7 @@ client.query(
 ```ts
 client.query(
     query: string | Statement, 
-    arg: {
+    arg?: {
         values?: any[];
     } & QueryOptions
 ): Promise<QueryResult>;
@@ -51,26 +51,26 @@ interface QueryOptions {
 type QueryResult = Savepoint | Array<object> | number | null;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `query` | `string` or `Statement` | An SQL query or a Statement instance. |
-| `values` | `Array` | For non-DDL operations, values for parameters in the query. |
-| `options` | `QueryOptions` | Extra parameters for the query. |
+| Param    | Description   |
+| :------- | :------------ |
+| `query` | An SQL query or a Statement instance. |
+| `values?` | For non-DDL operations, values for parameters in the query. |
+| `options?` | Extra parameters for the query. |
 
 **└ `QueryOptions`**
 
-| Param    | Type          | Applicable to | Description   |
-| :------- | :------------ | :------------ | :------------ |
-| `desc` | string | DDL operations | the *commit* description. |
-| `noCreateSavepoint` | Boolean | DDL operations | a disable savepoint creation. |
-| `inspect` | Boolean | All operations | Log details of the query to the console. |
+| Param    | Applicable to | Description   |
+| :------- | :------------ | :------------ |
+| `desc` | DDL operations | the *commit* description. |
+| `noCreateSavepoint` | DDL operations | a disable savepoint creation. |
+| `inspect` | All operations | Log details of the query to the console. |
 
 ## Return Value
 
-+ `Array`: the query result set - when it's a DQL operation (`SELECT`) or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause
-+ `number`: a number indicating number of rows processed by the query - when it's a DML operation without a `RETURNING` clause
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` - when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`)
-+ `Null` - in all other cases
++ An array - the query result set - when it's a DQL operation (`SELECT`) or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause
++ A number - indicating number of rows processed by the query - when it's a DML operation without a `RETURNING` clause
++ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` - when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`)
++ Null in all other cases
 
 ## Usage
 

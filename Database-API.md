@@ -9,7 +9,7 @@
 | [`database.hasTable()`](database.hasTable()) | Check if a table exists. |
 | [`database.tables()`](database.tables()) | Get the list of tables. |
 | [`database.table()`](database.table()) | Obtain a `Table` instance. |
-| [`database.schema()`](database.schema()) | Obtain the root schema instance. |
+| [`database.schema()`](database.schema()) | Obtain the database schema instance. |
 | [`database.savepoint()`](database.savepoint()) | Get the database's latest savepoint. |
 
 ## Usage

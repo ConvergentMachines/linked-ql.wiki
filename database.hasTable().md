@@ -8,13 +8,13 @@ database.hasTable(
 ): Promise<boolean>;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `name` | `string` | A table name. |
+| Param    | Description   |
+| :------- | :------------ |
+| `name`   | A table name. |
 
 ## Return Value
 
-+ `boolean`: A boolean indicating whether exists or not
++ A boolean indicating whether exists or not
 
 ## Usage
 

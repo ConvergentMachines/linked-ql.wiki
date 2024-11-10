@@ -6,13 +6,13 @@ Obtain a `Database` instance.
 client.database(): Database;
 ```
 
-| Param    | Type          | Description   |
-| :------- | :------------ | :------------ |
-| `name` | `string` | A database name. |
+| Param    | Description   |
+| :------- | :------------ |
+| `name`   | A database name. |
 
 ## Return Value
 
-+ `Database` : The requested `Database` instance
++ The requested `Database` instance
 
 ## Usage
 
