@@ -131,6 +131,22 @@ const result = await table.select({
 ```js
 /**
  * SELECT name, email
+ * WHERE role IS NOT NULL AND COALESCE(email, phone) IS NOT NULL)
+ */
+const result = await table.select(
+    [ 'name', 'email' ],
+    { where: [
+        { isNotNull: 'role' },
+        { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
+    ] }
+);
+```
+
+Find by complex expression:
+
+```js
+/**
+ * SELECT name, email
  * WHERE (role = $1 OR role = $2) AND (
  *   email IS NOT NULL OR (
  *     phone IS NOT NULL AND country_code IS NOT NULL
@@ -151,20 +167,6 @@ const result = await table.select(
                 { isNotNull: 'country_code' }
             ] }
         ] }
-    ] }
-);
-```
-
-```js
-/**
- * SELECT name, email
- * WHERE role IS NOT NULL AND COALESCE(email, phone) IS NOT NULL)
- */
-const result = await table.select(
-    [ 'name', 'email' ],
-    { where: [
-        { isNotNull: 'role' },
-        { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
     ] }
 );
 ```
