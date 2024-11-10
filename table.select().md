@@ -57,24 +57,34 @@ type QueryResult = Array<object> | object;
 Two-parameter call pattern:
 
 ```js
-// Select specified fields; limit to 4 records
+/**
+ * SELECT first_name, last_name, email
+ * LIMIT 4
+ */
 const result = await table.select(['first_name', 'last_name', 'email'], 4);
 ```
 
 Single-parameter call pattern:
 
 ```js
-// Select specified fields from all records
+/**
+ * SELECT first_name, last_name, email
+ */
 const result = await table.select(['first_name', 'last_name', 'email']);
 ```
 
 ```js
-// Select all fields; limit to 4 records
-const result = await table.select(4);
+/**
+ * SELECT *
+ * LIMIT 4
+ */const result = await table.select(4);
 ```
 
 ```js
-// Select specified fields; limit to 4 records
+/**
+ * SELECT first_name, last_name, email
+ * LIMIT 4
+ */
 const result = await table.select({
     fields: ['first_name', 'last_name', 'email'],
     limit: 4
@@ -84,7 +94,9 @@ const result = await table.select({
 Zero-parameter call pattern:
 
 ```js
-// Select all fields (*) from all records
+/**
+ * SELECT *
+ */
 const result = await table.select();
 ```
 
@@ -92,19 +104,24 @@ const result = await table.select();
 
 <details open><summary>The <code>where</code> clause</summary>
 
-Find by primary key:
+Find by primary key (of an arbitrary name):
 
 ```js
-// Select record with primary key of 1; returning single result object
+/**
+ * SELECT *
+ * WHERE automatically_figured_primary_key_name = 4
+ */
 const result = await table.select({ where: 1 });
-console.log(result); // { ... }
+console.log(result); // single result object
 ```
 
 Find by expression:
 
 ```js
-// Desc:
-// WHERE first_name = 'John' AND last_name = 'Doe'
+/**
+ * SELECT *
+ * WHERE first_name = 'John' AND last_name = 'Doe'
+ */
 const result = await table.select({
     where: [
         { eq: ['first_name', { value: 'John' }] },
@@ -114,12 +131,14 @@ const result = await table.select({
 ```
 
 ```js
-// Desc:
-// WHERE (role = $1 OR role = $2) AND (
-//   email IS NOT NULL OR (
-//     phone IS NOT NULL AND country_code IS NOT NULL
-//   )
-// )
+/**
+ * SELECT name, email
+ * WHERE (role = $1 OR role = $2) AND (
+ *   email IS NOT NULL OR (
+ *     phone IS NOT NULL AND country_code IS NOT NULL
+ *   )
+ * )
+ */
 const result = await table.select(
     [ 'name', 'email' ],
     { where: [
@@ -139,8 +158,10 @@ const result = await table.select(
 ```
 
 ```js
-// Desc:
-// WHERE role IS NOT NULL AND COALESCE(email, phone) IS NOT NULL)
+/**
+ * SELECT name, email
+ * WHERE role IS NOT NULL AND COALESCE(email, phone) IS NOT NULL)
+ */
 const result = await table.select(
     [ 'name', 'email' ],
     { where: [
@@ -155,11 +176,13 @@ const result = await table.select(
 <details open><summary>The <code>orderBy</code> clause</summary>
 
 ```js
-// Desc:
-// ORDER BY
-//   CASE role WHEN 'admin' THEN 1 WHEN 'contributor' THEN 2 ELSE 3 END ASC,
-//   CASE WHEN phone IS NULL THEN 0 ELSE 1 END DESC,
-//   name ASC
+/**
+ * SELECT name, email
+ * ORDER BY
+ *   CASE role WHEN 'admin' THEN 1 WHEN 'contributor' THEN 2 ELSE 3 END ASC,
+ *   CASE WHEN phone IS NULL THEN 0 ELSE 1 END DESC,
+ *   name ASC
+ */
 const result = await table.select(
     [ 'name', 'email' ],
     { orderBy: [
@@ -185,9 +208,10 @@ const result = await table.select(
 <details open><summary>Using paths</summary>
 
 ```js
-// Desc:
-//  SELECT title, content, author ~> name AS author_name
-//  WHERE author ~> role = $1
+/**
+ * SELECT title, content, author ~> name AS author_name
+ * WHERE author ~> role = $1
+ */
 const result = await table.select(
     { fields: [
         { expr: 'title' },
@@ -205,9 +229,10 @@ const result = await table.select(
 ```
 
 ```js
-// Desc:
-//  SELECT title, content, author: { name, email } AS author
-//  WHERE author ~> role = $1
+/**
+ * SELECT title, content, author: { name, email } AS author
+ * WHERE author ~> role = $1
+ */
 const result = await table.select(
     { fields: [
         { expr: 'title' },
