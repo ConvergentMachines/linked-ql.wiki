@@ -52,7 +52,7 @@ type QueryResult = Array<object> | object;
 
 ## Usage
 
-<details open><summary>Call patterns</summary>
+### Call patterns
 
 Two-parameter call pattern:
 
@@ -100,9 +100,7 @@ Zero-parameter call pattern:
 const result = await table.select();
 ```
 
-</details>
-
-<details open><summary>The <code>where</code> clause</summary>
+### The `where` clause
 
 Find by primary key (of an arbitrary name):
 
@@ -171,9 +169,9 @@ const result = await table.select(
 );
 ```
 
-</details>
+### The `orderBy` clause
 
-<details open><summary>The <code>orderBy</code> clause</summary>
+Order by expression:
 
 ```js
 /**
@@ -203,9 +201,9 @@ const result = await table.select(
 );
 ```
 
-</details>
+### Using paths
 
-<details open><summary>Using paths</summary>
+Scalar paths:
 
 ```js
 /**
@@ -228,6 +226,8 @@ const result = await table.select(
 );
 ```
 
+Structured paths:
+
 ```js
 /**
  * SELECT title, content, author: { name, email } AS author
@@ -248,5 +248,3 @@ const result = await table.select(
     ] }
 );
 ```
-
-</details>

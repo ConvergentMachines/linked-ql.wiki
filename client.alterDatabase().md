@@ -22,7 +22,7 @@ client.alterDatabase(
 
 ## Usage
 
-<details open><summary><code>alterSpec</code> patterns</summary>
+### `alterSpec` patterns
 
 Specify database by name:
 
@@ -50,9 +50,7 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-</details>
-
-<details open><summary>Subtree manipulation</summary>
+### Subtree manipulation
 
 Include tables in the schema to be altered:
 
@@ -78,7 +76,7 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-Alter to the columns level:
+Manipulate columns:
 
 ```js
 // Manipulate columns
@@ -100,7 +98,7 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-Alter to the constraints level:
+Manipulate constraints:
 
 ```js
 // Manipulate constraints
@@ -131,5 +129,3 @@ const savepoint = await client.alterDatabase(
     { desc: 'Exteensive changes to support planned features' }
 );
 ```
-
-</details>

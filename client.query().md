@@ -74,7 +74,7 @@ type QueryResult = Savepoint | Array<object> | number | null;
 
 ## Usage
 
-<details open><summary>Call patterns</summary>
+### Call patterns
 
 Three-parameter call pattern:
 
@@ -108,9 +108,7 @@ await client.query({
 });
 ```
 
-</details>
-
-<details open><summary>The <code>QueryOptions</code> object</summary>
+### The `QueryOptions` object
 
 Pass relevant additional options to a query:
 
@@ -123,9 +121,7 @@ const rows = await client.query(
 );
 ```
 
-</details>
-
-<details open><summary>Return types</summary>
+### Return types
 
 Run a DML operation (`CREATE`, `ALTER`, `DROP`, `RENAME`) and get back a reference to the savepoint associated with it *(See ➞ [Automatic-Schema-Versioning](Automatic-Schema-Versioning))*:
 
@@ -173,5 +169,3 @@ const rowCount = await client.query(
 );
 console.log(rowCount); // 1
 ```
-
-</details>
