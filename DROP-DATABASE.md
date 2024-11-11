@@ -36,7 +36,7 @@ const savepoint = await client.dropDatabase(
 );
 ```
 
-Drop recursively *(postgres)*:
+Drop with a `CASCADE` or `RESTRICT` rule *(postgres)*:
 
 ```js
 // (a): SQL syntax
