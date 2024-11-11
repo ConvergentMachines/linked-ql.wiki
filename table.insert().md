@@ -104,7 +104,7 @@ Return the just created record (object):
 
 ```js
 // ...limited to just the "id" column
-const insertedRows = await table.insert(
+const result = await table.insert(
     { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'},
     { returning: ['id'] }
 );
@@ -114,10 +114,37 @@ Return the just created records (array):
 
 ```js
 // ...limited to just the "id" column per record
-const insertedRows = await table.insert(
+const result = await table.insert(
     [
         { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}
     ],
     { returning: ['id'] }
 );
 ```
+
+### Multi-Dimensional Insert
+
+> *See also ➞ [Magic Paths](Magic-Paths)*
+
+Insert a multi-dimensional record:
+
+```js
+// Structured multi-dimensional INSERT | MANY-TO-ONE
+// DESC: for each book entry CREATED, CREATE a user with specified name and email, RETURNING entire tree
+const result = await table.insert(
+    [ 'title', 'content', { path: ['author', { columns: ['name', 'email'] }]} ],
+    [
+        ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', [
+            'John Doe',
+            'johndoed@example.com'
+        ]],
+        ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', [
+            'Alice Blue',
+            'aliceblue@example.com'
+        ]]
+    ],
+    { returning: ['*'] }
+);
+```
+
+> *See ➞ Magic Paths ➞ [Example 7](Magic-Paths#example-7)*

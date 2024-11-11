@@ -143,10 +143,10 @@ const result = await client.query(
 const result = await client.database('public').table('users').select([
     { expr: 'name' },
     { expr: {
-        jsonObject: ['email', { expr: 'phone', as: 'mobile'}]
+        fields: ['email', { expr: 'phone', as: 'mobile'}]
     }, as: 'contact1' },
     { expr: {
-        jsonArray: ['email', 'phone']
+        items: ['email', 'phone']
     }, as: 'contact2' }
 ]);
 ```
@@ -156,10 +156,10 @@ const result = await client.database('public').table('users').select([
 const result = await client.database('public').table('users').select([
     (q) => q.expr('name'),
     (q) => q.expr(
-        (r) => r.jsonObject('email', (s) => s.expr('phone').as('mobile'))
+        (r) => r.fields('email', (s) => s.expr('phone').as('mobile'))
     ).as('contact1'),
     (q) => q.expr(
-        (r) => r.jsonArray('email', 'phone')
+        (r) => r.items('email', 'phone')
     ).as('contact2')
 ]);
 ```
@@ -237,7 +237,7 @@ const result = await client.database('public').table('books').select(
         { expr: 'title' },
         { expr: 'content' },
         { expr: {
-            path: ['author', '~>', { jsonObject: ['name', 'email'] }]
+            path: ['author', { fields: ['name', 'email'] }]
         }, as: 'author' }
     ], where: [
         { eq: [
@@ -255,7 +255,7 @@ const result = await client.database('public').table('books').select(
         (q) => q.expr('title'),
         (q) => q.expr('content'),
         (q) => q.expr(
-            (r) => r.path('author', '~>', (s) => s.jsonObject('name', 'email'))
+            (r) => r.path('author', (s) => s.fields('name', 'email'))
         ).as('author'),
     ], where: [
         (q) => q.eq(

@@ -105,6 +105,30 @@ Find by ID—with actual ID name automatically figured by Linked QL:
  * SELECT *
  * WHERE automatically_figured_primary_key_name = 4
  */
-const result = await table.select({ where: 4 });
+const result = await table.select(
+    { where: 4 }
+);
 console.log(result); // single result object
 ```
+
+### Multi-Dimensional Query
+
+> *See also ➞ [Magic Paths](Magic-Paths)*
+
+Select a multi-dimensional record:
+
+```js
+// Structured relational query | MANY-TO-ONE
+// DESC: Tie-in structure from the users table
+const result = await table.select(
+    [ 'title', 'content', { expr: {
+        path: ['author', { fields: ['name', 'email'] }]
+    }, as: 'author' } ],
+    { where: { eq: [
+        { path: ['author', '~>', 'role'] },
+        { binding: ['admin'] }
+    ] } }
+);
+```
+
+> *See ➞ Magic Paths ➞ [Example 2](Magic-Paths#example-2)*

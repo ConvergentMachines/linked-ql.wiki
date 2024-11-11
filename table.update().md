@@ -99,39 +99,6 @@ const updatedRecord = await table.update(
 );
 ```
 
+### Multi-Dimensional Update
 
-
-
-
-
-
-
-
-
-
-
-### Returning Records
-
-Return the just created record (object):
-
-```js
-// ...limited to just the "id" column
-const insertedRows = await table.insert(
-    { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'},
-    { returning: ['id'] }
-);
-```
-
-Return the just created records (array):
-
-```js
-// ...limited to just the "id" column per record
-const insertedRows = await table.insert(
-    [
-        { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}
-    ],
-    { returning: ['id'] }
-);
-```
-
-### Find-by-ID
+*See ➞ [Magic Paths](Magic-Paths)*
