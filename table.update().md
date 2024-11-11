@@ -32,7 +32,7 @@ interface UpdateOptions {
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `where?` | [`WhereClause`]() | An optional [`WHERE`](UPDATE#the-where-clause) clause. |
-| `returning?` | [`Field`]() | Optional list of fields to return from the just created records. |
+| `returning?` | [`Field`]() | Optional list of fields to return from the updated records. |
 
 ### └ *`UpdateResult`*
 

@@ -29,8 +29,8 @@ interface DeleteOptions {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `where?` | [`WhereClause`]() | Optional [`WHERE`](DELETE#the-where-clause) clause. |
-| `returning?` | [`Field`]() | Optional list of fields to return from the just created records. |
+| `where?` | [`WhereClause`]() | An optional [`WHERE`](DELETE#the-where-clause) clause. |
+| `returning?` | [`Field`]() | Optional list of fields to return from the deleted records. |
 
 ### └ *`DeleteResult`*
 
