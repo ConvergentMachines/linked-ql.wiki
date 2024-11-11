@@ -26,7 +26,7 @@ table.select(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions), [`LimitClause`]() | Additional query modifiers, or `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers, or `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
 | `arg?` | - | Single parameter pattern. |
 
 ### └ *`QueryOptions`*
