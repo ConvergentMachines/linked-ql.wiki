@@ -201,7 +201,7 @@ const savepoint = await client.database('public').alterTable(
         });
         schema.constraint({
             type: 'FOREIGN_KEY',
-            columns: ['col_2']
+            columns: ['col_2'],
             targetTable: ['public', 'table_2'],
             targetColumns: ['col_1']
         });
@@ -271,15 +271,15 @@ const savepoint = await client.database('public').alterTable(
         });
         schema.column('col_2').foreignKey({
             targetTable: ['public', 'table_2'],
-            targetColumns: ['col_1']
-            name: 'constraint_2',
+            targetColumns: ['col_1'],
+            name: 'constraint_2'
         });
         schema.column('col_3').uniqueKey({
-            name: 'constraint_3',
+            name: 'constraint_3'
         });
         schema.column('col_4').check({
-            expr: { greaterThan: ['col_4', 4] }
-            name: 'constraint_4',
+            expr: { greaterThan: ['col_4', 4] },
+            name: 'constraint_4'
         });
     },
     { desc: 'Alter description' }
@@ -293,25 +293,25 @@ const savepoint = await client.database('public').alterTable(
     (schema) => {
         schema.constraint({
             type: 'PRIMARY_KEY',
-            columns: ['col_1']
-            name: 'constraint_1',
+            columns: ['col_1'],
+            name: 'constraint_1'
         });
         schema.constraint({
             type: 'FOREIGN_KEY',
-            columns: ['col_2']
+            columns: ['col_2'],
             targetTable: ['public', 'table_2'],
-            targetColumns: ['col_1']
-            name: 'constraint_2',
+            targetColumns: ['col_1'],
+            name: 'constraint_2'
         });
         schema.constraint({
             type: 'UNIQUE_KEY',
-            columns: ['col_3']
-            name: 'constraint_3',
+            columns: ['col_3'],
+            name: 'constraint_3'
         });
         schema.constraint({
             type: 'CHECK',
-            expr: { greaterThan: ['col_4', 4] }
-            name: 'constraint_4',
+            expr: { greaterThan: ['col_4', 4] },
+            name: 'constraint_4'
         });
     },
     { desc: 'Alter description' }
@@ -360,25 +360,25 @@ const savepoint = await client.database('public').alterTable(
     (schema) => {
         schema.constraint({
             type: 'PRIMARY_KEY',
-            columns: ['col_1', 'col_2']
-            name: 'constraint_1',
+            columns: ['col_1', 'col_2'],
+            name: 'constraint_1'
         });
         schema.constraint({
             type: 'FOREIGN_KEY',
-            columns: ['col_2', 'col_3']
+            columns: ['col_2', 'col_3'],
             targetTable: ['public', 'table_2'],
-            targetColumns: ['col_1', 'col_2']
-            name: 'constraint_2',
+            targetColumns: ['col_1', 'col_2'],
+            name: 'constraint_2'
         });
         schema.constraint({
             type: 'UNIQUE_KEY',
-            columns: ['col_3', 'col_4']
-            name: 'constraint_3',
+            columns: ['col_3', 'col_4'],
+            name: 'constraint_3'
         });
         schema.constraint({
             type: 'CHECK',
-            expr: { greaterThan: ['col_4', 'col_5'] }
-            name: 'constraint_4',
+            expr: { greaterThan: ['col_4', 'col_5'] },
+            name: 'constraint_4'
         });
     },
     { desc: 'Alter description' }
