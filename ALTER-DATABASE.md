@@ -44,7 +44,7 @@ const savepoint = await client.alterDatabase(
 
 > [!TIP]
 > 
-> The equivalent SQL syntax via `client.query()` would be:
+> The equivalent SQL syntax via `client.query()` would otherwise be:
 > 1. `.query('ALTER DATABASE... RENAME TO...')`
 > 2. `.query('ALTER TABLE... RENAME TO...')`
 > 3. `.query('ALTER TABLE... RENAME COLUMN...')`

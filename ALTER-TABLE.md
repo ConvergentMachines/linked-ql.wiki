@@ -65,7 +65,7 @@ const savepoint = await client.database('public').alterTable(
 ```
 
 > [!TIP]
-> The equivalent SQL syntax via `client.query()` would be:
+> The equivalent SQL syntax via `client.query()` would otherwise be:
 >
 > 2. `.query('ALTER TABLE... RENAME ...')`
 > 3. `.query('ALTER TABLE... RENAME COLUMN ..., RENAME CONSTRAINT ...')`
@@ -454,7 +454,7 @@ const savepoint = await client.database('public').alterTable(
 
 > [!TIP]
 >
-> This granular level of modification is acheived in SQL by dropping and recreating the respective constraints, and the equivalent SQL syntax via `client.query()` would be:
+> This granular level of modification is acheived in SQL by dropping and recreating the respective constraints, and the equivalent SQL syntax via `client.query()` otherwise would be:
 >
 > 2. `.query('ALTER TABLE... DROP CONSTRAINT constraint_1')`
 > 3. `.query('ALTER TABLE... ADD CONSTRAINT constraint_1...')`
