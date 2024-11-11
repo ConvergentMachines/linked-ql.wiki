@@ -2,9 +2,9 @@
 
 -------------------
 
-> *See also ➞ [`SELECT`](SELECT)*
-
 Programmatically perform an `SELECT` query.
+
+> *See also ➞ [`SELECT`](SELECT)*
 
 ## Syntax
 
@@ -14,11 +14,6 @@ table.select(
     modifiers?: QueryOptions | LimitClause | Callback,
 ): Promise<QueryResult>;
 ```
-
-| Param    | Interfaces | Description   |
-| :------- | :--------- | :------------ |
-| `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers, which can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
 
 ```ts
 table.select(
@@ -30,7 +25,9 @@ table.select(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Single parameter pattern, which can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
+| `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers. Can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
+| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Argument for a single parameter pattern. Can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
 
 ### └ *`QueryOptions`*
 
