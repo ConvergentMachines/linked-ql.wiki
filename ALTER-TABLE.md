@@ -1,3 +1,7 @@
+*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER) ➞ [ALTER TABLE](ALTER-TABLE)*
+
+-------------------
+
 ## Manage Basic Details
 
 > *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*

@@ -1,3 +1,7 @@
+*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER)*
+
+-------------------
+
 ## Alter Database
 
 *See ➞ [`ALTER DATABASE`](ALTER-DATABASE)*

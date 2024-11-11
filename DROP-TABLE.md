@@ -1,4 +1,6 @@
-*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER) ➞ [ALTER COLUMN](ALTER-COLUMN)*
+*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [DROP](DROP) ➞ [DROP TABLE](DROP-TABLE)*
+
+-------------------
 
 Drop table:
 

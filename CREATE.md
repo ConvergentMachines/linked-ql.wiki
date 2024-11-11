@@ -1,3 +1,7 @@
+*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [CREATE](CREATE)*
+
+-------------------
+
 ## Create Database
 
 *See ➞ [`CREATE DATABASE`](CREATE-DATABASE)*

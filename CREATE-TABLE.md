@@ -1,3 +1,7 @@
+*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [CREATE](CREATE) ➞ [CREATE TABLE](CREATE-TABLE)*
+
+-------------------
+
 Create empty table:
 
 ```js
