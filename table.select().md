@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [DQL](DQL) • [Table API](Table-API)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Table API](Table-API)*
 
 -------------------
 
@@ -65,34 +65,24 @@ type QueryResult = Array<object> | object;
 Two-parameter call pattern:
 
 ```js
-/**
- * SELECT first_name, last_name, email
- * LIMIT 4
- */
+// Fields list and query limit passed distinctly
 const result = await table.select(['first_name', 'last_name', 'email'], 4);
 ```
 
 Single-parameter call pattern:
 
 ```js
-/**
- * SELECT first_name, last_name, email
- */
+// Fields list only
 const result = await table.select(['first_name', 'last_name', 'email']);
 ```
 
 ```js
-/**
- * SELECT *
- * LIMIT 4
- */const result = await table.select(4);
+// Query limit only
+const result = await table.select(4);
 ```
 
 ```js
-/**
- * SELECT first_name, last_name, email
- * LIMIT 4
- */
+// Fields list and query limit passed together
 const result = await table.select({
     fields: ['first_name', 'last_name', 'email'],
     limit: 4
@@ -102,9 +92,7 @@ const result = await table.select({
 Zero-parameter call pattern:
 
 ```js
-/**
- * SELECT *
- */
+// A SELECT * query
 const result = await table.select();
 ```
 
