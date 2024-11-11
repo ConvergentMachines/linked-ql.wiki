@@ -3,7 +3,7 @@
 Change column type:
 
 ```js
-// (a): SQL syntax (postgres)
+// (a): SQL syntax (postgreSQL)
 const savepoint = await client.query(
     `ALTER TABLE table_1
         ALTER COLUMN col_1
@@ -85,7 +85,7 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-### *`IDENTITY` (postgres):*
+### *`IDENTITY` (postgreSQL):*
 
 Add `IDENTITY` constraint:
 
@@ -160,7 +160,7 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-### *`EXPRESSION` (postgres):*
+### *`EXPRESSION` (postgreSQL):*
 
 Alter `EXPRESSION` constraint:
 
@@ -209,7 +209,7 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-### *`NOT_NULL` (postgres):*
+### *`NOT_NULL` (postgreSQL):*
 
 Alter `NOT_NULL` constraint:
 

@@ -16,6 +16,13 @@ const savepoint = await client.database('database_1').createTable(
 );
 ```
 
+> [!NOTE]
+> 
+> While the default function-based syntax may read "create table", you can imply the "view" kind by setting `options.kind === 'view'`:
+> ```js
+> client.createTable(..., { desc: 'Create description', kind: 'view' });
+> ```
+
 Create conditionally:
 
 ```js

@@ -20,6 +20,13 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
+> [!NOTE]
+> 
+> While the default function-based syntax may read "alter table", you can imply the "view" kind by setting `options.kind === 'view'`:
+> ```js
+> client.alterTable(..., { desc: 'Alter description', kind: 'view' });
+> ```
+
 Alter deeply:
 
 ```js
@@ -35,7 +42,8 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> Note that the equivalent SQL syntax would require two `client.query()` calls:
+> [!TIP]
+> The equivalent SQL syntax would require two `client.query()` calls:
 >
 > 2. `ALTER TABLE... RENAME ...`
 > 3. `ALTER TABLE... RENAME COLUMN ..., RENAME CONSTRAINT ...`
@@ -66,6 +74,7 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
+> [!TIP]
 > To add an `IF NOT EXISTS` flag to each `ADD COLUMN` operation, set `options.existsChecks === true`.
 >
 > ```js
@@ -97,7 +106,7 @@ const savepoint = await client.database('public').alterTable(
 ```
 
 > [!TIP]
-> Postgres Extras
+> *PostgreSQL:*
 > 
 > To add an `IF EXISTS` flag to each `DROP COLUMN` operation, set `options.existsChecks === true`.
 >
@@ -177,9 +186,13 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> Note that while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
+> [!NOTE]
+>
+> While single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
 
-> Note too that in all cases above, each constraint is automatically assigned a random name by Linked QL; useful for when they need to be accessed subsequently.
+> [!NOTE]
+>
+> In all cases above, each constraint is automatically assigned a random name by Linked QL; useful for when they need to be accessed subsequently.
 
 Add constraints (explicitly-named, recommended):
 
@@ -257,7 +270,9 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> Note, as before, that while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
+> [!NOTE]
+>
+> As before, while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
 
 Add constraints (multi-column):
 
@@ -310,7 +325,9 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> Note that multi-column constraints can only be defined as above: at the table level.
+> [!NOTE]
+>
+> Multi-column constraints can only be defined as above: at the table level.
 
 Drop constraints:
 
@@ -335,7 +352,7 @@ const savepoint = await client.database('public').alterTable(
 ```
 
 > [!TIP]
-> Postgres Extras
+> *PostgreSQL:*
 > 
 > To add an `IF EXISTS` flag to each `DROP CONSTRAINT` operation, set `options.existsChecks === true`.
 >
@@ -371,7 +388,9 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> Note that the equivalent SQL syntax would require two `client.query()` calls each - dropping and recreating the respective constraints:
+> [!TIP]
+>
+> The equivalent SQL syntax would require two `client.query()` calls each - dropping and recreating the respective constraints:
 >
 > 2. `ALTER TABLE... DROP CONSTRAINT constraint_1`
 > 3. `ALTER TABLE... ADD CONSTRAINT constraint_1...`

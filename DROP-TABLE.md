@@ -16,6 +16,13 @@ const savepoint = await client.database('database_1').dropTable(
 );
 ```
 
+> [!NOTE]
+> 
+> While the default function-based syntax may read "drop table", you can imply the "view" kind by setting `options.kind === 'view'`:
+> ```js
+> client.dropTable(..., { desc: 'Drop description', kind: 'view' });
+> ```
+
 Drop conditionally:
 
 ```js
@@ -34,7 +41,7 @@ const savepoint = await client.database('database_1').dropTable(
 );
 ```
 
-Drop with a `CASCADE` or `RESTRICT` rule *(postgres)*:
+Drop with a `CASCADE` or `RESTRICT` rule *(postgreSQL)*:
 
 ```js
 // (a): SQL syntax

@@ -21,7 +21,11 @@ const savepoint = await client.alterDatabase(
 ```
 
 > [!NOTE]
-> While the function-based syntax may read "alter database", the "schema" type is implied by default.
+> 
+> While the function-based syntax may read "alter database", the "schema" kind is implied by default. To enforce the terminology, set `options.kind === 'database'`:
+> ```js
+> client.alterDatabase(..., { desc: 'Alter description', kind: 'database' });
+> ```
 
 Alter deeply:
 
@@ -38,9 +42,11 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-> Note that the equivalent SQL syntax would require three `client.query()` calls:
-> 1. `ALTER DATABASE... RENAME ...`
-> 2. `ALTER TABLE... RENAME ...`
+> [!TIP]
+> 
+> The equivalent SQL syntax would require three `client.query()` calls:
+> 1. `ALTER DATABASE... RENAME TO...`
+> 2. `ALTER TABLE... RENAME TO...`
 > 3. `ALTER TABLE... RENAME COLUMN...`
 
 ## Manage Tables
@@ -76,7 +82,7 @@ const savepoint = await client.alterDatabase(
 ```
 
 > [!TIP]
-> *Postgres Extras:*
+> *PostgreSQL:*
 > 
 > To add an `IF NOT EXISTS` flag to each `CREATE TABLE` operation, set `options.existsChecks === true`.
 >
@@ -106,7 +112,7 @@ const savepoint = await client.alterDatabase(
 ```
 
 > [!TIP]
-> Postgres Extras
+> *PostgreSQL:*
 > 
 > To add an `IF EXISTS` flag to each `DROP TABLE` operation, set `options.existsChecks === true`.
 >

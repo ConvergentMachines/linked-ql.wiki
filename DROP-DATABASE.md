@@ -16,7 +16,12 @@ const savepoint = await client.dropDatabase(
 );
 ```
 
-> Note that while the function-based syntax may read "drop database", the "schema" type is implied by default.
+> [!NOTE]
+> 
+> While the function-based syntax may read "drop database", the "schema" kind is implied by default. To enforce the terminology, set `options.kind === 'database'`:
+> ```js
+> client.dropDatabase(..., { desc: 'Drop description', kind: 'database' });
+> ```
 
 Drop conditionally:
 
@@ -36,7 +41,7 @@ const savepoint = await client.dropDatabase(
 );
 ```
 
-Drop with a `CASCADE` or `RESTRICT` rule *(postgres)*:
+Drop with a `CASCADE` or `RESTRICT` rule *(PostgreSQL)*:
 
 ```js
 // (a): SQL syntax
