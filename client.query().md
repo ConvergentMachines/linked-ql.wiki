@@ -59,8 +59,6 @@ type Statement =
     | DropTable;
 ```
 
-<details><summary>➞ Description</summary>
-
 | Interface | Description   |
 | :--------- | :------------ |
 | [`SelectStatement`]() | A `SELECT` statement interface. |
@@ -76,8 +74,6 @@ type Statement =
 | [`RenameTable`]() | A `RENAME TABLE` interface. |
 | [`AlterTable`]() | An `ALTER TABLE` interface. |
 | [`DropTable`]() | A `DROP TABLE` interface. |
-
-</details>
 
 ### └ *`QueryOptions`*
 
@@ -106,7 +102,7 @@ type QueryResult = Array<object| number | Savepoint | boolean | null;
 | Type     | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `Array<object>` | - | An array of objects—the standard result type when it's a DQL operation (`SELECT`), or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause. |
-| `number` | - | A number indicating total number of rows processed by the query when it's a DML operation without a `RETURNING` clause. |
+| `number` | - | A number indicating total number of rows processed by the query when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) without a `RETURNING` clause. |
 | `Savepoint`<br> \| `boolean` | [`Savepoint`](Savepoint-API) | The default result type when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`); the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` |
 | `Null` | - | The default result type for all other types of query. |
 
