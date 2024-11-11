@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [CLI](CLI)*
+
+-------------------
+
 ## Command: `linkedql savepoints`
 
 *View all latest savepoints across databases.*

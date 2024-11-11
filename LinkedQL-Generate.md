@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [CLI](CLI)*
+
+-------------------
+
 ## Command: `linkedql generate`
 
 *Generate arbitrary schemas into local schema file*

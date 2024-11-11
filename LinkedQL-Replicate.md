@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [CLI](CLI)*
+
+-------------------
+
 ## Command: `linkedql replicate`
 
 *Replicate schema histories in a second database.*

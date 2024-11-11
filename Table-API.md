@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API)*
+
+-------------------
+
 *Table* is the API for table-level operations. This object is obtained via [`database.table()`](#databasetable)
 
 <details><summary>See content</summary>

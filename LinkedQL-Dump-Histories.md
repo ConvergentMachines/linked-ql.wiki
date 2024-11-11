@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [CLI](CLI)*
+
+-------------------
+
 ## Command: `linkedql dump-histories`
 
 *Dump database histories to a local histories file.*
