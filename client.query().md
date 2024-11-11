@@ -32,17 +32,13 @@ client.query(
 ): Promise<QueryResult>;
 ```
 
-> <details><summary>Description</summary>
-> 
-> | Param    | Interfaces | Description   |
-> | :------- | :--------- | :------------ |
-> | `query` | [`Statement`](#-statement) | An SQL statement (string) or a query instance. |
-> | `values?` | - | For non-DDL operations, optional values for parameters in the query. |
-> | `options?` | [`QueryOptions`](#-queryoptions) | Optional extra parameters for the query. |
-> | `arg2?` | - | Optional argument for a two-parameter call pattern. |
-> | `arg?` | [`Statement`](#-statement) | Optional argument for a single-parameter call pattern. |
-> 
-> </details>
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `query` | [`Statement`](#-statement) | An SQL statement (string) or a query instance. |
+| `values?` | - | For non-DDL operations, optional values for parameters in the query. |
+| `options?` | [`QueryOptions`](#-queryoptions) | Optional extra parameters for the query. |
+| `arg2?` | - | Optional argument for a two-parameter call pattern. |
+| `arg?` | [`Statement`](#-statement) | Optional argument for a single-parameter call pattern. |
 
 ### └ *`Statement`*
 
@@ -63,27 +59,27 @@ type Statement =
     | DropTable;
 ```
 
-> <details><summary>Description</summary>
-> 
-> | Interface | Description   |
-> | :--------- | :------------ |
-> | [`SelectStatement`]() | A `SELECT` statement interface. |
-> | [`InsertStatement`]() | An `INSERT` statement interface. |
-> | [`UpsertStatement`]() | An `UPSERT` statement interface. |
-> | [`UpdateStatement`]() | An `UPDATE` statement interface. |
-> | [`DeleteStatement`]() | A `DELETE` statement interface. |
-> | [`CreateDatabase`]() | A `CREATE DATABASE` interface. |
-> | [`RenameDatabase`]() | A `RENAME DATABASE` interface. |
-> | [`AlterDatabase`]() | An `ALTER DATABASE` interface. |
-> | [`DropDatabase`]() | A `DROP DATABASE` interface. |
-> | [`CreateTable`]() | A `CREATE TABLE` interface. |
-> | [`RenameTable`]() | A `RENAME TABLE` interface. |
-> | [`AlterTable`]() | An `ALTER TABLE` interface. |
-> | [`DropTable`]() | A `DROP TABLE` interface. |
-> 
-> </details>
+<details><summary>➞ Description</summary>
 
-**└ `QueryOptions`**
+| Interface | Description   |
+| :--------- | :------------ |
+| [`SelectStatement`]() | A `SELECT` statement interface. |
+| [`InsertStatement`]() | An `INSERT` statement interface. |
+| [`UpsertStatement`]() | An `UPSERT` statement interface. |
+| [`UpdateStatement`]() | An `UPDATE` statement interface. |
+| [`DeleteStatement`]() | A `DELETE` statement interface. |
+| [`CreateDatabase`]() | A `CREATE DATABASE` interface. |
+| [`RenameDatabase`]() | A `RENAME DATABASE` interface. |
+| [`AlterDatabase`]() | An `ALTER DATABASE` interface. |
+| [`DropDatabase`]() | A `DROP DATABASE` interface. |
+| [`CreateTable`]() | A `CREATE TABLE` interface. |
+| [`RenameTable`]() | A `RENAME TABLE` interface. |
+| [`AlterTable`]() | An `ALTER TABLE` interface. |
+| [`DropTable`]() | A `DROP TABLE` interface. |
+
+</details>
+
+### └ *`QueryOptions`*
 
 ```ts
 interface QueryOptions {
@@ -94,33 +90,25 @@ interface QueryOptions {
 }
 ```
 
-> <details><summary>Description</summary>
-> 
-> | Param    | Interfaces | Description   |
-> | :------- | :--------- | :------------ |
-> | `desc` | - | Applicable to DDL operations; the *commit* description. |
-> | `desc` | - | Applicable to DDL operations; the *commit* reference. |
-> | `noCreateSavepoint` | - | Applicable to DDL operations; a directive to disable savepoint creation. |
-> | `inspect` | - | A directive to log details of the query to the console. |
-> 
-> </details>
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `desc` | - | Applicable to DDL operations; the *commit* description. |
+| `desc` | - | Applicable to DDL operations; the *commit* reference. |
+| `noCreateSavepoint` | - | Applicable to DDL operations; a directive to disable savepoint creation. |
+| `inspect` | - | A directive to log details of the query to the console. |
 
 ### └ *`QueryResult`*
 
 ```ts
-type QueryResult = Array<object> | number | Savepoint | boolean | null;
+type QueryResult = Array<object| number | Savepoint | boolean | null;
 ```
 
-> <details><summary>Description</summary>
-> 
-> | Type     | Interfaces | Description   |
-> | :------- | :--------- | :------------ |
-> | `Array<object>` | - | An array of objects—the standard result type when it's a DQL operation (`SELECT`), or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause. |
-> | `number` | - | A number indicating total number of rows processed by the query when it's a DML operation without a `RETURNING` clause. |
-> | `Savepoint`<br> \| `boolean` | [`Savepoint`](Savepoint-API) | The default result type when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`); the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` |
-> | `Null` | - | The default result type for all other types of query. |
-> 
-> </details>
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `Array<object>` | - | An array of objects—the standard result type when it's a DQL operation (`SELECT`), or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause. |
+| `number` | - | A number indicating total number of rows processed by the query when it's a DML operation without a `RETURNING` clause. |
+| `Savepoint`<br> \| `boolean` | [`Savepoint`](Savepoint-API) | The default result type when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`); the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` |
+| `Null` | - | The default result type for all other types of query. |
 
 ## Usage
 
