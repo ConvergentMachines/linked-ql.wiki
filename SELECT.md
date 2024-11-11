@@ -1,6 +1,10 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [DQL](DQL) • [SELECT](SELECT)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [DQL](DQL)*
 
 -------------------
+
+The `SELECT` statement.
+
+> *See also ➞ [`table.select()`](table.select())*
 
 ## Basic Select
 

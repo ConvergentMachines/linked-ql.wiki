@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [DQL](DQL) • [Table](Table-API) • [`table.select()`](table.select())*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [DQL](DQL) • [Table](Table-API)*
 
 -------------------
 
@@ -26,8 +26,8 @@ table.select(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers. Can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
-| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Argument for a single parameter pattern. Can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
+| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
 
 ### └ *`QueryOptions`*
 
