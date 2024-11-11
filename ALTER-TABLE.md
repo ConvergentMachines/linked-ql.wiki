@@ -454,7 +454,7 @@ const savepoint = await client.database('public').alterTable(
 
 > [!TIP]
 >
-> This in SQL could be acheived by dropping and recreating the respective constraints, and the equivalent SQL syntax via `client.query()` would be:
+> This granular level of modification is acheived in SQL by dropping and recreating the respective constraints, and the equivalent SQL syntax via `client.query()` would be:
 >
 > 2. `.query('ALTER TABLE... DROP CONSTRAINT constraint_1')`
 > 3. `.query('ALTER TABLE... ADD CONSTRAINT constraint_1...')`
