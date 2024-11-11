@@ -23,11 +23,11 @@ table.select(
 ): Promise<QueryResult>;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `fields?` | List of fields to select; *(See ➞ [`Field`]())*. Defaults to all fields if omitted. |
-| `modifiers?` | Additional query modifiers *(See ➞ [`QueryOptions`](#-queryoptions), [`LimitClause`]())*, or `Callback`—a function that recieves the [`SelectStatement`]() instance for building. |
-| `arg?` | Single parameter pattern. |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions), [`LimitClause`]() | Additional query modifiers, or `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
+| `arg?` | - | Single parameter pattern. |
 
 ### └ *`QueryOptions`*
 
@@ -40,12 +40,12 @@ interface QueryOptions {
 }
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `where?` | The [`WHERE`](SELECT#the-where-clause) clause. *(See ➞ [`WhereClause`]())* |
-| `orderBy?` | The [`ORDER BY`](SELECT#the-orderby-clause) clause. *(See ➞ [`OrderByClause`]())* |
-| `groupBy?` | The [`GROUP BY`](SELECT#the-groupby-clause) clause. *(See ➞ [`GroupByClause`]())* |
-| `limit?` | The [`LIMIT`](SELECT#the-limit-clause) clause. *(See ➞ [`LimitClause`]())* |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `where?` | [`WhereClause`]() | The [`WHERE`](SELECT#the-where-clause) clause. |
+| `orderBy?` | [`OrderByClause`]() | The [`ORDER BY`](SELECT#the-orderby-clause) clause. |
+| `groupBy?` | [`GroupByClause`]() | The [`GROUP BY`](SELECT#the-groupby-clause) clause. |
+| `limit?` | [`LimitClause`]() | The [`LIMIT`](SELECT#the-limit-clause) clause. |
 
 ### └ *`QueryResult`*
 
@@ -53,10 +53,10 @@ interface QueryOptions {
 type QueryResult = Array<object> | object;
 ```
 
-| Type    | Description   |
-| :------- | :------------ |
-| `Array<object>` | An array of objects by default. |
-| `object` | A single object—when it's *[find by ID](#find-by-id)*. |
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `Array<object>` | - | An array of objects by default. |
+| `object` | - | A single object—when it's *[find by ID](#find-by-id)*. |
 
 ## Usage
 
