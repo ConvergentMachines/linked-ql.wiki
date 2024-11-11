@@ -1,5 +1,7 @@
 ## Manage Basic Details
 
+> *See also ➞ ALTER TABLE ➞ [`Manage Columns`](ALTER-TABLE#Manage-Columns)*
+
 Change column type:
 
 ```js
