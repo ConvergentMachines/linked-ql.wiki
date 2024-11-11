@@ -1,3 +1,5 @@
+*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER) ➞ [ALTER COLUMN](ALTER-COLUMN)*
+
 Drop table:
 
 ```js
