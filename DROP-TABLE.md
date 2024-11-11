@@ -23,7 +23,7 @@ const savepoint = await client.database('database_1').dropTable(
 > client.dropTable(..., { desc: 'Drop description', kind: 'view' });
 > ```
 
-Drop conditionally:
+Drop with `EXISTS` check:
 
 ```js
 // (a): SQL syntax
@@ -41,7 +41,7 @@ const savepoint = await client.database('database_1').dropTable(
 );
 ```
 
-Drop with a `CASCADE` or `RESTRICT` rule *(postgreSQL)*:
+Drop with a `CASCADE` or `RESTRICT` rule *(PostgreSQL)*:
 
 ```js
 // (a): SQL syntax

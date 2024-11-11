@@ -6,7 +6,7 @@ Rename table:
 // (a): SQL syntax
 const savepoint = await client.query(
     `ALTER TABLE public.table_1
-    RENAME TO table_1_new`,
+        RENAME TO table_1_new`,
     { desc: 'Alter description' }
 );
 ```
@@ -26,6 +26,26 @@ const savepoint = await client.database('public').alterTable(
 > ```js
 > client.alterTable(..., { desc: 'Alter description', kind: 'view' });
 > ```
+
+Alter with `EXISTS` check *(PostgreSQL)*:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `ALTER TABLE IF EXISTS public.table_1
+        RENAME TO table_1_new`,
+    { desc: 'Alter description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.database('database_1').alterTable(
+    'table_1',
+    (schema) => schema.name('table_1_new'),
+    { desc: 'Alter description', ifExists: true }
+);
+```
 
 Alter deeply:
 

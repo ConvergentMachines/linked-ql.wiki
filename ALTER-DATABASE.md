@@ -112,13 +112,15 @@ const savepoint = await client.alterDatabase(
 ```
 
 > [!TIP]
-> *PostgreSQL:*
 > 
 > To add an `IF EXISTS` flag to each `DROP TABLE` operation, set `options.existsChecks === true`.
 >
 > ```js
 > client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
+
+> [!TIP]
+> *PostgreSQL:*
 >
 > To add a `CASCADE` or `RESTRICT` flag to each `DROP TABLE` operation, use `options.cascadeRule`.
 >
