@@ -56,7 +56,7 @@ type QueryResult = Array<object> | object;
 | Type     | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `Array<object>` | - | An array of objects—the default query result. |
-| `object` | - | A single object—the result of *[find by ID](#find-by-id)*. |
+| `object` | - | A single object—the result of a *[find-one](#find-one)* query. |
 
 ## Usage
 
@@ -96,7 +96,7 @@ Zero-parameter call pattern:
 const result = await table.select();
 ```
 
-### Find By ID
+### Find One
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
@@ -105,6 +105,6 @@ Find by ID—with actual ID name automatically figured by Linked QL:
  * SELECT *
  * WHERE automatically_figured_primary_key_name = 4
  */
-const result = await table.select({ where: 1 });
+const result = await table.select({ where: 4 });
 console.log(result); // single result object
 ```

@@ -9,21 +9,21 @@ Programmatically perform an `INSERT` query.
 ## Syntax
 
 ```ts
-table.select(
+table.insert(
     entry: Entry,
     modifiers?: InsertOptions | Callback,
 ): Promise<InsertResult>;
 ```
 
 ```ts
-table.select(
+table.insert(
     entries: Entry[],
     modifiers?: InsertOptions | Callback,
 ): Promise<InsertResult>;
 ```
 
 ```ts
-table.select(
+table.insert(
     columns: Column[],
     valueMatrix: any[][],
     modifiers?: InsertOptions | Callback,
@@ -53,14 +53,14 @@ interface InsertOptions {
 ### └ *`InsertResult`*
 
 ```ts
-type InsertResult = number | object | Array<object>;
+type InsertResult = number | Array<object> | object;
 ```
 
 | Type     | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `number` | - | The default insert result—a number indicating the number of records created. |
-| `object` | - | The insert result of the first call pattern in combination with a `RETURNING` clause—an object representing the created record. |
-| `Array<object>` | - | The insert result of the second and third call patterns in combination with a `RETURNING` clause—an array of objects representing the created records. |
+| `number` | - | The default *insert* result—a number indicating the number of records created. |
+| `object` | - | The *insert* result of the first call pattern in combination with a `RETURNING` clause—an object representing the created record. |
+| `Array<object>` | - | The *insert* result of the second and third call patterns in combination with a `RETURNING` clause—an array of objects representing the created records. |
 
 ## Usage
 
@@ -70,7 +70,9 @@ Single-entry insert:
 
 ```js
 // Single object as payload
-await table.insert({ first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'});
+await table.insert(
+    { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}
+);
 ```
 
 Multi-entry insert:
@@ -79,7 +81,7 @@ Multi-entry insert:
 // Multiple objects as payload
 await table.insert([
     { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'},
-    { first_name: 'James', last_name: 'Clerk', email: 'jamesclerk@example.com'},
+    { first_name: 'James', last_name: 'Clerk', email: 'jamesclerk@example.com'}
 ]);
 ```
 
