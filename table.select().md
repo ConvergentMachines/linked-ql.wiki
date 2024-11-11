@@ -15,6 +15,11 @@ table.select(
 ): Promise<QueryResult>;
 ```
 
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers, which can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
+
 ```ts
 table.select(
     arg?: {
@@ -25,9 +30,7 @@ table.select(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers, or `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
-| `arg?` | - | Single parameter pattern. |
+| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Single parameter pattern, which can be `Callback`—a callback function that recieves the [`SelectStatement`]() instance for building. |
 
 ### └ *`QueryOptions`*
 
@@ -55,8 +58,8 @@ type QueryResult = Array<object> | object;
 
 | Type     | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `Array<object>` | - | An array of objects by default. |
-| `object` | - | A single object—when it's *[find by ID](#find-by-id)*. |
+| `Array<object>` | - | An array of objects—the default query result. |
+| `object` | - | A single object—the result of *[find by ID](#find-by-id)*. |
 
 ## Usage
 
