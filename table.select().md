@@ -25,9 +25,9 @@ table.select(
 
 | Param    | Description   |
 | :------- | :------------ |
-| `fields?` | *Optional*. List of fields to select. *(See ➞ [`Field`]().)* Defaults to all fields if omitted. |
-| `modifiers?` | *Optional*. Additional query modifiers, such as query clauses, or a callback that recieves the [`SelectStatement`]() instance for building. |
-| `arg?` | *Optional*. Single parameter pattern. |
+| `fields?` | List of fields to select; *(See ➞ [`Field`]())*. Defaults to all fields if omitted. |
+| `modifiers?` | Additional query modifiers *(See ➞ [`QueryOptions`](#-queryoptions), [`LimitClause`]())*, or `Callback`—a function that recieves the [`SelectStatement`]() instance for building. |
+| `arg?` | Single parameter pattern. |
 
 ### └ *`QueryOptions`*
 
@@ -42,10 +42,10 @@ interface QueryOptions {
 
 | Param    | Description   |
 | :------- | :------------ |
-| `where?` | The `WHERE` clause. *(See ➞ [`WhereClause`](), [The `WHERE` Clause](SELECT#the-where-clause).)* |
-| `orderBy?` | The `ORDER BY` clause. *(See ➞ [`OrderByClause`](), [The `ORDER BY` Clause](SELECT#the-orderby-clause))* |
-| `groupBy?` | The `GROUP BY` clause. *(See ➞ [`GroupByClause`](), [The `GROUP BY` Clause](SELECT#the-groupby-clause))* |
-| `limit?` | The `LIMIT` clause. *(See ➞ [`LimitClause`](), [The `LIMIT` Clause](SELECT#the-limit-clause))* |
+| `where?` | The [`WHERE`](SELECT#the-where-clause) clause. *(See ➞ [`WhereClause`]())* |
+| `orderBy?` | The [`ORDER BY`](SELECT#the-orderby-clause) clause. *(See ➞ [`OrderByClause`]())* |
+| `groupBy?` | The [`GROUP BY`](SELECT#the-groupby-clause) clause. *(See ➞ [`GroupByClause`]())* |
+| `limit?` | The [`LIMIT`](SELECT#the-limit-clause) clause. *(See ➞ [`LimitClause`]())* |
 
 ### └ *`QueryResult`*
 
