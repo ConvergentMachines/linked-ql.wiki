@@ -142,8 +142,8 @@ const savepoint = await client.database('public').alterTable(
 >
 > ```js
 > database.alterTable(..., { desc: 'Alter description', existsChecks: true });
-> ```-->
->
+> ```
+>-->
 > To add a `CASCADE` or `RESTRICT` flag to each `DROP COLUMN` operation, use `options.cascadeRule`.
 >
 > ```js
@@ -308,7 +308,7 @@ const savepoint = await client.database('public').alterTable(
 
 > [!NOTE]
 >
-> While single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
+> As before, while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
 
 Add constraints (multi-column):
 
@@ -363,7 +363,7 @@ const savepoint = await client.database('public').alterTable(
 
 > [!NOTE]
 >
-> As always, where the constraint implied by name already exists, the constraint is modified with the diff between the existing schema and the new schema.
+> As before, where the constraint implied by name already exists, the constraint is modified with the diff between the existing schema and the new schema.
 
 > [!NOTE]
 >
@@ -430,7 +430,7 @@ const savepoint = await client.database('public').alterTable(
 
 > [!TIP]
 >
-> The equivalent SQL syntax would require two `client.query()` calls each - dropping and recreating the respective constraints:
+> This in SQL could be acheived by dropping and recreating the respective constraints, and the equivalent SQL syntax via `client.query()` would be:
 >
-> 2. `ALTER TABLE... DROP CONSTRAINT constraint_1`
-> 3. `ALTER TABLE... ADD CONSTRAINT constraint_1...`
+> 2. `.query('ALTER TABLE... DROP CONSTRAINT constraint_1')`
+> 3. `.query('ALTER TABLE... ADD CONSTRAINT constraint_1...')`
