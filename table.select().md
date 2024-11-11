@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [DQL](DQL) • [Table](Table-API)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [DQL](DQL) • [Table API](Table-API)*
 
 -------------------
 
@@ -25,9 +25,9 @@ table.select(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `fields?` | [`Field`]() | List of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
-| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
+| `fields?` | [`Field`]() | Optional list of fields to select. Defaults to all fields if omitted. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
+| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
 
 ### └ *`QueryOptions`*
 
@@ -42,10 +42,10 @@ interface QueryOptions {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `where?` | [`WhereClause`]() | The [`WHERE`](SELECT#the-where-clause) clause. |
-| `orderBy?` | [`OrderByClause`]() | The [`ORDER BY`](SELECT#the-orderby-clause) clause. |
-| `groupBy?` | [`GroupByClause`]() | The [`GROUP BY`](SELECT#the-groupby-clause) clause. |
-| `limit?` | [`LimitClause`]() | The [`LIMIT`](SELECT#the-limit-clause) clause. |
+| `where?` | [`WhereClause`]() | Optional [`WHERE`](SELECT#the-where-clause) clause. |
+| `orderBy?` | [`OrderByClause`]() | Optional [`ORDER BY`](SELECT#the-orderby-clause) clause. |
+| `groupBy?` | [`GroupByClause`]() | Optional [`GROUP BY`](SELECT#the-groupby-clause) clause. |
+| `limit?` | [`LimitClause`]() | Optional [`LIMIT`](SELECT#the-limit-clause) clause. |
 
 ### └ *`QueryResult`*
 
