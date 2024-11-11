@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Database API](Database-API)*
+
+-------------------
+
 Get the list of tables.
 
 ## Syntax
@@ -6,14 +10,11 @@ Get the list of tables.
 database.tables(): Promise<Array<string>>;
 ```
 
-## Return Value
-
-+ `Array`: An array of table names
-
 ## Usage
 
-Available tables:
+Get the list of tables:
 
 ```js
 const tables = await database.tables();
+console.log(tables); // ['table_1', 'table_2']
 ```

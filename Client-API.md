@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API)*
+
+-------------------
+
 *Client* is the top-level interface in Linked QL. Each instance implements the following methods:
 
 | API      | Description   |

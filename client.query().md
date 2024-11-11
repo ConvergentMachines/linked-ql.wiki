@@ -88,23 +88,34 @@ interface QueryOptions {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `desc` | - | Applicable to DDL operations; the *commit* description. |
-| `desc` | - | Applicable to DDL operations; the *commit* reference. |
-| `noCreateSavepoint` | - | Applicable to DDL operations; a directive to disable savepoint creation. |
-| `inspect` | - | A directive to log details of the query to the console. |
+| `desc?` | - | Applicable to DDL operations; an optional *commit* description. |
+| `ref?` | - | Applicable to DDL operations; an optional *commit* reference. |
+| `noCreateSavepoint?` | - | Applicable to DDL operations; an optional directive to disable savepoint creation. |
+| `inspect?` | - | An optional directive to log details of the query to the console. |
 
 ### └ *`QueryResult`*
 
 ```ts
-type QueryResult = Array<object| number | Savepoint | boolean | null;
+type QueryResult = Array<object> | number | DDLResult | null;
 ```
 
 | Type     | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `Array<object>` | - | An array of objects—the standard result type when it's a DQL operation (`SELECT`), or when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause. |
-| `number` | - | A number indicating total number of rows processed by the query when it's a DML operation (`INSERT`, `UPDATE`, `DELETE`) without a `RETURNING` clause. |
-| `Savepoint`<br> \| `boolean` | [`Savepoint`](Savepoint-API) | The default result type when it's a DDL operation (`CREATE`, `ALTER`, `DROP`, `RENAME`); the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint` |
+| `Array<object>` | - | An array of objects—the standard result type for DQL operations (`SELECT`), and DML operations (`INSERT`, `UPDATE`, `DELETE`) with a `RETURNING` clause. |
+| `number` | - | A number indicating total number of rows processed by the query for DML operations (`INSERT`, `UPDATE`, `DELETE`) without a `RETURNING` clause. |
+| `DDLResult` | [`DDLResult`](#-ddlresult) | The result type for DDL operations (`CREATE`, `ALTER`, `DROP`, `RENAME`). |
 | `Null` | - | The default result type for all other types of query. |
+
+### └ *`DDLResult`*
+
+```ts
+type DDLResult = Savepoint | boolean;
+```
+
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `Savepoint` | [`Savepoint`](Savepoint-API) | The `Savepoint` instance associated with the DDL operation. |
+| `boolean` | - | The boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`. |
 
 ## Usage
 

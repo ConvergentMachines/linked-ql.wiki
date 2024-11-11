@@ -1,4 +1,10 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Client API](Client-API)*
+
+-------------------
+
 Programmatically perform a `CREATE DATABASE` operation.
+
+> *See ➞ [CREATE DATABASE](CREATE-DATABASE)*
 
 ## Syntax
 
@@ -6,31 +12,37 @@ Programmatically perform a `CREATE DATABASE` operation.
 client.createDatabase(
     createSpec: string | DatabaseSchemaJson,
     options?: CreateOptions
-): Promise<Savepoint | boolean>;
+): Promise<DDLResult>;
 ```
+
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `createSpec` | [`DatabaseSchemaJson`]() | A database name, or an object specifying the intended database structure to create. |
+| `options?` | [`CreateOptions`](#-createoptions) | Optional extra parameters for the query. |
+
+| Interface | Description   |
+| :------------ | :------------ |
+| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
+
+### └ *`CreateOptions`*
 
 ```ts
-type CreateOptions {
-    [key: string]: any;
-} & QueryOptions
+type CreateOptions = {
+    ifNotExists?: boolean;
+} & QueryOptions;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `createSpec` | A database name, or an object specifying the intended database structure to create. |
-| `options` | Extra parameters for the query—which extends standard [`QueryOptions`](client.query()#syntax). |
-
-**└ `CreateOptions`**
-
-| Param    | Applicable to | Description   |
+| Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `ifNotExists` | A flag to conditionally create the database. |
+| `ifNotExists?` | - | An optional flag that adds an `EXISTS` check to the operation. Defaults to false. |
 
-## Return Value
-
-+ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
+| Interface | Description   |
+| :------------ | :------------ |
+| [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
 ## Usage
+
+### Call patterns
 
 Specify database by name:
 

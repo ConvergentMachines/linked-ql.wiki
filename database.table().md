@@ -1,22 +1,26 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Database API](Database-API)*
+
+-------------------
+
 Obtain a `Table` instance.
 
 ## Syntax
 
 ```ts
-database.table(): Table;
+database.table(name): Table;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `name`   | A table name. |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `name`   | - | A table name. |
 
-## Return Value
-
-+ The requested `Table` instance
+| Interface | Description   |
+| :------------ | :------------ |
+| [Table](Table-API) | The requested `Table` instance. |
 
 ## Usage
 
-A `Table` instance:
+Obtain a `Table` instance:
 
 ```js
 const table = database.table('table_1');

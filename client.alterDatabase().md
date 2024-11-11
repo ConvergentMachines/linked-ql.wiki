@@ -1,4 +1,10 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Client API](Client-API)*
+
+-------------------
+
 Programmatically perform an `ALTER DATABASE` operation.
+
+> *See also ➞ [ALTER DATABASE](ALTER-DATABASE)*
 
 ## Syntax
 
@@ -6,23 +12,41 @@ Programmatically perform an `ALTER DATABASE` operation.
 client.alterDatabase(
     alterSpec: string | { name: string, tables?: string[] },
     callback: (databaseSchema: DatabaseSchemaAPI) => void,
-    options?: QueryOptions
-): Promise<Savepoint | boolean>;
+    options?: AlterOptions
+): Promise<DDLResult>;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `alterSpec` | A database name, or an object specifying the name and, optionally, a list of tables to be included in the retrieved database schema instance. |
-| `callback` | A callback function that recieves the requested schema. This can be async. |
-| `options` | Standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `alterSpec` | - | A database name, or an object specifying the name and, optionally, a list of tables to be included in the retrieved database schema instance. |
+| `callback` | [`DatabaseSchemaAPI`]() | A callback function that recieves the requested schema. This can be async. |
+| `options?` | [`AlterOptions`](#-alteroptions) | Optional extra parameters for the query. |
 
-## Return Value
+| Interface | Description   |
+| :------------ | :------------ |
+| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
-+ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
+### └ *`AlterOptions`*
+
+```ts
+type AlterOptions = {
+    cascadeRule?: boolean;
+    existsChecks?: boolean;
+} & QueryOptions;
+```
+
+| Param    | Interfaces | Description   |
+| :------- | :------------ | :------------ |
+| `cascadeRule?` | - | An optional flag that adds `CASCADE` flags to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
+| `existsChecks?` | - | An optional flag that adds `EXISTS` checks to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
+
+| Interface | Description   |
+| :------------ | :------------ |
+| [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
 ## Usage
 
-### `alterSpec` patterns
+### Call patterns
 
 Specify database by name:
 
@@ -47,86 +71,5 @@ const savepoint = await client.alterDatabase(
         databaseSchema.name('database_1_new');
     }, 
     { desc: 'Renaming for testing purposes' }
-);
-```
-
-### Subtree manipulation
-
-Include tables in the schema to be altered:
-
-```js
-// Manipulate tables
-const savepoint = await client.alterDatabase(
-    { name: 'database_1', tables: ['table_1'] },
-    (databaseSchema) => {
-        // Change DB name
-        databaseSchema.name('database_1_new');
-        // Drop a table
-        databaseSchema.table('table_1', false);
-        // A add a table
-        databaseSchema.table({
-            name: 'table_2',
-            columns: [{
-                name: 'column_1',
-                type: 'varchar'
-            }],
-        });
-    }, 
-    { desc: 'Major revamp ahead of next app version' }
-);
-```
-
-Manipulate columns:
-
-```js
-// Manipulate columns
-const savepoint = await client.alterDatabase(
-    { name: 'database_1', tables: ['table_1', 'table_2'] },
-    (databaseSchema) => {
-        // Change a column's name and type
-        databaseSchema.table('table_1').column('column_1').name('column_1_new');
-        databaseSchema.table('table_1').column('column_1').type('varchar');
-        // Drop a column
-        databaseSchema.table('table_1').column('column_2', false);
-        // Add a column
-        databaseSchema.table('table_2').column({
-            name: 'column_1',
-            type: 'varchar'
-        });
-    }, 
-    { desc: 'Exteensive changes to support planned features' }
-);
-```
-
-Manipulate constraints:
-
-```js
-// Manipulate constraints
-const savepoint = await client.alterDatabase(
-    { name: 'database_1', tables: ['table_1', 'table_2'] },
-    (databaseSchema) => {
-        // Change a column's constraints
-        databaseSchema.table('table_1').column('column_1').primaryKey(true);
-        databaseSchema.table('table_1').column('column_2').uniqueKey(true);
-        databaseSchema.table('table_1').column('column_3').check({
-            expr: { in: ['column_1', { value: 'value_1' }, { value: 'value_1' }] }
-        });
-        databaseSchema.table('table_1').column('column_4').foreignKey({
-            targetTable: 'table_2',
-            targetColumns: ['column_1'],
-        });
-        databaseSchema.table('table_1').column('column_5').notNull(true);
-        // Drop a constraint
-        databaseSchema.table('table_1').column('column_2').foreignKey(false);
-        // Drop a table-level constraint
-        databaseSchema.table('table_1').constraint('constraint_1', false);
-        // Add a table-level constraint
-        databaseSchema.table('table_2').constraint({
-            type: 'UNIQUE_KEY',
-            columns: ['column_1', 'column_2'],
-            name: 'constraint_2'
-        });
-    }, 
-    { desc: 'Exteensive changes to support planned features' }
 );
 ```

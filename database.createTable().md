@@ -1,4 +1,10 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Database API](Database-API)*
+
+-------------------
+
 Programmatically perform a `CREATE TABLE` operation.
+
+> *See ➞ [CREATE TABLE](CREATE-TABLE)*
 
 ## Syntax
 
@@ -6,31 +12,37 @@ Programmatically perform a `CREATE TABLE` operation.
 database.createTable(
     createSpec: string | TableSchemaJson,
     options?: CreateOptions
-): Promise<Savepoint | boolean>;
+): Promise<DDLResult>;
 ```
+
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `createSpec` | [`TableSchemaJson`]() | A table name, or an object specifying the intended table structure to create. |
+| `options?` | [`CreateOptions`](#-createoptions) | Optional extra parameters for the query. |
+
+ Interface | Description   |
+| :------------ | :------------ |
+| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
+
+### └ *`CreateOptions`*
 
 ```ts
-type CreateOptions {
-    [key: string]: any;
-} & QueryOptions
+type CreateOptions = {
+    ifNotExists?: boolean;
+} & QueryOptions;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `createSpec` | A table name, or an object specifying the intended table structure to create. |
-| `options` | Extra parameters for the query—which extends standard [`QueryOptions`](database.query()#syntax). |
-
-**└ `CreateOptions`**
-
-| Param    | Applicable to | Description   |
+| Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `ifNotExists` | A flag to conditionally create the table. |
+| `ifNotExists` | - | A flag that adds an `EXISTS` check to the operation. Defaults to false. |
 
-## Return Value
-
-+ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](database.query()#return-value))*
+| Interface | Description   |
+| :------------ | :------------ |
+| [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
 ## Usage
+
+### Call patterns
 
 Specify table by name:
 

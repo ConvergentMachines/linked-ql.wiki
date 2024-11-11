@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Database API](Database-API)*
+
+-------------------
+
 Check if a table exists.
 
 ## Syntax
@@ -8,13 +12,9 @@ database.hasTable(
 ): Promise<boolean>;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `name`   | A table name. |
-
-## Return Value
-
-+ A boolean indicating whether exists or not
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `name`   | - | A table name. |
 
 ## Usage
 
@@ -22,4 +22,5 @@ Check if table exists:
 
 ```js
 const exists = await database.hasTable('table_1');
+console.log(exists); // true | false
 ```

@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API)*
+
+-------------------
+
 *Database* is the API for database-level operations. Each instance implements the following methods:
 
 | API      | Description   |
@@ -14,4 +18,4 @@
 
 ## Usage
 
-This object is obtained via [`client.database()`](client.database())
+This object is obtained via [`client.database()`](client.database()).

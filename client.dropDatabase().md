@@ -1,4 +1,10 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Client API](Client-API)*
+
+-------------------
+
 Programmatically perform a `DROP DATABASE` operation.
+
+> *See ➞ [DROP DATABASE](DROP-DATABASE)*
 
 ## Syntax
 
@@ -6,26 +12,39 @@ Programmatically perform a `DROP DATABASE` operation.
 client.dropDatabase(
     name: string,
     options?: DropOptions
-): Promise<Savepoint | boolean>;
+): Promise<DDLResult>;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `name` | An existing database name. |
-| `options` | Extra parameters for the query—which extends standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `name` | - | An existing database name. |
+| `options?` | [`DropOptions`](#-dropoptions) | Optional extra parameters for the query. |
 
-**└ `DropOptions`**
+| Interface | Description   |
+| :------------ | :------------ |
+| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
-| Param    | Applicable to | Description   |
+## └ *`DropOptions`*
+
+```ts
+type DropOptions = {
+    ifExists?: boolean;
+    cascade?: boolean;
+} & QueryOptions;
+```
+
+| Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `ifExists` | A flag to conditionally drop the database. |
-| `cascade` | A flag to force-drop the database along with its dependent objects. |
+| `ifExists?` | - | An optional flag that adds an `EXISTS` check to the operation. Defaults to false. |
+| `cascade?` | - | An optional flag that adds a `CASCADE` clause to the operation. Defaults to false. |
 
-## Return Value
-
-+ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
+| Interface | Description   |
+| :------------ | :------------ |
+| [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
 ## Usage
+
+### Basic usage
 
 Drop a database:
 

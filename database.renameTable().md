@@ -1,4 +1,10 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Database API](Database-API)*
+
+-------------------
+
 Programmatically perform a `RENAME TABLE` operation.
+
+> *See ➞ [ALTER TABLE](ALTER-TABLE)*
 
 ## Syntax
 
@@ -7,18 +13,18 @@ database.renameTable(
     fromName: string,
     toName: string,
     options?: QueryOptions
-): Promise<Savepoint | boolean>;
+): Promise<DDLResult>;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `fromName` | An existing table name. |
-| `toName` | The intended new table name. |
-| `options` | Standard [`QueryOptions`](database.query()#syntax). |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `fromName` | - | An existing table name. |
+| `toName` | - | The intended new table name. |
+| `options` | [`QueryOptions`](client.query()#-queryoptions) | Optional extra parameters for the query. |
 
-## Return Value
-
-+ `Savepoint | boolean`: a Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](database.query()#return-value))*
+| Interface | Description   |
+| :------------ | :------------ |
+| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
 ## Usage
 

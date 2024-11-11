@@ -1,4 +1,10 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Client API](Client-API)*
+
+-------------------
+
 Programmatically perform a `RENAME DATABASE` operation.
+
+> *See also ➞ [ALTER DATABASE](ALTER-DATABASE)*
 
 ## Syntax
 
@@ -7,18 +13,18 @@ client.renameDatabase(
     fromName: string,
     toName: string,
     options?: QueryOptions
-): Promise<Savepoint | boolean>;
+): Promise<DDLResult>;
 ```
 
-| Param    | Description   |
-| :------- | :------------ |
-| `fromName` | An existing database name. |
-| `toName` | The intended new database name. |
-| `options` | Standard [`QueryOptions`](client.query()#syntax). |
+| Param    | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `fromName` | - | An existing database name. |
+| `toName` | - | The intended new database name. |
+| `options` | [`QueryOptions`](client.query()#-queryoptions) | Optional extra parameters for the query. |
 
-## Return Value
-
-+ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
+| Interface | Description   |
+| :------------ | :------------ |
+| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
 ## Usage
 
