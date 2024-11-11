@@ -1,4 +1,4 @@
-> *[docs](https://github.com/linked-db/linked-ql/wiki) ➞ [ddl](DDL) ➞ [alter](ALTER) ➞ [alter constraint](ALTER-CONSTRAINT)*
+> *[Docs](https://github.com/linked-db/linked-ql/wiki) • [DDL](DDL) • [Alter](ALTER) • [Alter Constraint](ALTER-CONSTRAINT)*
 
 -------------------
 
