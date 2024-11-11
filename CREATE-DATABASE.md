@@ -23,7 +23,7 @@ const savepoint = await client.createDatabase(
 > client.createDatabase(..., { desc: 'Create description', kind: 'database' });
 > ```
 
-Create with `EXISTS` check:
+Create with an `IF NOT EXISTS` check:
 
 ```js
 // (a): SQL syntax

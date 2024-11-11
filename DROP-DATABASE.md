@@ -23,7 +23,7 @@ const savepoint = await client.dropDatabase(
 > client.dropDatabase(..., { desc: 'Drop description', kind: 'database' });
 > ```
 
-Drop with `EXISTS` check:
+Drop with an `IF EXISTS` check:
 
 ```js
 // (a): SQL syntax

@@ -23,7 +23,7 @@ const savepoint = await client.database('database_1').dropTable(
 > client.dropTable(..., { desc: 'Drop description', kind: 'view' });
 > ```
 
-Drop with `EXISTS` check:
+Drop with an `IF EXISTS` check:
 
 ```js
 // (a): SQL syntax
