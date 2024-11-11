@@ -1,4 +1,4 @@
-> *[Docs](https://github.com/linked-db/linked-ql/wiki) • [DDL](DDL) • [Drop](DROP)*
+└ *[Docs](https://github.com/linked-db/linked-ql/wiki) • [DDL](DDL) • [DROP](DROP)*
 
 -------------------
 
@@ -10,7 +10,7 @@
 
 *See ➞ [`DROP TABLE`](DROP-TABLE)*
 
-> *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
+└ *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
 
 ## Drop Column
 
