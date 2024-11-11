@@ -10,7 +10,7 @@
 
 *See ➞ [`DROP TABLE`](DROP-TABLE)*
 
-└ *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
+> *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
 
 ## Drop Column
 
