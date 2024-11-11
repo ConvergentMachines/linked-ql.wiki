@@ -1,5 +1,7 @@
 ## Manage Basic Details
 
+> *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
+
 Rename table:
 
 ```js
@@ -27,7 +29,7 @@ const savepoint = await client.database('public').alterTable(
 > client.alterTable(..., { desc: 'Alter description', kind: 'view' });
 > ```
 
-Alter with `EXISTS` check *(PostgreSQL)*:
+Alter with an `IF EXISTS` check *(PostgreSQL)*:
 
 ```js
 // (a): SQL syntax
@@ -63,12 +65,14 @@ const savepoint = await client.database('public').alterTable(
 ```
 
 > [!TIP]
-> The equivalent SQL syntax would require two `client.query()` calls:
+> The equivalent SQL syntax via `client.query()` would be:
 >
-> 2. `ALTER TABLE... RENAME ...`
-> 3. `ALTER TABLE... RENAME COLUMN ..., RENAME CONSTRAINT ...`
+> 2. `.query('ALTER TABLE... RENAME ...')`
+> 3. `.query('ALTER TABLE... RENAME COLUMN ..., RENAME CONSTRAINT ...')`
 
 ## Manage Columns
+
+> *See also ➞ [`ALTER COLUMN`](ALTER-COLUMN)*
 
 Add columns:
 
@@ -98,13 +102,15 @@ const savepoint = await client.database('public').alterTable(
 >
 > Where the column implied by name already exists, the column is modified with the diff between the existing schema and the new schema.
 
-<!--> [!TIP]
+<!--
+> [!TIP]
 > To add an `IF NOT EXISTS` flag to each `ADD COLUMN` operation, set `options.existsChecks === true`.
 >
 > ```js
 > database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
 -->
+
 Drop columns:
 
 ```js
@@ -136,8 +142,8 @@ const savepoint = await client.database('public').alterTable(
 >
 > ```js
 > database.alterTable(..., { desc: 'Alter description', existsChecks: true });
-> ```
->-->
+> ```-->
+>
 > To add a `CASCADE` or `RESTRICT` flag to each `DROP COLUMN` operation, use `options.cascadeRule`.
 >
 > ```js
@@ -145,6 +151,8 @@ const savepoint = await client.database('public').alterTable(
 > ```
 
 ## Manage Constraints
+
+> *See also ➞ [`ALTER CONSTRAINT`](ALTER-CONSTRAINT)*
 
 Add constraints (auto-named):
 

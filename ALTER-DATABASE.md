@@ -22,7 +22,7 @@ const savepoint = await client.alterDatabase(
 
 > [!NOTE]
 > 
-> While the function-based syntax may read "alter database", the "schema" kind is implied by default. To enforce the terminology, set `options.kind === 'database'`:
+> While the function-based syntax may read "alter database", the "schema" kind is implied by default. To actually imply the "database" kind, set `options.kind === 'database'`:
 > ```js
 > client.alterDatabase(..., { desc: 'Alter description', kind: 'database' });
 > ```
@@ -44,12 +44,14 @@ const savepoint = await client.alterDatabase(
 
 > [!TIP]
 > 
-> The equivalent SQL syntax would require three `client.query()` calls:
-> 1. `ALTER DATABASE... RENAME TO...`
-> 2. `ALTER TABLE... RENAME TO...`
-> 3. `ALTER TABLE... RENAME COLUMN...`
+> The equivalent SQL syntax via `client.query()` would be:
+> 1. `.query('ALTER DATABASE... RENAME TO...')`
+> 2. `.query('ALTER TABLE... RENAME TO...')`
+> 3. `.query('ALTER TABLE... RENAME COLUMN...')`
 
 ## Manage Tables
+
+> *See also ➞ [`CREATE TABLE`](CREATE-TABLE), [`ALTER TABLE`](ALTER-TABLE), [`DROP TABLE`](DROP-TABLE)*
 
 Add tables:
 
@@ -85,7 +87,8 @@ const savepoint = await client.alterDatabase(
 >
 > Where the table implied by name already exists, the table is modified with the diff between the existing schema and the new schema.
 
-<!--> [!TIP]
+<!--
+> [!TIP]
 > 
 > To add an `IF NOT EXISTS` flag to each `CREATE TABLE` operation, set `options.existsChecks === true`.
 >
@@ -93,6 +96,7 @@ const savepoint = await client.alterDatabase(
 > client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
 -->
+
 Drop tables:
 
 ```js
@@ -114,7 +118,8 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-<!--> [!TIP]
+<!--
+> [!TIP]
 > 
 > To add an `IF EXISTS` flag to each `DROP TABLE` operation, set `options.existsChecks === true`.
 >
@@ -122,6 +127,7 @@ const savepoint = await client.alterDatabase(
 > client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
 -->
+
 > [!TIP]
 > *PostgreSQL:*
 >
