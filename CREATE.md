@@ -1,4 +1,4 @@
-*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [CREATE](CREATE)*
+> *[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [CREATE](CREATE)*
 
 -------------------
 

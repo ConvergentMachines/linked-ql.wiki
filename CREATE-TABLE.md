@@ -1,6 +1,8 @@
-*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [CREATE](CREATE) ➞ [CREATE TABLE](CREATE-TABLE)*
+> *[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [CREATE](CREATE) ➞ [CREATE TABLE](CREATE-TABLE)*
 
 -------------------
+
+> *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
 
 Create empty table:
 

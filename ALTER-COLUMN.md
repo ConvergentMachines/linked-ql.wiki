@@ -1,10 +1,10 @@
-*[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER) ➞ [ALTER COLUMN](ALTER-COLUMN)*
+> *[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER) ➞ [ALTER COLUMN](ALTER-COLUMN)*
 
 -------------------
 
-## Manage Basic Details
-
 > *See also ➞ ALTER TABLE ➞ [`Manage Columns`](ALTER-TABLE#Manage-Columns)*
+
+## Manage Basic Details
 
 Change column type:
 
