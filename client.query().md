@@ -38,7 +38,7 @@ client.query(
 | `values?` | - | For non-DDL operations, optional values for parameters in the query. |
 | `options?` | [`QueryOptions`](#-queryoptions) | Optional extra parameters for the query. |
 | `arg2?` | - | Optional argument for a two-parameter call pattern. |
-| `arg1?` | [`Statement`](#-statement) | Optional argument for a single-parameter call pattern. |
+| `arg?` | [`Statement`](#-statement) | Optional argument for a single-parameter call pattern. |
 
 ### └ *`Statement`*
 
