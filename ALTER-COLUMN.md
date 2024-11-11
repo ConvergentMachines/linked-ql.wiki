@@ -21,7 +21,9 @@ const savepoint = await client.query(
 );
 ```
 
-> Note that the MySQL `MODIFY` clause requires rebuilding the whole column as denoted by the `...` above.
+> [!NOTE]
+>
+> The MySQL `MODIFY` clause requires rebuilding the whole column, as denoted by the `...` above.
 
 ```js
 // (c): Function-based syntax
@@ -38,7 +40,7 @@ const savepoint = await client.database('public').alterTable(
 
 ### *`DEFAULT`*
 
-Add/change column default:
+Add/modify column default:
 
 ```js
 // (a): SQL syntax
@@ -113,6 +115,10 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
+> [!NOTE]
+>
+> Where an `IDENTITY` constraint already exists, the constraint is modified with the diff between the existing schema and the new schema.
+
 Alter `IDENTITY` constraint:
 
 ```js
@@ -169,7 +175,7 @@ Alter `EXPRESSION` constraint:
 const savepoint = await client.query(
     `ALTER TABLE table_1
         ALTER COLUMN col_1
-            SET EXPRESSION AS ( col_1 || ' ' || col_2 ) STORED`,
+            SET EXPRESSION AS ( col_1 || ' ' || col_2 )`,
     { desc: 'Alter description' }
 );
 ```
@@ -181,12 +187,15 @@ const savepoint = await client.database('public').alterTable(
     (schema) => {
         schema.column('col_1').expression({
             expr: { join: ['col_1', { value: ' ' }, 'col_2'] },
-            stored: true
         });
     },
     { desc: 'Alter description' }
 );
 ```
+
+> [!NOTE]
+>
+> Where an `EXPRESSION` constraint already exists, the constraint is modified with the diff between the existing schema and the new schema.
 
 Drop `EXPRESSION` constraint:
 

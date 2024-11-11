@@ -32,7 +32,7 @@ Alter deeply:
 ```js
 // Function-based syntax
 const savepoint = await client.alterDatabase(
-    { name: 'database_1', tables: ['table_1', 'table_2'] },
+    'database_1',
     (schema) => {
         schema.name('database_1_new');
         schema.table('table_1').name('table_1_new');
@@ -81,15 +81,18 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-> [!TIP]
-> *PostgreSQL:*
+> [!NOTE]
+>
+> Where the table implied by name already exists, the table is modified with the diff between the existing schema and the new schema.
+
+<!--> [!TIP]
 > 
 > To add an `IF NOT EXISTS` flag to each `CREATE TABLE` operation, set `options.existsChecks === true`.
 >
 > ```js
 > client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
-
+-->
 Drop tables:
 
 ```js
@@ -103,7 +106,7 @@ const savepoint = await client.query(
 ```js
 // (b): Function-based syntax
 const savepoint = await client.alterDatabase(
-    { name: 'database_1', tables: ['table_1', 'table_2'] },
+    'database_1',
     (schema) => {
         schema.table('table_1', false);
     },
@@ -111,14 +114,14 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-> [!TIP]
+<!--> [!TIP]
 > 
 > To add an `IF EXISTS` flag to each `DROP TABLE` operation, set `options.existsChecks === true`.
 >
 > ```js
 > client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
-
+-->
 > [!TIP]
 > *PostgreSQL:*
 >

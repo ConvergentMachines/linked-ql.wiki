@@ -94,13 +94,17 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> [!TIP]
+> [!NOTE]
+>
+> Where the column implied by name already exists, the column is modified with the diff between the existing schema and the new schema.
+
+<!--> [!TIP]
 > To add an `IF NOT EXISTS` flag to each `ADD COLUMN` operation, set `options.existsChecks === true`.
 >
 > ```js
 > database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
-
+-->
 Drop columns:
 
 ```js
@@ -128,12 +132,12 @@ const savepoint = await client.database('public').alterTable(
 > [!TIP]
 > *PostgreSQL:*
 > 
-> To add an `IF EXISTS` flag to each `DROP COLUMN` operation, set `options.existsChecks === true`.
+> <!--To add an `IF EXISTS` flag to each `DROP COLUMN` operation, set `options.existsChecks === true`.
 >
 > ```js
 > database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
->
+>-->
 > To add a `CASCADE` or `RESTRICT` flag to each `DROP COLUMN` operation, use `options.cascadeRule`.
 >
 > ```js
@@ -205,6 +209,10 @@ const savepoint = await client.database('public').alterTable(
     { desc: 'Alter description' }
 );
 ```
+
+> [!NOTE]
+>
+> Where the constraint implied by name already exists, the constraint is modified with the diff between the existing schema and the new schema.
 
 > [!NOTE]
 >
@@ -292,7 +300,7 @@ const savepoint = await client.database('public').alterTable(
 
 > [!NOTE]
 >
-> As before, while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
+> While single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
 
 Add constraints (multi-column):
 
@@ -347,6 +355,10 @@ const savepoint = await client.database('public').alterTable(
 
 > [!NOTE]
 >
+> As always, where the constraint implied by name already exists, the constraint is modified with the diff between the existing schema and the new schema.
+
+> [!NOTE]
+>
 > Multi-column constraints can only be defined as above: at the table level.
 
 Drop constraints:
@@ -374,12 +386,12 @@ const savepoint = await client.database('public').alterTable(
 > [!TIP]
 > *PostgreSQL:*
 > 
-> To add an `IF EXISTS` flag to each `DROP CONSTRAINT` operation, set `options.existsChecks === true`.
+> <!--To add an `IF EXISTS` flag to each `DROP CONSTRAINT` operation, set `options.existsChecks === true`.
 >
 > ```js
 > database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
->
+>-->
 > To add a `CASCADE` or `RESTRICT` flag to each `DROP CONSTRAINT` operation, use `options.cascadeRule`.
 >
 > ```js
