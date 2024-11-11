@@ -18,7 +18,7 @@ const savepoint = await client.dropDatabase(
 
 > [!NOTE]
 > 
-> While the function-based syntax may read "drop database", the "schema" kind is implied by default. To enforce the terminology, set `options.kind === 'database'`:
+> While the function-based syntax may read "drop database", the "schema" kind is implied by default. To actually imply the "database" kind, set `options.kind === 'database'`:
 > ```js
 > client.dropDatabase(..., { desc: 'Drop description', kind: 'database' });
 > ```

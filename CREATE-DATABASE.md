@@ -18,7 +18,7 @@ const savepoint = await client.createDatabase(
 
 > [!NOTE]
 > 
-> While the function-based syntax may read "create database", the "schema" kind is implied by default. To enforce the terminology, set `options.kind === 'database'`:
+> While the function-based syntax may read "create database", the "schema" kind is implied by default. To actually imply the "database" kind, set `options.kind === 'database'`:
 > ```js
 > client.createDatabase(..., { desc: 'Create description', kind: 'database' });
 > ```
