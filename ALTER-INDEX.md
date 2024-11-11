@@ -2,5 +2,5 @@
 
 -------------------
 
-> *See ➞ ALTER TABLE ➞ [`Manage Indexes`](ALTER-TABLE#Manage-Indexes)*
+> *See also ➞ ALTER TABLE ➞ [`Manage Indexes`](ALTER-TABLE#Manage-Indexes)*
 

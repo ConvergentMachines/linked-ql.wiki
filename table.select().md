@@ -1,3 +1,9 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [DQL](DQL) • [Table](Table-API) • [`table.select()`](table.select())*
+
+-------------------
+
+> *See also ➞ [`SELECT`](SELECT)*
+
 Programmatically perform an `SELECT` query.
 
 ## Syntax
