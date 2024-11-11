@@ -1,4 +1,25 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [DQL](DQL) • [SELECT](SELECT)*
+
+-------------------
+
+## Basic Select
+
+```js
+// (a): SQL syntax
+const result = await client.query(
+    `SELECT *
+    FROM public.users`
+);
+```
+
+```js
+// (b): Object-based syntax
+const result = await client.database('public').table('users').select();
+```
+
 ## Structuring
+
+> *See also ➞ [`JSON Sugars`](JSON-Sugars)*
 
 ```js
 // (a): SQL syntax
@@ -40,11 +61,11 @@ const result = await client.database('public').table('users').select([
 ]);
 ```
 
-*(See ➞ [`JSON Sugars`](JSON-Sugars))*
-
 ## Relational Queries
 
-Scalar paths:
+> *See also ➞ [`Maguc Paths`](Maguc-Paths)*
+
+Basic paths:
 
 ```js
 // (a): SQL syntax
@@ -145,8 +166,6 @@ const result = await client.database('public').table('books').select(
     ] }
 );
 ```
-
-*(See ➞ [`Maguc Paths`](Maguc-Paths))*
 
 ## The `WHERE` Clause
 

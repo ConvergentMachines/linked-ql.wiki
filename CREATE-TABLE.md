@@ -1,4 +1,4 @@
-> *[Docs](https://github.com/linked-db/linked-ql/wiki) • [DDL](DDL) • [Create](CREATE) • [Create Table](CREATE-TABLE)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [DDL](DDL) • [CREATE](CREATE) • [CREATE TABLE](CREATE-TABLE)*
 
 -------------------
 

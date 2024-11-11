@@ -1,4 +1,4 @@
-> *[Docs](https://github.com/linked-db/linked-ql/wiki) • [DDL](DDL) • [Drop](DROP) • [Drop Database](DROP-DATABASE)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [DDL](DDL) • [DROP](DROP) • [DROP DATABASE](DROP-DATABASE)*
 
 -------------------
 

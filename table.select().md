@@ -5,7 +5,7 @@ Programmatically perform an `SELECT` query.
 ```ts
 table.select(
     fields?: Field[],
-    modifiers?: QueryOptions | Limit | Callback,
+    modifiers?: QueryOptions | LimitClause | Callback,
 ): Promise<QueryResult>;
 ```
 
@@ -13,25 +13,8 @@ table.select(
 table.select(
     arg?: {
         fields?: Field[];
-    } & QueryOptions | Limit | Callback
+    } & QueryOptions | LimitClause | Callback
 ): Promise<QueryResult>;
-```
-
-```ts
-type Field = 
-    | string 
-    | { expr: any, as?: string } 
-    | Function;
-
-interface QueryOptions {
-    where?: any;
-    limit?: Limit;
-}
-
-type Limit = number;
-type Callback = function;
-
-type QueryResult = Array<object> | object;
 ```
 
 | Param    | Description   |
@@ -39,16 +22,34 @@ type QueryResult = Array<object> | object;
 | `fields?` | Fields list. |
 | `modifiers?` | Query modifiers. |
 
-**└ `QueryOptions`**
+### └ *`QueryOptions`*
+
+```ts
+interface QueryOptions {
+    where?: WhereClause;
+    limit?: LimitClause;
+    orderBy?: OrderByClause;
+    groupBy?: GroupByClause;
+}
+```
 
 | Param    | Description   |
 | :------- | :------------ |
-| `where` | The *where* clause. |
-| `limit` | The *limit* clause. |
+| `where?` | The [`WHERE` clause](SELECT#the-where-clause). |
+| `limit?` | The [`LIMIT` clause](SELECT#the-limit-clause). |
+| `orderBy?` | The [`ORDER BY` clause](SELECT#the-orderby-clause). |
+| `groupBy?` | The [`GROUP BY` clause](SELECT#the-groupby-clause). |
 
-## Return Value
+### └ *`QueryResult`*
 
-+ A Savepoint instance *(See ➞ [`Savepoint`](Savepoint-API))* or the boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`; *(Compare ➞ [Query Return Value](client.query()#return-value))*
+```ts
+type QueryResult = Array<object> | object;
+```
+
+| Type    | Description   |
+| :------- | :------------ |
+| `Array<object>` | An array of objects by default. |
+| `object` | A single object. |
 
 ## Usage
 
