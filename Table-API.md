@@ -2,7 +2,7 @@
 
 -------------------
 
-*Table* is the API for table-level operations.
+*Table* is the API for table-level operations. Each instance implements the following methods:
 
 | API      | Description   |
 | :------- | :------------ |

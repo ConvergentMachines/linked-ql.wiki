@@ -2,7 +2,7 @@
 
 -------------------
 
-Programmatically perform an `COUNT` query.
+Programmatically perform a `COUNT` query.
 
 > *See also ➞ [`SELECT`](SELECT)*
 
@@ -18,7 +18,7 @@ table.count(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `expr?` | - | Optional expression to pass to the `COUNT()` function; e.g. a column name. Defaults to star `*`. |
-| `modifiers?` | [`CountOptions`](#-queryoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
+| `modifiers?` | [`CountOptions`](#-queryoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
 
 ### └ *`CountOptions`*
 
@@ -30,11 +30,11 @@ interface CountOptions {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `where?` | [`WhereClause`]() | Optional [`WHERE`](SELECT#the-where-clause) clause. |
+| `where?` | [`WhereClause`]() | An optional [`WHERE`](SELECT#the-where-clause) clause. |
 
 ## Usage
 
-### Call Patterns
+### Call patterns
 
 Count on all columns:
 
@@ -50,7 +50,7 @@ Count on a column:
 const rowCount = await table.count('column_1');
 ```
 
-Add filter:
+Add filters:
 
 ```js
 // Number of rows where column_1 isn't null and the extra conditions are also satisfied

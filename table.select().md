@@ -2,7 +2,7 @@
 
 -------------------
 
-Programmatically perform an `SELECT` query.
+Programmatically perform a `SELECT` query.
 
 > *See also ➞ [`SELECT`](SELECT)*
 
@@ -26,8 +26,8 @@ table.select(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `fields?` | [`Field`]() | Optional list of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
-| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for building. |
+| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
+| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
 
 ### └ *`QueryOptions`*
 
@@ -42,10 +42,10 @@ interface QueryOptions {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `where?` | [`WhereClause`]() | Optional [`WHERE`](SELECT#the-where-clause) clause. |
-| `orderBy?` | [`OrderByClause`]() | Optional [`ORDER BY`](SELECT#the-orderby-clause) clause. |
-| `groupBy?` | [`GroupByClause`]() | Optional [`GROUP BY`](SELECT#the-groupby-clause) clause. |
-| `limit?` | [`LimitClause`]() | Optional [`LIMIT`](SELECT#the-limit-clause) clause. |
+| `where?` | [`WhereClause`]() | An optional [`WHERE`](SELECT#the-where-clause) clause. |
+| `orderBy?` | [`OrderByClause`]() | An optional [`ORDER BY`](SELECT#the-orderby-clause) clause. |
+| `groupBy?` | [`GroupByClause`]() | An optional [`GROUP BY`](SELECT#the-groupby-clause) clause. |
+| `limit?` | [`LimitClause`]() | An optional [`LIMIT`](SELECT#the-limit-clause) clause. |
 
 ### └ *`QueryResult`*
 
@@ -60,7 +60,7 @@ type QueryResult = Array<object> | object;
 
 ## Usage
 
-### Call Patterns
+### Call patterns
 
 Two-parameter call pattern:
 
@@ -96,7 +96,7 @@ Zero-parameter call pattern:
 const result = await table.select();
 ```
 
-### Find One
+### Find one
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
@@ -111,7 +111,7 @@ const result = await table.select(
 console.log(result); // single result object
 ```
 
-### Multi-Dimensional Query
+### Multi-dimensional query
 
 > *See also ➞ [Magic Paths](Magic-Paths)*
 

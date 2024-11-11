@@ -18,7 +18,7 @@ table.update(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `entry` | [`Entry`](#-entry) | A key/value data object. |
-| `modifiers?` | [`UpdateOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for building. |
+| `modifiers?` | [`UpdateOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
 
 ### └ *`UpdateOptions`*
 
@@ -31,7 +31,7 @@ interface UpdateOptions {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `where?` | [`WhereClause`]() | Optional [`WHERE`](UPDATE#the-where-clause) clause. |
+| `where?` | [`WhereClause`]() | An optional [`WHERE`](UPDATE#the-where-clause) clause. |
 | `returning?` | [`Field`]() | Optional list of fields to return from the just created records. |
 
 ### └ *`UpdateResult`*
@@ -48,7 +48,7 @@ type UpdateResult = number | Array<object> | object;
 
 ## Usage
 
-### Basic Call Pattern
+### Call pattern
 
 Update all records:
 
@@ -60,7 +60,7 @@ await table.update(
 );
 ```
 
-### Find One
+### Find one
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
@@ -75,7 +75,7 @@ await table.select(
 );
 ```
 
-### Returning Records
+### Returning records
 
 Return the just updated records (array):
 
@@ -99,6 +99,6 @@ const updatedRecord = await table.update(
 );
 ```
 
-### Multi-Dimensional Update
+### Multi-dimensional update
 
 *See ➞ [Magic Paths](Magic-Paths)*

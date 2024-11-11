@@ -2,7 +2,7 @@
 
 -------------------
 
-Programmatically perform an `DELETE` query.
+Programmatically perform a `DELETE` query.
 
 > *See also ➞ [`DELETE`](DELETE)*
 
@@ -16,7 +16,7 @@ table.delete(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `modifiers?` | [`DeleteOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for building. |
+| `modifiers?` | [`DeleteOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
 
 ### └ *`DeleteOptions`*
 

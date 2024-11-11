@@ -36,7 +36,7 @@ table.insert(
 | `entries` | [`Entry`](#-entry) | An array of data objects. |
 | `columns` | [`Column`](#-column) | An array of columns. |
 | `valueMatrix` | - | A two-dimensional array of values; i.e. an array of values to a row. |
-| `modifiers?` | [`InsertOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`InsertStatement`]() instance for building. |
+| `modifiers?` | [`InsertOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`InsertStatement`]() instance for manipulation. |
 
 ### └ *`InsertOptions`*
 
@@ -64,7 +64,7 @@ type InsertResult = number | Array<object> | object;
 
 ## Usage
 
-### Call Patterns
+### Call patterns
 
 Single-entry insert:
 
@@ -85,7 +85,7 @@ await table.insert([
 ]);
 ```
 
-Columns-values insert:
+Columns/values insert:
 
 ```js
 // Columns list and values passed distinctly
@@ -98,7 +98,7 @@ await table.insert(
 );
 ```
 
-### Returning Records
+### Returning records
 
 Return the just created record (object):
 
@@ -122,7 +122,7 @@ const result = await table.insert(
 );
 ```
 
-### Multi-Dimensional Insert
+### Multi-dimensional insert
 
 > *See also ➞ [Magic Paths](Magic-Paths)*
 
