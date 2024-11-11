@@ -20,7 +20,8 @@ const savepoint = await client.alterDatabase(
 );
 ```
 
-> Note that while the function-based syntax may read "alter database", the "schema" type is implied by default.
+> [!NOTE]
+> While the function-based syntax may read "alter database", the "schema" type is implied by default.
 
 Alter deeply:
 
@@ -75,7 +76,7 @@ const savepoint = await client.alterDatabase(
 ```
 
 > [!TIP]
-> Postgres Extras
+> *Postgres Extras:*
 > 
 > To add an `IF NOT EXISTS` flag to each `CREATE TABLE` operation, set `options.existsChecks === true`.
 >
