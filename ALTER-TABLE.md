@@ -66,10 +66,10 @@ const savepoint = await client.database('public').alterTable(
 );
 ```
 
-> To add an `IF NOT EXISTS` flag to each `ADD COLUMN` operation, set `options.asserts === false`.
+> To add an `IF NOT EXISTS` flag to each `ADD COLUMN` operation, set `options.existsChecks === true`.
 >
 > ```js
-> database.alterTable(..., { desc: 'Alter description', asserts: false });
+> database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
 
 Drop columns:
@@ -99,16 +99,16 @@ const savepoint = await client.database('public').alterTable(
 > [!TIP]
 > Postgres Extras
 > 
-> To add an `IF EXISTS` flag to each `DROP COLUMN` operation, set `options.asserts === false`.
+> To add an `IF EXISTS` flag to each `DROP COLUMN` operation, set `options.existsChecks === true`.
 >
 > ```js
-> database.alterTable(..., { desc: 'Alter description', asserts: false });
+> database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
 >
-> To add a `CASCADE` flag to each `DROP COLUMN` operation, set `options.cascades === true`.
+> To add a `CASCADE` or `RESTRICT` flag to each `DROP COLUMN` operation, use `options.cascadeRule`.
 >
 > ```js
-> database.alterTable(..., { desc: 'Alter description', cascades: true });
+> database.alterTable(..., { desc: 'Alter description', cascadeRule: 'CASCADE' });
 > ```
 
 ## Manage Constraints
@@ -337,16 +337,16 @@ const savepoint = await client.database('public').alterTable(
 > [!TIP]
 > Postgres Extras
 > 
-> To add an `IF EXISTS` flag to each `DROP CONSTRAINT` operation, set `options.asserts === false`.
+> To add an `IF EXISTS` flag to each `DROP CONSTRAINT` operation, set `options.existsChecks === true`.
 >
 > ```js
-> database.alterTable(..., { desc: 'Alter description', asserts: false });
+> database.alterTable(..., { desc: 'Alter description', existsChecks: true });
 > ```
 >
-> To add a `CASCADE` flag to each `DROP CONSTRAINT` operation, set `options.cascades === true`.
+> To add a `CASCADE` or `RESTRICT` flag to each `DROP CONSTRAINT` operation, use `options.cascadeRule`.
 >
 > ```js
-> database.alterTable(..., { desc: 'Alter description', cascades: true });
+> database.alterTable(..., { desc: 'Alter description', cascadeRule: 'CASCADE' });
 > ```
 
 Manage Constraints (fine-grained):

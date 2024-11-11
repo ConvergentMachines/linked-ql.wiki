@@ -32,7 +32,7 @@ const savepoint = await client.query(
 // (b): Function-based syntax
 const savepoint = await client.createDatabase(
     `database_1`,
-    { desc: 'Create description', assert: false }
+    { desc: 'Create description', ifNotExists: true }
 );
 ```
 

@@ -32,7 +32,7 @@ const savepoint = await client.query(
 // (b): Function-based syntax
 const savepoint = await client.dropDatabase(
     'database_1',
-    { desc: 'Drop description', assert: false }
+    { desc: 'Drop description', ifExists: true }
 );
 ```
 

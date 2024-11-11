@@ -77,10 +77,10 @@ const savepoint = await client.alterDatabase(
 > [!TIP]
 > Postgres Extras
 > 
-> To add an `IF NOT EXISTS` flag to each `CREATE TABLE` operation, set `options.asserts === false`.
+> To add an `IF NOT EXISTS` flag to each `CREATE TABLE` operation, set `options.existsChecks === true`.
 >
 > ```js
-> client.alterDatabase(..., { desc: 'Alter description', asserts: false });
+> client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
 
 Drop tables:
@@ -107,14 +107,14 @@ const savepoint = await client.alterDatabase(
 > [!TIP]
 > Postgres Extras
 > 
-> To add an `IF EXISTS` flag to each `DROP TABLE` operation, set `options.asserts === false`.
+> To add an `IF EXISTS` flag to each `DROP TABLE` operation, set `options.existsChecks === true`.
 >
 > ```js
-> client.alterDatabase(..., { desc: 'Alter description', asserts: false });
+> client.alterDatabase(..., { desc: 'Alter description', existsChecks: true });
 > ```
 >
-> To add a `CASCADE` flag to each `DROP TABLE` operation, set `options.cascades === true`.
+> To add a `CASCADE` or `RESTRICT` flag to each `DROP TABLE` operation, use `options.cascadeRule`.
 >
 > ```js
-> client.alterDatabase(..., { desc: 'Alter description', cascades: true });
+> client.alterDatabase(..., { desc: 'Alter description', cascadeRule: 'CASCADE' });
 > ```
