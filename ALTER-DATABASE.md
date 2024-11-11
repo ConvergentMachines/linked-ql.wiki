@@ -1,4 +1,4 @@
-> *[Docs](https://github.com/linked-db/linked-ql/wiki) ➞ [DDL](DDL) ➞ [ALTER](ALTER) ➞ [ALTER DATABASE](ALTER-DATABASE)*
+> *[docs](https://github.com/linked-db/linked-ql/wiki) ➞ [ddl](DDL) ➞ [alter](ALTER) ➞ [alter database](ALTER-DATABASE)*
 
 -------------------
 
