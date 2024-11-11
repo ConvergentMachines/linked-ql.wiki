@@ -224,7 +224,19 @@ const savepoint = await client.database('public').alterTable(
 
 > [!NOTE]
 >
-> While single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
+> While single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL. This gives us a consistent way to access a constraint whether defined via syntax (b) or syntax (c):
+>
+> ```js
+> const checkConstraint = schema.column('col_4').check();
+> const fkConstraint = schema.column('col_2').foreignKey();
+> ```
+>
+> Yet, these can always be accessed by name at the table level:
+>
+> ```js
+> const checkConstraint = schema.constraint(constraintName);
+> const fkConstraint = schema.constraint(constraintName);
+> ```
 
 > [!NOTE]
 >
@@ -308,7 +320,19 @@ const savepoint = await client.database('public').alterTable(
 
 > [!NOTE]
 >
-> As before, while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL; given a consistent way to access them whether syntax (b) or syntax (c).
+> As before, while single-column constraints may be defined at the table level, they are moved into their respective columns under the hood by Linked QL. This gives us a consistent way to access a constraint whether defined via syntax (b) or syntax (c):
+>
+> ```js
+> const checkConstraint = schema.column('col_4').check();
+> const fkConstraint = schema.column('col_2').foreignKey();
+> ```
+>
+> Yet, these can always be accessed by name at the table level:
+>
+> ```js
+> const checkConstraint = schema.constraint('constraint_2');
+> const fkConstraint = schema.constraint('constraint_4');
+> ```
 
 Add constraints (multi-column):
 
