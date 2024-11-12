@@ -16,4 +16,4 @@ Welcome to the Linked QL docs. Here are the different sections:
 | [Magic Paths](Magic-Paths) | Linked QL's Magic Paths syntax extension. |
 | [Automatic Schema Versioning](Automatic-Schema-Versioning) | Linked QL's Automatic Schema Versioning feature. |
 | [Migration](Migration) | Linked QL Migrations. |
-| [`schema.json`](schema.json) | The `schema.js` spec. |
+| [`schema.json`](schema.json) | The `schema.json` spec. |
