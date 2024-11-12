@@ -14,7 +14,7 @@ The `schema.js` spec.
 
 ### └ *`column`*
 
-### └ *`constraints`*
+### └ *`constraint`*
 
 ### └ *`index`*
 
