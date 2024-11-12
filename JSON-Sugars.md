@@ -5,7 +5,7 @@
 Linked QL supports a few JSON-like syntaxes for modelling structure.
 
 | Syntax | Syntax | Equivalent Function (PostgreSQL) | Equivalent Function (MySQL) |
-| :---: | :---: | :---: | :---: |
+| :--- | :--- | :--- | :--- |
 | Model objects | `{ expr1, expr2 AS key, ... }` | `JSON_BUILD_OBJECT()` | `JSON_OBJECT()` |
 | Model arrays | `[ expr1, expr2 ]` | `JSON_BUILD_ARRAY()` | `JSON_ARRAY()` |
 | Aggregate an expr | `expr1[]` | `JSON_AGG()` | `JSON_ARRAYAGG()` |
