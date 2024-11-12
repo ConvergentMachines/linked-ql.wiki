@@ -18,7 +18,7 @@ table.update(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `entry` | [`Entry`](#-entry) | A key/value data object. |
-| `modifiers?` | [`UpdateOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
+| `modifiers?` | [`UpdateOptions`](#-updateoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
 
 ### └ *`UpdateOptions`*
 

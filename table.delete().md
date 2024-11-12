@@ -16,7 +16,7 @@ table.delete(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `modifiers?` | [`DeleteOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
+| `modifiers?` | [`DeleteOptions`](#-deleteoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
 
 ### └ *`DeleteOptions`*
 
@@ -46,7 +46,7 @@ type DeleteResult = number | Array<object> | object;
 
 ## Usage
 
-### Basic Call Pattern
+### Call pattern
 
 Delete all records:
 
@@ -57,7 +57,7 @@ await table.delete(
 );
 ```
 
-### Find One
+### Find one
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
@@ -71,7 +71,7 @@ await table.select(
 );
 ```
 
-### Returning Records
+### Returning records
 
 Return the just deleted records (array):
 

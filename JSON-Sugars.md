@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [Features](Features)*
+
+-------------------
+
 Linked QL supports a few JSON-like syntaxes for modelling structure.
 
 | Syntax | Syntax | Equivalent Function (PostgreSQL) | Equivalent Function (MySQL) |

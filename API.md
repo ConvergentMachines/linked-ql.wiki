@@ -1,8 +1,12 @@
+ *[DOCS](https://github.com/linked-db/linked-ql/wiki)*
+
+-------------------
+
 This is a progressive documentation of the Linked QL API.
 
 ## High Level APIs
 
-These are the high-level database abstraction APIs in Linked QL.
+The high-level database abstraction APIs in Linked QL.
 
 | API      | Description   |
 | :------- | :------------ |
@@ -52,17 +56,15 @@ While the primary query API in here is `client.query()`, Linked QL comes with th
 
 ## DQL APIs
 
-These are the Data Query APIs.
+The Data Query APIs.
 
 | API      | Description   |
 | :------- | :------------ |
 | [`SelectStatement`](SelectStatement-API) | The `SelectStatement` API |
 
-*Additional details coming soon.*
-
 ## DML APIs
 
-These are the Data Manipulation APIs.
+The Data Manipulation APIs.
 
 | API      | Description   |
 | :------- | :------------ |
@@ -71,11 +73,9 @@ These are the Data Manipulation APIs.
 | [`UpdateStatement`](UpdateStatement-API) | The `UpdateStatement` API |
 | [`DeleteStatement`](DeleteStatement-API) | The `DeleteStatement` API |
 
-*Additional details coming soon.*
-
 ## DDL APIs
 
-These are the Data Definition APIs.
+The Data Definition APIs.
 
 | API      | Description   |
 | :------- | :------------ |
@@ -83,12 +83,8 @@ These are the Data Definition APIs.
 | [`AlterDatabase`](AlterDatabase-API) | The `AlterDatabase` API |
 | [`DropDatabase`](DropDatabase-API) | The `DropDatabase` API |
 
-*Additional details coming soon.*
-
 | API      | Description   |
 | :------- | :------------ |
 | [`CreateTable`](CreateTable-API) | The `CreateTable` API |
 | [`AlterTable`](AlterTable-API) | The `AlterTable` API |
 | [`DropTable`](DropTable-API) | The `DropTable` API |
-
-*Additional details coming soon.*

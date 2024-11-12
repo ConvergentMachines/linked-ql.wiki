@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [DQL](DQL)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG)*
 
 -------------------
 
@@ -65,112 +65,6 @@ const result = await client.database('public').table('users').select([
 ]);
 ```
 
-## Relational Queries
-
-> *See also ➞ [`Maguc Paths`](Maguc-Paths)*
-
-Basic paths:
-
-```js
-// (a): SQL syntax
-const result = await client.query(
-    `SELECT
-        title,
-        content,
-        author ~> name AS author_name
-    FROM public.users
-    WHERE author ~> role = $1`,
-    ['admin']
-);
-```
-
-```js
-// (b): Object-based syntax
-const result = await table.select(
-    { fields: [
-        { expr: 'title' },
-        { expr: 'content' },
-        { expr: {
-            path: ['author', '~>', 'name']
-        }, as: 'author_name' }
-    ], where: [
-        { eq: [
-            { path: ['author', '~>', 'role'] },
-            { binding: ['admin'] }
-        ] }
-    ] }
-);
-```
-
-```js
-// (c): Function-based syntax
-const result = await client.database('public').table('users').select(
-    { fields: [
-        (q) => q.expr('title'),
-        (q) => q.expr('content'),
-        (q) => q.expr(
-            (r) => r.path('author', '~>', 'name')
-        ).as('author_name'),
-    ], where: [
-        (q) => q.eq(
-            (r) => r.path('author', '~>', 'role'),
-            (r) => r.binding('admin')
-        )
-    ] }
-);
-```
-
-Structured paths:
-
-```js
-// (a): SQL syntax
-const result = await client.query(
-    `SELECT
-        title,
-        content,
-        author: { name, email } AS author
-    FROM books
-    WHERE author ~> role = $1`,
-    ['admin']
-);
-```
-
-```js
-// (b): Object-based syntax
-const result = await client.database('public').table('books').select(
-    { fields: [
-        { expr: 'title' },
-        { expr: 'content' },
-        { expr: {
-            path: ['author', { fields: ['name', 'email'] }]
-        }, as: 'author' }
-    ], where: [
-        { eq: [
-            { path: ['author', '~>', 'role'] },
-            { binding: ['admin'] }
-        ] }
-    ] }
-);
-```
-
-```js
-// (c): Function-based syntax
-const result = await client.database('public').table('books').select(
-    { fields: [
-        (q) => q.expr('title'),
-        (q) => q.expr('content'),
-        (q) => q.expr(
-            (r) => r.path('author', (s) => s.fields('name', 'email'))
-        ).as('author'),
-    ], where: [
-        (q) => q.eq(
-            (r) => r.path('author', '~>', 'role'),
-            (r) => r.binding('admin')
-        )
-    ] }
-);
-```
-
 ## The `WHERE` Clause
 
 Find by simple expression:
@@ -180,7 +74,7 @@ Find by simple expression:
 const result = await client.query(
     `SELECT *
     FROM public.users
-    WHERE first_name = 'John' AND last_name = 'Doe'`
+    WHERE name = 'John' AND role = 'guest'`
 );
 ```
 
@@ -188,8 +82,8 @@ const result = await client.query(
 // (b): Object-based syntax
 const result = await client.database('public').table('users').select(
     { where: [
-        { eq: ['first_name', { value: 'John' }] },
-        { eq: ['last_name', { value: 'Doe' }] }
+        { eq: ['name', { value: 'John' }] },
+        { eq: ['role', { value: 'guest' }] }
     ] }
 );
 ```
@@ -198,8 +92,8 @@ const result = await client.database('public').table('users').select(
 // (c): Function-based syntax
 const result = await client.database('public').table('users').select(
     { where: [
-        (q) => q.eq('first_name', (r) => r.value('John')),
-        (q) => q.eq('last_name', (r) => r.value('Doe'))
+        (q) => q.eq('name', (r) => r.value('John')),
+        (q) => q.eq('role', (r) => r.value('guest'))
     ] }
 );
 ```
@@ -353,6 +247,112 @@ const result = await client.database('public').table('users').select(
             ).default(1)
         ).desc(),
         (q) => q.expr('name').asc()
+    ] }
+);
+```
+
+## Relational Queries
+
+> *See also ➞ [`Maguc Paths`](Maguc-Paths)*
+
+Basic paths:
+
+```js
+// (a): SQL syntax
+const result = await client.query(
+    `SELECT
+        title,
+        content,
+        author ~> name AS author_name
+    FROM public.books
+    WHERE author ~> role = $1`,
+    ['admin']
+);
+```
+
+```js
+// (b): Object-based syntax
+const result = await table.select(
+    { fields: [
+        { expr: 'title' },
+        { expr: 'content' },
+        { expr: {
+            path: ['author', '~>', 'name']
+        }, as: 'author_name' }
+    ], where: [
+        { eq: [
+            { path: ['author', '~>', 'role'] },
+            { binding: ['admin'] }
+        ] }
+    ] }
+);
+```
+
+```js
+// (c): Function-based syntax
+const result = await client.database('public').table('users').select(
+    { fields: [
+        (q) => q.expr('title'),
+        (q) => q.expr('content'),
+        (q) => q.expr(
+            (r) => r.path('author', '~>', 'name')
+        ).as('author_name'),
+    ], where: [
+        (q) => q.eq(
+            (r) => r.path('author', '~>', 'role'),
+            (r) => r.binding('admin')
+        )
+    ] }
+);
+```
+
+Structured paths:
+
+```js
+// (a): SQL syntax
+const result = await client.query(
+    `SELECT
+        title,
+        content,
+        author: { name, email } AS author
+    FROM books
+    WHERE author ~> role = $1`,
+    ['admin']
+);
+```
+
+```js
+// (b): Object-based syntax
+const result = await client.database('public').table('books').select(
+    { fields: [
+        { expr: 'title' },
+        { expr: 'content' },
+        { expr: {
+            path: ['author', { fields: ['name', 'email'] }]
+        }, as: 'author' }
+    ], where: [
+        { eq: [
+            { path: ['author', '~>', 'role'] },
+            { binding: ['admin'] }
+        ] }
+    ] }
+);
+```
+
+```js
+// (c): Function-based syntax
+const result = await client.database('public').table('books').select(
+    { fields: [
+        (q) => q.expr('title'),
+        (q) => q.expr('content'),
+        (q) => q.expr(
+            (r) => r.path('author', (s) => s.fields('name', 'email'))
+        ).as('author'),
+    ], where: [
+        (q) => q.eq(
+            (r) => r.path('author', '~>', 'role'),
+            (r) => r.binding('admin')
+        )
     ] }
 );
 ```

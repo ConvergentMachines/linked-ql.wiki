@@ -18,7 +18,7 @@ table.count(
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `expr?` | - | Optional expression to pass to the `COUNT()` function; e.g. a column name. Defaults to star `*`. |
-| `modifiers?` | [`CountOptions`](#-queryoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
+| `modifiers?` | [`CountOptions`](#-countoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
 
 ### └ *`CountOptions`*
 
