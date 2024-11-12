@@ -8,7 +8,7 @@ Welcome to the Linked QL docs. Here are the different sections:
 | [API](API) | The Linked QL API documentation. |
 | [CLI](CLI) | The Linked QL CLI documentation. |
 
-## References
+## Reference Manuals
 
 | DOC      | Description   |
 | :------- | :------------ |
