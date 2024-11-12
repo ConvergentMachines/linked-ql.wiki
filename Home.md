@@ -2,7 +2,7 @@
 
 Welcome to the Linked QL docs. Here are the different sections:
 
-| API      | Description   |
+| DOC      | Description   |
 | :------- | :------------ |
 | [LANG](LANG) | The language documentation. |
 | [API](API) | The API documentation. |
