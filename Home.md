@@ -1,21 +1,16 @@
 # The Linked QL Docs
 
-## Lang
+Welcome to the Linked QL docs. Here are the different sections:
 
-### DQL
+| API      | Description   |
+| :------- | :------------ |
+| [LANG](LANG) | The language documentation. |
+| [API](API) | The API documentation. |
+| [CLI](CLI) | The CLI documentation. |
 
-+ [`SELECT`](SELECT)
+## References
 
-### DML
-
-+ [`INSERT`](INSERT)
-+ [`UPSERT`](UPSERT)
-+ [`UPDATE`](UPDATE)
-+ [`DELETE`](DELETE)
-
-### DDL
-
-+ [`CREATE`](CREATE)
-+ [`ALTER`](ALTER)
-+ [`DROP`](DROP)
-+ [`RENAME`](RENAME)
++ [JSON Sugars](JSON-Sugars)
++ [Magic Paths](Magic-Paths)
++ [Automatic Schema Versioning](Automatic-Schema-Versioning)
++ [Migration](Migration)

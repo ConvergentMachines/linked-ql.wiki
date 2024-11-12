@@ -1,3 +1,7 @@
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [Features](Features)*
+
+-------------------
+
 ⚡️ *Create, alter, and drop schemas without needing to worry about versioning.*
 
 Linked QL comes with the concept of versioning to your database, and along with it, a powerful rollback and rollforward mechanism! Meet Linked QL's Automatic Schema Savepoints and Rollbacks!
