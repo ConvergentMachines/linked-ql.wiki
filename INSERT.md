@@ -26,4 +26,4 @@ const result = await client.database('public').table('users').insert(
 
 ## Multi-Dimensional Inserts
 
-> *See also ➞ [`Maguc Paths`](Maguc-Paths)*
+> *See also ➞ [`Magic Paths`](Magic-Paths)*

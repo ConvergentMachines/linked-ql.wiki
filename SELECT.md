@@ -253,7 +253,7 @@ const result = await client.database('public').table('users').select(
 
 ## Relational Queries
 
-> *See also ➞ [`Maguc Paths`](Maguc-Paths)*
+> *See also ➞ [`Magic Paths`](Magic-Paths)*
 
 Basic paths:
 

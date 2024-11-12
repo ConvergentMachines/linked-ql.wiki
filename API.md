@@ -52,7 +52,7 @@ await client.database('database_1').table('table_1').insert({
 });
 ```
 
-While the primary query API in here is `client.query()`, Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
+While the primary query API in here is [`client.query()`](client.query()), Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
 
 ## DQL APIs
 

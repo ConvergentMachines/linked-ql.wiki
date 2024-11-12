@@ -148,7 +148,7 @@ const result = await client.database('public').table('users').update(
 
 ## Multi-Dimensional Updates
 
-> *See also ➞ [`Maguc Paths`](Maguc-Paths)*
+> *See also ➞ [`Magic Paths`](Magic-Paths)*
 
 Basic paths:
 
