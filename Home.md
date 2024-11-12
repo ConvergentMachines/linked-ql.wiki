@@ -12,7 +12,7 @@ Welcome to the Linked QL docs. Here are the different sections:
 
 | DOC      | Description   |
 | :------- | :------------ |
-| [JSON Sugars](JSON-Sugars) | The JSON Sugars syntax extension. |
-| [Magic Paths](Magic-Paths) | The Magic Paths syntax extension. |
-| [Automatic Schema Versioning](Automatic-Schema-Versioning) | The Automatic Schema Versioning feature |
-| [Migration](Migration) | Linked QL Migration |
+| [JSON Sugars](JSON-Sugars) | Linked QL's JSON Sugars syntax extension. |
+| [Magic Paths](Magic-Paths) | Linked QL's Magic Paths syntax extension. |
+| [Automatic Schema Versioning](Automatic-Schema-Versioning) | Linked QL's Automatic Schema Versioning feature. |
+| [Migration](Migration) | Linked QL Migrations. |
