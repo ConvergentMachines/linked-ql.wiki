@@ -2,7 +2,7 @@
 
 -------------------
 
-This is a progressive documentation of the Linked QL API.
+This is the Linked QL API documentation.
 
 ## High Level APIs
 

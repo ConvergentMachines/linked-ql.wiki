@@ -4,9 +4,9 @@ Welcome to the Linked QL docs. Here are the different sections:
 
 | DOC      | Description   |
 | :------- | :------------ |
-| [LANG](LANG) | The language documentation. |
-| [API](API) | The API documentation. |
-| [CLI](CLI) | The CLI documentation. |
+| [LANG](LANG) | The Linked QL language documentation. |
+| [API](API) | The Linked QL API documentation. |
+| [CLI](CLI) | The Linked QL CLI documentation. |
 
 ## References
 

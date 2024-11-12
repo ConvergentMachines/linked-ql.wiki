@@ -2,7 +2,7 @@
 
 -------------------
 
-This is a progressive documentation of the Linked QL SQL support.
+This is the Linked QL language documentation.
 
 ## DQL
 
