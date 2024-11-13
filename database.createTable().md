@@ -4,7 +4,7 @@
 
 Programmatically perform a `CREATE TABLE` operation.
 
-> *See ➞ [CREATE TABLE](CREATE-TABLE)*
+> *See related ➞ [CREATE TABLE](CREATE-TABLE)*
 
 ## Syntax
 
@@ -12,17 +12,13 @@ Programmatically perform a `CREATE TABLE` operation.
 database.createTable(
     createSpec: string | TableSchemaJson,
     options?: CreateOptions
-): Promise<DDLResult>;
+): Promise<CreateTableResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `createSpec` | [`TableSchemaJson`]() | A table name, or an object specifying the intended table structure to create. |
+| `createSpec` | [`TableSchemaJson`](schema.json#-table) | A table name, or an object specifying the intended table structure to create. |
 | `options?` | [`CreateOptions`](#-createoptions) | Optional extra parameters for the query. |
-
- Interface | Description   |
-| :------------ | :------------ |
-| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
 ### └ *`CreateOptions`*
 
@@ -34,29 +30,43 @@ type CreateOptions = {
 
 | Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `ifNotExists` | - | A flag that adds an `EXISTS` check to the operation. Defaults to false. |
+| `ifNotExists?` | - | An optional flag that adds an `EXISTS` check to the operation. Defaults to false. |
 
 | Interface | Description   |
 | :------------ | :------------ |
 | [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
+### └ *`CreateTableResult`*
+
+```ts
+type CreateTableResult = Table | TableSchema | Savepoint | null;
+```
+
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `Table` | [`Table`](Table-API) | For a `CREATE` operation without a `RETURNING` clause—an instance of `Table` on the just created object. |
+| `TableSchema` | [`TableSchema`]() | For an operation with a `RETURNING` clause set to `SCHEMA`-the resulting database schema instance. |
+| `Savepoint \| null` | [`Savepoint`](Savepoint-API) | For an operation with a `RETURNING` clause set to `SAVEPOINT`-the `Savepoint` instance associated with the DDL operation; `null` when savepoint creation [has been disabled](Automatic-Schema-Versioning#disabling-auto-savepoints) at the server level. |
+
 ## Usage
+
+*See examples ➞ [CREATE TABLE](CREATE-TABLE)*
 
 ### Call patterns
 
 Specify table by name:
 
 ```js
-const savepoint = await database.createTable(
+const table = await database.createTable(
     'table_1',
-    { desc: 'Just testing table creation' }
+    { desc: 'Create description' }
 );
 ```
 
-or by a schema object, optionally specifying a list of tables to create along with the table. (With each listed table corresponding to `TableSchemaJson` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*.):
+or by a schema object, optionally specifying a list of tables to create along with the table. (With each listed table corresponding to `TableSchemaJson` *(in [schema.json](schema.json))*.):
 
 ```js
-const savepoint = await database.createTable(
+const table = await database.createTable(
     {
         name: 'table_1'
         columns: [
@@ -64,15 +74,6 @@ const savepoint = await database.createTable(
             { name: 'column_2', type: 'time' }
         ]
     },
-    { desc: 'Just testing table creation' }
-);
-```
-
-Conditionally create using the `options.ifNotExists` parameter:
-
-```js
-const savepoint = await database.createTable(
-    'table_1',
-    { desc: 'Just testing table creation', ifNotExists: true }
+    { desc: 'Create description' }
 );
 ```

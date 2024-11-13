@@ -6,7 +6,7 @@ This is the Linked QL API documentation.
 
 ## High Level APIs
 
-The high-level database abstraction APIs in Linked QL.
+These are the high-level abstraction APIs in Linked QL.
 
 | API      | Description   |
 | :------- | :------------ |
@@ -52,11 +52,11 @@ await client.database('database_1').table('table_1').insert({
 });
 ```
 
-While the primary query API in here is [`client.query()`](client.query()), Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
+While the primary query API in here is the [`client.query()`](client.query()) method, Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
 
 ## DQL APIs
 
-The Data Query APIs.
+These are the Data Query APIs.
 
 | API      | Description   |
 | :------- | :------------ |
@@ -64,7 +64,7 @@ The Data Query APIs.
 
 ## DML APIs
 
-The Data Manipulation APIs.
+These are the Data Manipulation APIs.
 
 | API      | Description   |
 | :------- | :------------ |
@@ -75,7 +75,7 @@ The Data Manipulation APIs.
 
 ## DDL APIs
 
-The Data Definition APIs.
+These are the Data Definition APIs.
 
 | API      | Description   |
 | :------- | :------------ |

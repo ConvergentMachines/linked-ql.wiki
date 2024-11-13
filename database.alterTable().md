@@ -4,27 +4,23 @@
 
 Programmatically perform an `ALTER TABLE` operation.
 
-> *See ➞ [ALTER TABLE](ALTER-TABLE)*
+> *See related ➞ [ALTER TABLE](ALTER-TABLE)*
 
 ## Syntax
 
 ```ts
 database.alterTable(
     alterSpec: string,
-    callback: (tableSchema: TableSchemaAPI) => void,
+    callback: (tableSchema: TableSchema) => void,
     options?: AlterOptions
-): Promise<DDLResult>;
+): Promise<AlterTableResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `alterSpec` | - | A table name. |
-| `callback` | [TableSchemaAPI]() | A callback function that recieves the requested schema. This can be async. |
+| `callback` | [TableSchema](TableSchema-API) | A callback function that recieves the requested schema. This can be async. |
 | `options?` | [`AlterOptions`](#-alteroptions) | Optional extra parameters for the query. |
-
-| Interface | Description   |
-| :------------ | :------------ |
-| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
 ### └ *`AlterOptions`*
 
@@ -44,17 +40,33 @@ type AlterOptions = {
 | :------------ | :------------ |
 | [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
+### └ *`AlterTableResult`*
+
+```ts
+type AlterTableResult = boolean | TableSchema | Savepoint | null;
+```
+
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+ `boolean` | - | The boolean `true`—the default result type for DDL operations without a `RETURNING` clause. |
+| `TableSchema` | [`TableSchema`]() | For an operation with a `RETURNING` clause set to `SCHEMA`-the resulting database schema instance. |
+| `Savepoint \| null` | [`Savepoint`](Savepoint-API) | For an operation with a `RETURNING` clause set to `SAVEPOINT`-the `Savepoint` instance associated with the DDL operation; `null` when savepoint creation [has been disabled](Automatic-Schema-Versioning#disabling-auto-savepoints) at the server level. |
+
 ## Usage
+
+*See examples ➞ [ALTER TABLE](ALTER-TABLE)*
+
+### Basic call pattern
 
 Change table name:
 
 ```js
-// Change DB name
-const savepoint = await database.alterTable(
+// Change table name
+await database.alterTable(
     'table_1',
-    (tableSchema) => {
-        tableSchema.name('table_1_new');
+    (schema) => {
+        schema.name('table_1_new');
     },
-    { desc: 'Renaming for testing purposes' }
+    { desc: 'Alter description' }
 );
 ```

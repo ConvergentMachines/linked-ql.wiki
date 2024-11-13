@@ -81,7 +81,6 @@ type Statement =
 interface QueryOptions {
     desc?: string;
     ref?: string;
-    noCreateSavepoint?: boolean;
     inspect?: boolean;
 }
 ```
@@ -90,7 +89,6 @@ interface QueryOptions {
 | :------- | :--------- | :------------ |
 | `desc?` | - | Applicable to DDL operations; an optional *commit* description. |
 | `ref?` | - | Applicable to DDL operations; an optional *commit* reference. |
-| `noCreateSavepoint?` | - | Applicable to DDL operations; an optional directive to disable savepoint creation. |
 | `inspect?` | - | An optional directive to log details of the query to the console. |
 
 ### └ *`QueryResult`*
@@ -109,13 +107,14 @@ type QueryResult = Array<object> | number | DDLResult | null;
 ### └ *`DDLResult`*
 
 ```ts
-type DDLResult = Savepoint | boolean;
+type DDLResult = boolean | SchemaInterface | Savepoint | null;
 ```
 
 | Type     | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `Savepoint` | [`Savepoint`](Savepoint-API) | The `Savepoint` instance associated with the DDL operation. |
-| `boolean` | - | The boolean `true` when savepoint creation has been disabled via `options.noCreateSavepoint`. |
+| `boolean` | - | The boolean `true`-the default result type for DDL operations without a `RETURNING` clause. |
+| `SchemaInterface` | - | For an operation with a `RETURNING` clause set to `SCHEMA`-the corresponding schema instance of the DB object manipulated by the operation. |
+| `Savepoint \| null` | [`Savepoint`](Savepoint-API) | For an operation with a `RETURNING` clause set to `SAVEPOINT`-the `Savepoint` instance associated with the DDL operation; `null` when savepoint creation [has been disabled](Automatic-Schema-Versioning#disabling-auto-savepoints) at the server level. |
 
 ## Usage
 

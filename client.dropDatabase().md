@@ -4,7 +4,7 @@
 
 Programmatically perform a `DROP DATABASE` operation.
 
-> *See ➞ [DROP DATABASE](DROP-DATABASE)*
+> *See related ➞ [DROP DATABASE](DROP-DATABASE)*
 
 ## Syntax
 
@@ -12,7 +12,7 @@ Programmatically perform a `DROP DATABASE` operation.
 client.dropDatabase(
     name: string,
     options?: DropOptions
-): Promise<DDLResult>;
+): Promise<DropDatabaseResult>;
 ```
 
 | Param    | Interfaces | Description   |
@@ -20,46 +20,49 @@ client.dropDatabase(
 | `name` | - | An existing database name. |
 | `options?` | [`DropOptions`](#-dropoptions) | Optional extra parameters for the query. |
 
-| Interface | Description   |
-| :------------ | :------------ |
-| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
-
-## └ *`DropOptions`*
+### └ *`DropOptions`*
 
 ```ts
 type DropOptions = {
     ifExists?: boolean;
     cascade?: boolean;
+    restrict?: boolean;
 } & QueryOptions;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `ifExists?` | - | An optional flag that adds an `EXISTS` check to the operation. Defaults to false. |
-| `cascade?` | - | An optional flag that adds a `CASCADE` clause to the operation. Defaults to false. |
+| `ifExists?` | - | *(PostgreSQL)* An optional flag that adds an `EXISTS` check to the operation. Defaults to false. |
+| `cascade?` | - | *(PostgreSQL)* An optional flag that adds a `CASCADE` clause to the operation. Defaults to false. |
+| `restrict?` | - | *(PostgreSQL)* An optional flag that adds a `RESTRICT` clause to the operation. Defaults to false. |
 
 | Interface | Description   |
 | :------------ | :------------ |
 | [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
+### └ *`DropDatabaseResult`*
+
+```ts
+type DropDatabaseResult = boolean | DatabaseSchema | Savepoint | null;
+```
+
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+ `boolean` | - | The boolean `true`—the default result type for DDL operations without a `RETURNING` clause. |
+| `DatabaseSchema` | [`DatabaseSchema`]() | For an operation with a `RETURNING` clause set to `SCHEMA`-the resulting database schema instance. |
+| `Savepoint \| null` | [`Savepoint`](Savepoint-API) | For an operation with a `RETURNING` clause set to `SAVEPOINT`-the `Savepoint` instance associated with the DDL operation; `null` when savepoint creation [has been disabled](Automatic-Schema-Versioning#disabling-auto-savepoints) at the server level. |
+
 ## Usage
 
-### Basic usage
+*See examples ➞ [DROP DATABASE](DROP-DATABASE)*
+
+### Basic call pattern
 
 Drop a database:
 
 ```js
-const savepoint = await client.dropDatabase(
+await client.dropDatabase(
     'database_1',
-    { desc: 'Dropping for test purposes' }
-);
-```
-
-Force-drop, if exits:
-
-```js
-const savepoint = await client.dropDatabase(
-    'database_1',
-    { desc: 'Dropping for test purposes', ifExists: true, cascade: true }
+    { desc: 'Drop description' }
 );
 ```

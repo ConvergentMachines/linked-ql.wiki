@@ -4,7 +4,7 @@
 
 Programmatically perform a `DELETE` query.
 
-> *See also ➞ [`DELETE`](DELETE)*
+> *See related ➞ [`DELETE`](DELETE)*
 
 ## Syntax
 

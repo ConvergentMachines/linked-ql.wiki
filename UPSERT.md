@@ -5,7 +5,7 @@
 
 The `UPSERT` statement.
 
-> *See also ➞ [`table.upsert()`](table.upsert())*
+> *See APIS ➞ [`client.query()`](client.query()), [`table.upsert()`](table.upsert())*
 
 ## Basic Upsert
 

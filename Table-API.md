@@ -14,6 +14,6 @@
 | [`table.delete()`](table.delete()) | Programmatically perform a `DELETE` operation. |
 | [`table.schema()`](table.schema()) | Obtain table schema instance. |
 
-## Usage
+## Instantiation
 
-This object is obtained via [`database.table()`](database.table()).
+Instances of `Table` are obtained via the [`database.table()`](database.table()) and [`database.createTable()`](database.createTable()) methods.

@@ -4,7 +4,7 @@
 
 Programmatically perform a `SELECT` query.
 
-> *See also ➞ [`SELECT`](SELECT)*
+> *See related ➞ [`SELECT`](SELECT)*
 
 ## Syntax
 

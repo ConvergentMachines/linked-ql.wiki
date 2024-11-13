@@ -4,7 +4,7 @@
 
 The `DELETE` statement.
 
-> *See also ➞ [`table.delete()`](table.delete())*
+> *See APIS ➞ [`client.query()`](client.query()), [`table.delete()`](table.delete())*
 
 ## Basic Delete
 

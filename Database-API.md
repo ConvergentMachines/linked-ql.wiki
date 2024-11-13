@@ -15,7 +15,8 @@
 | [`database.table()`](database.table()) | Obtain a `Table` instance. |
 | [`database.schema()`](database.schema()) | Obtain the database schema instance. |
 | [`database.savepoint()`](database.savepoint()) | Get the database's latest savepoint. |
+| [`database.version()`](database.version()) | Get the database's current version tag. |
 
-## Usage
+## Instantiation
 
-This object is obtained via [`client.database()`](client.database()).
+Instances of `Database` are obtained via the [`client.database()`](client.database()) and [`client.createDatabase()`](client.createDatabase()) methods.

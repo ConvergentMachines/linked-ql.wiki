@@ -4,7 +4,7 @@
 
 Programmatically perform a `CREATE DATABASE` operation.
 
-> *See ➞ [CREATE DATABASE](CREATE-DATABASE)*
+> *See related ➞ [CREATE DATABASE](CREATE-DATABASE)*
 
 ## Syntax
 
@@ -12,17 +12,13 @@ Programmatically perform a `CREATE DATABASE` operation.
 client.createDatabase(
     createSpec: string | DatabaseSchemaJson,
     options?: CreateOptions
-): Promise<DDLResult>;
+): Promise<CreateDatabaseResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `createSpec` | [`DatabaseSchemaJson`]() | A database name, or an object specifying the intended database structure to create. |
+| `createSpec` | [`DatabaseSchemaJson`](schema.json#-database) | A database name, or an object specifying the intended database structure to create. |
 | `options?` | [`CreateOptions`](#-createoptions) | Optional extra parameters for the query. |
-
-| Interface | Description   |
-| :------------ | :------------ |
-| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
 
 ### └ *`CreateOptions`*
 
@@ -40,23 +36,37 @@ type CreateOptions = {
 | :------------ | :------------ |
 | [QueryOptions](client.query()#-queryoptions) | Inherited options. |
 
+### └ *`CreateDatabaseResult`*
+
+```ts
+type CreateDatabaseResult = Database | DatabaseSchema | Savepoint | null;
+```
+
+| Type     | Interfaces | Description   |
+| :------- | :--------- | :------------ |
+| `Database` | [`Database`](Database-API) | For a `CREATE` operation without a `RETURNING` clause—an instance of `Database` on the just created object. |
+| `DatabaseSchema` | [`DatabaseSchema`]() | For an operation with a `RETURNING` clause set to `SCHEMA`-the resulting database schema instance. |
+| `Savepoint \| null` | [`Savepoint`](Savepoint-API) | For an operation with a `RETURNING` clause set to `SAVEPOINT`-the `Savepoint` instance associated with the DDL operation; `null` when savepoint creation [has been disabled](Automatic-Schema-Versioning#disabling-auto-savepoints) at the server level. |
+
 ## Usage
+
+*See examples ➞ [CREATE DATABASE](CREATE-DATABASE)*
 
 ### Call patterns
 
 Specify database by name:
 
 ```js
-const savepoint = await client.createDatabase(
+const database = await client.createDatabase(
     'database_1',
-    { desc: 'Just testing database creation' }
+    { desc: 'Create description' }
 );
 ```
 
-or by a schema object, optionally specifying a list of tables to create along with the database. (With each listed table corresponding to `TableSchemaJson` *(in [schema.json](https://github.com/linked-db/linked-ql#schemajson))*.):
+or by a schema object, optionally specifying a list of tables to create along with the database. (With each listed table corresponding to `TableSchema` *(in [schema.json](schema.json#-table))*.):
 
 ```js
-const savepoint = await client.createDatabase(
+const database = await client.createDatabase(
     {
         name: 'database_1',
         tables: [{
@@ -67,15 +77,6 @@ const savepoint = await client.createDatabase(
             ]
         }]
     },
-    { desc: 'Just testing database creation' }
-);
-```
-
-Conditionally create using the `options.ifNotExists` parameter:
-
-```js
-const savepoint = await client.createDatabase(
-    'database_1',
-    { desc: 'Just testing database creation', ifNotExists: true }
+    { desc: 'Create description' }
 );
 ```

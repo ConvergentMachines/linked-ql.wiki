@@ -4,7 +4,7 @@
 
 Programmatically perform an `UPDATE` query.
 
-> *See also ➞ [`UPDATE`](UPDATE)*
+> *See related ➞ [`UPDATE`](UPDATE)*
 
 ## Syntax
 

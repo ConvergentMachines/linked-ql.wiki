@@ -6,7 +6,7 @@ This is the Linked QL language documentation.
 
 ## DQL
 
-The Data Query Language.
+This is the Data Query Language.
 
 | Statement | Description   |
 | :------- | :------------ |
@@ -14,7 +14,7 @@ The Data Query Language.
 
 ## DML
 
-The Data Manipulation Language.
+This is the Data Manipulation Language.
 
 | Statement | Description   |
 | :------- | :------------ |
@@ -25,7 +25,7 @@ The Data Manipulation Language.
 
 ## DDL
 
-The Data Definition Language.
+This is the Data Definition Language.
 
 | Statement | Description   |
 | :------- | :------------ |

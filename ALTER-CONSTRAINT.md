@@ -2,4 +2,6 @@
 
 -------------------
 
-> *See also ➞ ALTER TABLE ➞ [`Manage Constraints`](ALTER-TABLE#Manage-Constraints)*
+> *See APIS ➞ [`client.query()`](client.query()), [`database.alterTable()`](database.alterTable())*
+
+> *See related ➞ ALTER TABLE ➞ [`Manage Constraints`](ALTER-TABLE#Manage-Constraints)*

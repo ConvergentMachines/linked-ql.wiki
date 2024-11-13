@@ -2,22 +2,24 @@
 
 -------------------
 
+> *See APIS ➞ [`client.query()`](client.query()), [`client.alterDatabase()`](client.alterDatabase())*
+
 ## Manage Basic Details
 
 Rename database:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `ALTER SCHEMA database_1
-    RENAME TO database_1_new`,
+        RENAME TO database_1_new`,
     { desc: 'Alter description' }
 );
 ```
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.alterDatabase(
+const database = await client.alterDatabase(
     'database_1',
     (schema) => schema.name('database_1_new'),
     { desc: 'Alter description' }
@@ -35,7 +37,7 @@ Alter deeply:
 
 ```js
 // Function-based syntax
-const savepoint = await client.alterDatabase(
+const database = await client.alterDatabase(
     'database_1',
     (schema) => {
         schema.name('database_1_new');
@@ -55,13 +57,13 @@ const savepoint = await client.alterDatabase(
 
 ## Manage Tables
 
-> *See also ➞ [`CREATE TABLE`](CREATE-TABLE), [`ALTER TABLE`](ALTER-TABLE), [`DROP TABLE`](DROP-TABLE)*
+> *See related ➞ [`CREATE TABLE`](CREATE-TABLE), [`ALTER TABLE`](ALTER-TABLE), [`DROP TABLE`](DROP-TABLE)*
 
 Add tables:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `CREATE TABLE database_1.table_1 (
         col_1 varchar UNIQUE,
         col_2 varchar
@@ -72,7 +74,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.alterDatabase(
+const database = await client.alterDatabase(
     'database_1',
     (schema) => {
         schema.table({
@@ -105,7 +107,7 @@ Drop tables:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `DROP TABLE database_1.table_1`,
     { desc: 'Alter description' }
 );
@@ -113,7 +115,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.alterDatabase(
+const database = await client.alterDatabase(
     'database_1',
     (schema) => {
         schema.table('table_1', false);
@@ -140,3 +142,55 @@ const savepoint = await client.alterDatabase(
 > ```js
 > client.alterDatabase(..., { desc: 'Alter description', cascadeRule: 'CASCADE' });
 > ```
+
+## The `RETURNING` clause
+
+Return the resulting database schema:
+
+```js
+// (a): SQL syntax
+const schema = await client.query(
+    `ALTER SCHEMA database_1
+        RENAME TO database_1_new
+    RETURNING SCHEMA`,
+    { desc: 'Alter description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const schema = await client.alterDatabase(
+    'database_1',
+    (schema) => {
+        schema.name('database_1_new');
+    },
+    { desc: 'Renaming for testing purposes', returning: 'schema' }
+);
+```
+
+> *See related ➞ [`database.schema()`](database.schema())*
+
+Return the associated savepoint instance:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `ALTER SCHEMA database_1
+        RENAME TO database_1_new
+    RETURNING SAVEPOINT`,
+    { desc: 'Alter description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.alterDatabase(
+    'database_1',
+    (schema) => {
+        schema.name('database_1_new');
+    },
+    { desc: 'Renaming for testing purposes', returning: 'savepoint' }
+);
+```
+
+> *See related ➞ [`database.savepoint()`](database.savepoint())*

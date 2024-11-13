@@ -2,7 +2,7 @@
 
 -------------------
 
-*Client* is the top-level interface in Linked QL. Each instance implements the following methods:
+*Client* is the *base* object for the various top-level clients in Linked QL. Each instance implements the following methods:
 
 | API      | Description   |
 | :------- | :------------ |
@@ -18,6 +18,32 @@
 | [`client.listen()`](client.listen()) | Bind an event listener. |
 | [`client.getPID()`](client.getPID()) | Get your client connection ID. |
 
-## Usage
+## Instantiation
 
-Obtain the Linked QL client for your database as shown in the [getting started](https://github.com/linked-db/linked-ql/) guide.
+Instances of the Linked QL client are created as shown in the [getting started](https://github.com/linked-db/linked-ql/) guide. See [`ClientOptions`](#-clientoptions) below for the list of options shared by most or all clients.
+
+## └ *`ClientOptions`*
+
+```ts
+type ClientOptions = {
+    // Language options
+    dialect?: string;
+    ansiQuotes?: boolean;
+    // Language extensions
+    mysqlReturningClause?: boolean;
+    // Schema options
+    schemaSelector?: object | object[];
+    schemaCacheInvalidation?: number;
+    // Savepoints options
+    autoSavepoints?: boolean;
+    commitRef?: string;
+    // Other
+    autoBindings?: boolean;
+};
+```
+
+| Param    | Interfaces | Description   |
+| :------- | :------------ | :------------ |
+| `schemaCacheInvalidation?` | - | An optional flag that adds `CASCADE` flags to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
+| `schemaCacheInvalidation?` | - | An optional flag that adds `CASCADE` flags to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
+| `existsChecks?` | - | An optional flag that adds `EXISTS` checks to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |

@@ -4,15 +4,15 @@
 
 Programmatically perform an `UPSERT` query.
 
-> *See also ➞ [`UPSERT`](UPSERT)*
+> *See related ➞ [`UPSERT`](UPSERT)*
 
 ## Syntax
 
-*See ➞ `INSERT` ➞ [Syntax](INSERT#Syntax)*
+*See ➞ `INSERT` ➞ [Syntax](table.insert()#Syntax)*
 
 ## Usage
 
-*See ➞ `INSERT` ➞ [Usage](INSERT#Usage)*
+*See ➞ `INSERT` ➞ [Usage](table.insert()#Usage)*
 
-An `UPSERT` operation is an `INSERT` operation that automatically converts to an `UPDATE` operation where provided entry matches an existing record by a unique key. API usage is same as [`insert()`](#tableinsert). But upserts are prohibited from having an explicit "ON CONFLICT"/"ON UPDATE" clause.
+An `UPSERT` operation is an `INSERT` operation that automatically converts to an `UPDATE` operation where provided entry matches an existing record by a unique key. API usage is same as [`insert()`](table.insert()). But *UPSERTS* are prohibited from having an explicit "ON CONFLICT"/"ON UPDATE" clause.
 

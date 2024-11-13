@@ -2,11 +2,13 @@
 
 -------------------
 
+> *See APIS ➞ [`client.query()`](client.query()), [`client.createDatabase()`](client.createDatabase())*
+
 Create empty database:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `CREATE SCHEMA database_1`,
     { desc: 'Create description' }
 );
@@ -14,7 +16,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.createDatabase(
+const database = await client.createDatabase(
     `database_1`,
     { desc: 'Create description' }
 );
@@ -27,11 +29,32 @@ const savepoint = await client.createDatabase(
 > client.createDatabase(..., { desc: 'Create description', kind: 'database' });
 > ```
 
-Create with an `IF NOT EXISTS` check:
+Create with tables:
+
+```js
+// Function-based syntax
+const database = await client.createDatabase(
+    {
+        name: 'database_1',
+        tables: [{
+            name: 'table_1',
+            columns: []
+        }, {
+            name: 'table_2',
+            columns: []
+        }]
+    },
+    { desc: 'Create description' }
+);
+```
+
+## The `IF NOT EXISTS` clause
+
+Create with an `EXISTS` check:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `CREATE SCHEMA IF NOT EXISTS database_1`,
     { desc: 'Create description' }
 );
@@ -39,24 +62,52 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.createDatabase(
+const database = await client.createDatabase(
     `database_1`,
     { desc: 'Create description', ifNotExists: true }
 );
 ```
 
-Create with tables:
+### The `RETURNING` clause
+
+Return the resulting database schema:
 
 ```js
-// Function-based syntax
-const savepoint = await client.createDatabase({
-    name: 'database_1',
-    tables: [{
-        name: 'table_1',
-        columns: []
-    }, {
-        name: 'table_2',
-        columns: []
-    }]
-}, { desc: 'Create description' });
+// (a): SQL syntax
+const schema = await client.query(
+    `CREATE SCHEMA database_1
+    RETURNING SCHEMA`,
+    { desc: 'Create description' }
+);
 ```
+
+```js
+// (b): Function-based syntax
+const schema = await client.createDatabase(
+    'database_1',
+    { desc: 'Create description', returning: 'schema' }
+);
+```
+
+> *See related ➞ [`database.schema()`](database.schema())*
+
+Return the associated savepoint instance:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `CREATE SCHEMA database_1
+    RETURNING SAVEPOINT`,
+    { desc: 'Create description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await client.createDatabase(
+    'database_1',
+    { desc: 'Create description', returning: 'savepoint' }
+);
+```
+
+> *See related ➞ [`database.savepoint()`](database.savepoint())*

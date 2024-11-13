@@ -4,7 +4,7 @@
 
 The `INSERT` statement.
 
-> *See also ➞ [`table.insert()`](table.insert())*
+> *See APIS ➞ [`client.query()`](client.query()), [`table.insert()`](table.insert())*
 
 ## Basic Insert
 

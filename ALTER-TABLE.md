@@ -2,7 +2,9 @@
 
 -------------------
 
-> *See also ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
+> *See APIS ➞ [`client.query()`](client.query()), [`database.alterTable()`](database.alterTable())*
+
+> *See related ➞ ALTER DATABASE ➞ [`Manage Tables`](ALTER-DATABASE#Manage-Tables)*
 
 ## Manage Basic Details
 
@@ -10,8 +12,8 @@ Rename table:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         RENAME TO table_1_new`,
     { desc: 'Alter description' }
 );
@@ -19,7 +21,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.name('table_1_new'),
     { desc: 'Alter description' }
@@ -33,12 +35,12 @@ const savepoint = await client.database('public').alterTable(
 > client.alterTable(..., { desc: 'Alter description', kind: 'view' });
 > ```
 
-Alter with an `IF EXISTS` check *(PostgreSQL)*:
+Alter with an `EXISTS` check *(PostgreSQL)*:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE IF EXISTS public.table_1
+await client.query(
+    `ALTER TABLE IF EXISTS database_1.table_1
         RENAME TO table_1_new`,
     { desc: 'Alter description' }
 );
@@ -46,7 +48,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('database_1').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.name('table_1_new'),
     { desc: 'Alter description', ifExists: true }
@@ -57,7 +59,7 @@ Alter deeply:
 
 ```js
 // Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.name('table_1_new');
@@ -76,14 +78,14 @@ const savepoint = await client.database('public').alterTable(
 
 ## Manage Columns
 
-> *See also ➞ [`ALTER COLUMN`](ALTER-COLUMN)*
+> *See related ➞ [`ALTER COLUMN`](ALTER-COLUMN)*
 
 Add columns:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ADD col_3 varchar UNIQUE,
         ADD COLUMN col_4 varchar`,
     { desc: 'Alter description' }
@@ -92,7 +94,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column({ name: 'col_3', type: 'varchar', uniqueKey: true });
@@ -119,8 +121,8 @@ Drop columns:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         DROP col_3,
         DROP COLUMN col_4`,
     { desc: 'Alter description' }
@@ -129,7 +131,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_3', false);
@@ -156,19 +158,19 @@ const savepoint = await client.database('public').alterTable(
 
 ## Manage Constraints
 
-> *See also ➞ [`ALTER CONSTRAINT`](ALTER-CONSTRAINT)*
+> *See related ➞ [`ALTER CONSTRAINT`](ALTER-CONSTRAINT)*
 
 Add constraints (auto-named):
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ADD CONSTRAINT
             PRIMARY KEY (col_1),
         ADD CONSTRAINT 
             FOREIGN KEY (col_2)
-            REFERENCES public.table_2 (col_1),
+            REFERENCES database_1.table_2 (col_1),
         ADD CONSTRAINT
             UNIQUE (col_3),
         ADD CONSTRAINT
@@ -179,12 +181,12 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax 1
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_1').primaryKey(true);
         schema.column('col_2').foreignKey({
-            targetTable: ['public', 'table_2'],
+            targetTable: ['database_1', 'table_2'],
             targetColumns: ['col_1']
         });
         schema.column('col_3').uniqueKey(true);
@@ -196,7 +198,7 @@ const savepoint = await client.database('public').alterTable(
 
 ```js
 // (c): Function-based syntax 2
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.constraint({
@@ -206,7 +208,7 @@ const savepoint = await client.database('public').alterTable(
         schema.constraint({
             type: 'FOREIGN_KEY',
             columns: ['col_2'],
-            targetTable: ['public', 'table_2'],
+            targetTable: ['database_1', 'table_2'],
             targetColumns: ['col_1']
         });
         schema.constraint({
@@ -250,13 +252,13 @@ Add constraints (explicitly-named, recommended):
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ADD CONSTRAINT constraint_1
             PRIMARY KEY (col_1),
         ADD CONSTRAINT constraint_2 
             FOREIGN KEY (col_2)
-            REFERENCES public.table_2 (col_1),
+            REFERENCES database_1.table_2 (col_1),
         ADD CONSTRAINT constraint_3
             UNIQUE (col_3),
         ADD CONSTRAINT constraint_4
@@ -267,14 +269,14 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax 1
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_1').primaryKey({
             name: 'constraint_1',
         });
         schema.column('col_2').foreignKey({
-            targetTable: ['public', 'table_2'],
+            targetTable: ['database_1', 'table_2'],
             targetColumns: ['col_1'],
             name: 'constraint_2'
         });
@@ -292,7 +294,7 @@ const savepoint = await client.database('public').alterTable(
 
 ```js
 // (c): Function-based syntax 2
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.constraint({
@@ -303,7 +305,7 @@ const savepoint = await client.database('public').alterTable(
         schema.constraint({
             type: 'FOREIGN_KEY',
             columns: ['col_2'],
-            targetTable: ['public', 'table_2'],
+            targetTable: ['database_1', 'table_2'],
             targetColumns: ['col_1'],
             name: 'constraint_2'
         });
@@ -342,13 +344,13 @@ Add constraints (multi-column):
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ADD CONSTRAINT constraint_1
             PRIMARY KEY (col_1, col_2),
         ADD CONSTRAINT constraint_2 
             FOREIGN KEY (col_2, col_3)
-            REFERENCES public.table_2 (col_1, col_2),
+            REFERENCES database_1.table_2 (col_1, col_2),
         ADD CONSTRAINT constraint_3
             UNIQUE (col_3, col_4),
         ADD CONSTRAINT constraint_4
@@ -359,7 +361,7 @@ const savepoint = await client.query(
 
 ```js
 // (c): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.constraint({
@@ -370,7 +372,7 @@ const savepoint = await client.database('public').alterTable(
         schema.constraint({
             type: 'FOREIGN_KEY',
             columns: ['col_2', 'col_3'],
-            targetTable: ['public', 'table_2'],
+            targetTable: ['database_1', 'table_2'],
             targetColumns: ['col_1', 'col_2'],
             name: 'constraint_2'
         });
@@ -401,8 +403,8 @@ Drop constraints:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE public.table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         DROP CONSTRAINT constraint_4`,
     { desc: 'Alter description' }
 );
@@ -410,7 +412,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.constraint('constraint_4', false);
@@ -438,14 +440,14 @@ Manage Constraints (fine-grained):
 
 ```js
 // Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         // Rename primary key
         schema.column('col_1').primaryKey().name('pk_1_new');
         // Change a foreign key's "targetTable" and "targetColumn" references
         schema.column('col_2').foreignKey()
-            .targetTable(['public', 'table_10'])
+            .targetTable(['database_1', 'table_10'])
             .columns('col_30');
         // Change a constraint's "columns" list
         schema.constraint('constraint_1').columns(['col_1', 'col_2', 'col_3']);
@@ -462,3 +464,55 @@ const savepoint = await client.database('public').alterTable(
 >
 > 2. `.query('ALTER TABLE... DROP CONSTRAINT constraint_1')`
 > 3. `.query('ALTER TABLE... ADD CONSTRAINT constraint_1...')`
+
+## The `RETURNING` clause
+
+Return the resulting table schema:
+
+```js
+// (a): SQL syntax
+const schema = await client.query(
+    `ALTER TABLE database_1.table_1
+        RENAME TO table_1_new
+    RETURNING SCHEMA`,
+    { desc: 'Alter description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const schema = await database.alterTable(
+    'table_1',
+    (schema) => {
+        schema.name('table_1_new');
+    },
+    { desc: 'Alter description', returning: 'schema' }
+);
+```
+
+> *See related ➞ [`table.schema()`](table.schema())*
+
+Return the associated savepoint instance:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `ALTER TABLE database_1.table_1
+        RENAME TO table_1_new
+    RETURNING SAVEPOINT`,
+    { desc: 'Alter description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const savepoint = await database.alterTable(
+    'table_1',
+    (schema) => {
+        schema.name('table_1_new');
+    },
+    { desc: 'Alter description', returning: 'savepoint' }
+);
+```
+
+> *See related ➞ [`database.savepoint()`](database.savepoint())*

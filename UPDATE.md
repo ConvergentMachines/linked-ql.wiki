@@ -4,7 +4,7 @@
 
 The `UPDATE` statement.
 
-> *See also ➞ [`table.update()`](table.update())*
+> *See APIS ➞ [`client.query()`](client.query()), [`table.update()`](table.update())*
 
 ## Basic Update
 

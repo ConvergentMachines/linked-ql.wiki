@@ -2,7 +2,9 @@
 
 -------------------
 
-> *See also ➞ ALTER TABLE ➞ [`Manage Columns`](ALTER-TABLE#Manage-Columns)*
+> *See APIS ➞ [`client.query()`](client.query()), [`database.alterTable()`](database.alterTable())*
+
+> *See related ➞ ALTER TABLE ➞ [`Manage Columns`](ALTER-TABLE#Manage-Columns)*
 
 ## Manage Basic Details
 
@@ -10,8 +12,8 @@ Change column type:
 
 ```js
 // (a): SQL syntax (PostgreSQL)
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             SET DATA TYPE varchar`,
     { desc: 'Alter description' }
@@ -20,8 +22,8 @@ const savepoint = await client.query(
 
 ```js
 // (b): SQL syntax (mysql)
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         MODIFY COLUMN col_1 varchar ...`,
     { desc: 'Alter description' }
 );
@@ -33,7 +35,7 @@ const savepoint = await client.query(
 
 ```js
 // (c): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.column('col_1').type('varchar'),
     { desc: 'Alter description' }
@@ -50,8 +52,8 @@ Add/modify column default:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             SET DEFAULT 'Some text'
         ALTER COLUMN col_2
@@ -62,7 +64,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_1').default({ expr: { value: 'Some text' } });
@@ -76,8 +78,8 @@ Drop column default:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             DROP DEFAULT`,
     { desc: 'Alter description' }
@@ -86,7 +88,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.column('col_1').default(false),
     { desc: 'Alter description' }
@@ -99,8 +101,8 @@ Add `IDENTITY` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             ADD GENERATED ALWAYS AS IDENTITY,
         ALTER COLUMN col_2
@@ -111,7 +113,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_1').identity({ always: true });
@@ -129,8 +131,8 @@ Alter `IDENTITY` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             SET GENERATED ALWAYS,
         ALTER COLUMN col_2
@@ -141,7 +143,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_1').identity().always(true);
@@ -155,8 +157,8 @@ Drop `IDENTITY` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             DROP IDENTITY`,
     { desc: 'Alter description' }
@@ -165,7 +167,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.column('col_1').identity(false),
     { desc: 'Alter description' }
@@ -178,8 +180,8 @@ Alter `EXPRESSION` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             SET EXPRESSION AS ( col_1 || ' ' || col_2 )`,
     { desc: 'Alter description' }
@@ -188,7 +190,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => {
         schema.column('col_1').expression({
@@ -207,8 +209,8 @@ Drop `EXPRESSION` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             DROP EXPRESSION`,
     { desc: 'Alter description' }
@@ -217,7 +219,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.column('col_1').expression(false),
     { desc: 'Alter description' }
@@ -230,8 +232,8 @@ Alter `NOT_NULL` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             SET NOT NULL`,
     { desc: 'Alter description' }
@@ -240,7 +242,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.column('col_1').notNull(true),
     { desc: 'Alter description' }
@@ -251,8 +253,8 @@ Drop `NOT_NULL` constraint:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
-    `ALTER TABLE table_1
+await client.query(
+    `ALTER TABLE database_1.table_1
         ALTER COLUMN col_1
             DROP NOT NULL`,
     { desc: 'Alter description' }
@@ -261,7 +263,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.database('public').alterTable(
+const table = await client.database('database_1').alterTable(
     'table_1',
     (schema) => schema.column('col_1').notNull(false),
     { desc: 'Alter description' }

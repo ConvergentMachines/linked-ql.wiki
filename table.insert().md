@@ -4,7 +4,7 @@
 
 Programmatically perform an `INSERT` query.
 
-> *See also ➞ [`INSERT`](INSERT)*
+> *See related ➞ [`INSERT`](INSERT)*
 
 ## Syntax
 

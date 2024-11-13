@@ -2,11 +2,13 @@
 
 -------------------
 
+> *See APIS ➞ [`client.query()`](client.query()), [`client.dropDatabase()`](client.dropDatabase())*
+
 Drop database:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `DROP SCHEMA database_1`,
     { desc: 'Drop description' }
 );
@@ -14,7 +16,7 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.dropDatabase(
+await client.dropDatabase(
     'database_1',
     { desc: 'Drop description' }
 );
@@ -27,11 +29,13 @@ const savepoint = await client.dropDatabase(
 > client.dropDatabase(..., { desc: 'Drop description', kind: 'database' });
 > ```
 
-Drop with an `IF EXISTS` check:
+## The `IF EXISTS` clause
+
+Drop with an `EXISTS` check:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `DROP SCHEMA IF EXISTS database_1`,
     { desc: 'Drop description' }
 );
@@ -39,18 +43,62 @@ const savepoint = await client.query(
 
 ```js
 // (b): Function-based syntax
-const savepoint = await client.dropDatabase(
+await client.dropDatabase(
     'database_1',
     { desc: 'Drop description', ifExists: true }
 );
 ```
 
+## The `CASCADE|RESTRICT` clause
+
 Drop with a `CASCADE` or `RESTRICT` rule *(PostgreSQL)*:
 
 ```js
 // (a): SQL syntax
-const savepoint = await client.query(
+await client.query(
     `DROP SCHEMA database_1 CASCADE`,
+    { desc: 'Drop description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+await client.dropDatabase(
+    'database_1',
+    { desc: 'Drop description', cascade: true }
+);
+```
+
+### The `RETURNING` clause
+
+Return the dropped database schema:
+
+```js
+// (a): SQL syntax
+const schema = await client.query(
+    `DROP SCHEMA database_1
+    RETURNING SCHEMA`,
+    { desc: 'Drop description' }
+);
+```
+
+```js
+// (b): Function-based syntax
+const schema = await client.dropDatabase(
+    'database_1',
+    { desc: 'Drop description', returning: 'schema' }
+);
+```
+
+> *See related ➞ [`database.schema()`](database.schema())*
+
+Return the associated savepoint instance:
+
+```js
+// (a): SQL syntax
+const savepoint = await client.query(
+    `DROP SCHEMA database_1
+    RETURNING SAVEPOINT`,
     { desc: 'Drop description' }
 );
 ```
@@ -59,6 +107,8 @@ const savepoint = await client.query(
 // (b): Function-based syntax
 const savepoint = await client.dropDatabase(
     'database_1',
-    { desc: 'Drop description', cascade: true }
+    { desc: 'Drop description', returning: 'savepoint' }
 );
 ```
+
+> *See related ➞ [`database.savepoint()`](database.savepoint())*

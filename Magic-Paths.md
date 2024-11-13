@@ -1,10 +1,10 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [Features](Features)*
+> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [Concepts](Concepts)*
 
 -------------------
 
 💥 *Express relationships graphically! You shouldn't always have to write JOINS!*
 
-Linked QL supports special path operators, a syntax extension to SQL, that lets you tie-in columns from other tables without writing a single JOIN clause. Linked QL draws on its 100% schema awareness to figure out the relevant JOINS behind the scenes.
+Linked QL supports special path operators, a syntax extension to SQL, that let you tie-in columns from other tables without writing a single JOIN clause. Linked QL draws on its 100% schema awareness to figure out the relevant JOINS behind the scenes.
 
 Where you normally would write...
 

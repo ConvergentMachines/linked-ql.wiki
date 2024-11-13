@@ -4,7 +4,7 @@
 
 Programmatically perform a `RENAME DATABASE` operation.
 
-> *See also ➞ [ALTER DATABASE](ALTER-DATABASE)*
+> *See related ➞ [ALTER DATABASE](ALTER-DATABASE)*
 
 ## Syntax
 
@@ -12,28 +12,28 @@ Programmatically perform a `RENAME DATABASE` operation.
 client.renameDatabase(
     fromName: string,
     toName: string,
-    options?: QueryOptions
-): Promise<DDLResult>;
+    options?: AlterDatabaseOptions
+): Promise<AlterDatabaseResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `fromName` | - | An existing database name. |
 | `toName` | - | The intended new database name. |
-| `options` | [`QueryOptions`](client.query()#-queryoptions) | Optional extra parameters for the query. |
+| `options?` | [`AlterDatabaseOptions`](client.query()#-alterdatabaseoptions) | Optional extra parameters for the operation. |
 
 | Interface | Description   |
 | :------------ | :------------ |
-| [DDLResult](client.query()#-ddlresult) | The result type for DDL operations. |
+| [`AlterDatabaseResult`](client.alterDatabase()#-alterdatabaseresult) | The result type for an `ALTER DATABASE` operation. |
 
 ## Usage
 
 Rename a database:
 
 ```js
-const savepoint = await client.renameDatabase(
+await client.renameDatabase(
     'database_1',
     'database_1_new',
-    { desc: 'Just testing database rename' }
+    { desc: 'Alter description' }
 );
 ```

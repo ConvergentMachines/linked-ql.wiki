@@ -4,7 +4,7 @@
 
 The `SELECT` statement.
 
-> *See also ➞ [`table.select()`](table.select())*
+> *See APIS ➞ [`client.query()`](client.query()), [`table.select()`](table.select())*
 
 ## Basic Select
 
