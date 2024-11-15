@@ -1,4 +1,4 @@
-> *[DOCS](Home) • [Specs](Home#specs)*
+*[DOCS](Home) • [Specs](Home#specs)*
 
 -------------------
 
@@ -283,97 +283,93 @@ Old names are needed in-place as a means of identification when diffing against 
 
 ## Example 1:
 
-> <details><summary>Show</summary>
-> 
-> ```js
-> [
->     {
->         "name": "database_1",
->         "tables": [
->             {
->                 "name": "users",
->                 "columns": [
->                     {
->                         "name": "id",
->                         "type": "int",
->                         "primaryKey": true,
->                         "identity": true
->                     },
->                     {
->                         "name": "first_name",
->                         "type": ["varchar", 101]
->                     },
->                     {
->                         "name": "last_name",
->                         "type": ["varchar", 101]
->                     },
->                     {
->                         "name": "full_name",
->                         "type": ["varchar", 101],
->                         "expression": { "join": ["first_name", " ", "last_name"]}
->                     },
->                     {
->                         "name": "email",
->                         "type": ["varchar", 50],
->                         "uniqueKey": true,
->                         "notNull": true,
->                         "check": { "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] } }
->                     },
->                     {
->                         "name": "parent",
->                         "type": "int",
->                         "notNull": true,
->                         "foreignKey": {
->                             "targetTable": "users",
->                             "targetColumns": ["id"],
->                             "matchRule": "full",
->                             "updateRule": "cascade",
->                             "deleteRule": "restrict"
->                         }
->                     }
->                 ],
->                 "constraints": [
->                     {
->                         "type": "PRIMARY_KEY",
->                         "columns": ["id_2"],
->                     },
->                     {
->                         "type": "FOREIGN_KEY",
->                         "columns": ["parent_2"],
->                         "targetTable": "users",
->                         "targetColumns": ["id"],
->                         "matchRule": "full",
->                         "updateRule": "cascade",
->                         "deleteRule": "restrict"
->                     },
->                     {
->                         "type": "UNIQUE_KEY",
->                         "name": "constraint_name",
->                         "columns": ["parent", "full_name"]
->                     },
->                     {
->                         "type": "CHECK",
->                         "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] }
->                     }
->                 ],
->                 "indexes": [
->                     {
->                         "type": "FULLTEXT",
->                         "columns": ["full_name"]
->                     },
->                     {
->                         "type": "SPATIAL",
->                         "columns": ["full_name"]
->                     }
->                 ]
->             }
->         ]
->     },
->     {
->         "name": "database_2",
->         "tables": []
->     }
-> ]
-> ```
-> 
-> </details>
+```js
+[
+    {
+        "name": "database_1",
+        "tables": [
+            {
+                "name": "users",
+                "columns": [
+                    {
+                        "name": "id",
+                        "type": "int",
+                        "primaryKey": true,
+                        "identity": true
+                    },
+                    {
+                        "name": "first_name",
+                        "type": ["varchar", 101]
+                    },
+                    {
+                        "name": "last_name",
+                        "type": ["varchar", 101]
+                    },
+                    {
+                        "name": "full_name",
+                        "type": ["varchar", 101],
+                        "expression": { "join": ["first_name", " ", "last_name"]}
+                    },
+                    {
+                        "name": "email",
+                        "type": ["varchar", 50],
+                        "uniqueKey": true,
+                        "notNull": true,
+                        "check": { "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] } }
+                    },
+                    {
+                        "name": "parent",
+                        "type": "int",
+                        "notNull": true,
+                        "foreignKey": {
+                            "targetTable": "users",
+                            "targetColumns": ["id"],
+                            "matchRule": "full",
+                            "updateRule": "cascade",
+                            "deleteRule": "restrict"
+                        }
+                    }
+                ],
+                "constraints": [
+                    {
+                        "type": "PRIMARY_KEY",
+                        "columns": ["id_2"],
+                    },
+                    {
+                        "type": "FOREIGN_KEY",
+                        "columns": ["parent_2"],
+                        "targetTable": "users",
+                        "targetColumns": ["id"],
+                        "matchRule": "full",
+                        "updateRule": "cascade",
+                        "deleteRule": "restrict"
+                    },
+                    {
+                        "type": "UNIQUE_KEY",
+                        "name": "constraint_name",
+                        "columns": ["parent", "full_name"]
+                    },
+                    {
+                        "type": "CHECK",
+                        "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] }
+                    }
+                ],
+                "indexes": [
+                    {
+                        "type": "FULLTEXT",
+                        "columns": ["full_name"]
+                    },
+                    {
+                        "type": "SPATIAL",
+                        "columns": ["full_name"]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "database_2",
+        "tables": []
+    }
+]
+```
