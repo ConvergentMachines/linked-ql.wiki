@@ -23,3 +23,10 @@ Welcome to the Linked QL docs. Here are the different sections:
 | DOC      | Description   |
 | :------- | :------------ |
 | [`schema.json`](schema.json) | The `schema.json` spec. |
+
+## Configs
+
+| Config      | Description   |
+| :------- | :------------ |
+| [`ClientOptions`](Client-API#-clientoptions) | Linked QL's client-level configuration. |
+| [`LinkedDBConfig`](Linked-DB#config) | Linked QL's DB-level configuration. |
