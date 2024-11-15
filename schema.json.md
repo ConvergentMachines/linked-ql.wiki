@@ -6,11 +6,13 @@
 
 Manage your entire database structure declaratively here. Add objects, remove object, modify existing objects in-place, and Linked QL's perfect diffing process will diff your new structure with your active DB structure and compose the relevant SQL that executes against your database. *(See ➞ [Migrations](Migrations).)*
 
-## Spec
-
 This specification is your guide!
 
+## Spec
+
 Below, we start with plain JSON examples in each case, then the relevant spec.
+
+*Jump to: [`DatabaseSchema`](#databaseschema), [`TableSchema`](#tableschema), [`ColumnSchema`](#columnschema), [`ConstraintSchema`](#constraintschema), [`IndexSchema`](#indexschema)*
 
 ### `DatabaseSchema`
 
