@@ -10,18 +10,18 @@ Perform a rollback.
 
 ```ts
 savepoint.rollback(
-    options?: RollbackDetails
+    options?: RollbackOptions
 ): Promise<boolean>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `options?` | [`RollbackDetails`](#-rollbackdetails) | Optional extra parameters for the operation. |
+| `options?` | [`RollbackOptions`](#-rollbackoptions) | Optional extra parameters for the operation. |
 
-### └ *`RollbackDetails`*
+### └ *`RollbackOptions`*
 
 ```ts
-type RollbackDetails = {
+type RollbackOptions = {
     desc?: string;
     ref?: string;
 };

@@ -2,29 +2,31 @@
 
 -------------------
 
-⚡️ *Evolve schemas—CREATE, ALTER, DROP—on top of a powerful versioning system!*
+⚡️ *CREATE, ALTER, DROP schemas on top of a powerful versioning system!*
 
 Linked QL comes to your database with a powerful database versioning system—combined with a nifty rollback (and rollforward) mechanism—that addresses a notoriously complex and error-prone exercise in SQL: schema evolution! Whereas the industry practice is to manually manage past states using migration files, Linked QL gives you the concept of Automatic Schema Savepoints and Rollbacks!
 
 Here, you alter your schema and get back a reference to a "savepoint" automatically created for you:
 
-```js
-// Alter schema and obtain savepoint
-const savepoint = await client.query(
-    `CREATE TABLE public.users (
-        id int,
-        name varchar
-    )
-    RETURNING SAVEPOINT`,
-    { desc: 'Create users table' }
-);
-```
++ using a `RETURNING` clause at query time:
 
-or done another way:
+    ```js
+    // Alter schema and obtain savepoint
+    const savepoint = await client.query(
+        `CREATE TABLE public.users (
+            id int,
+            name varchar
+        )
+        RETURNING SAVEPOINT`,
+        { desc: 'Create users table' }
+    );
+    ```
 
-```js
-const savepoint = await client.database('public').savepoint();
-```
++ or using the `database.savepoint()` API at other times:
+
+    ```js
+    const savepoint = await client.database('public').savepoint();
+    ```
 
 Either way, you get a piece of a magic wand tool right in your hands!
 
@@ -100,16 +102,59 @@ while((savepoint = await client.database('public').savepoint({ lookAhead: true }
 }
 ```
 
-See Linked QL [Migrations](Migrations) to see how versioning works in migrations.
+But you also get more than a programmatic interface over your database histories.
+
+## On the Linked QL CLI
+
+The Linked QL Command Line Interface provides a great way to interact with your database histories right within your terminal.
+
+To display a table of the most recent savepoint at each database, run the [`linkedql savepoints`](linkedql-savepoints) command:
+
+```cmd
+npx linkedql savepoints
+```
+
+To perform a rollback (or rollforward) on a database-by-database basis, run the [`linkedql rollback`](linkedql-rollback) (or [`linkedql rollforward`](linkedql-rollforward)) command:
+
+```cmd
+npx linkedql rollback
+```
+
+## In `schema.json`
+
+The concept of automatic schema versioning is a powerful part of Linked QL [Migrations](Migrations). Here, you simply declaratively model your database structure in a `schema.json` file and Linked QL gives you the relevant version tags on each database object therein:
+
+```js
+[
+    {
+        // Database name
+        "name": "database_1",
+        // Version tag automatically managed by Linked QL
+        "version": 2,
+        // List of tables
+        "tables": []
+    },
+    {
+        // Database name
+        "name": "database_2",
+        // Version tag automatically managed by Linked QL
+        "version": 7,
+        // List of tables
+        "tables": []
+    }
+]
+```
 
 ## Disabling Auto-Savepoints
 
-You can configure Linked DB to not create auto-savepoints on a database. Simply set the `auto_savepoints` config to `0`:
+You can configure Linked QL to not auto-create savepoints on the database. Simply set the `auto_savepoints` config to `0`:
 
 ```js
 const linkedDB = await client.linkedDB();
 await linkedDB.config('auto_savepoints', 0);
 ```
+
+This configuration takes effect at the database level and thus will apply to all clients connected to the database.
 
 > [!IMPORTANT]
 >

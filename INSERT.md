@@ -11,7 +11,7 @@ The `INSERT` statement.
 ```js
 // (a): SQL syntax
 const result = await client.query(
-    `INSERT TABLE public.users
+    `INSERT INTO public.users
         (name, email)
     VALUES ('Jane', 'jane@example.com')`
 );

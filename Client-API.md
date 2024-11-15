@@ -22,10 +22,10 @@
 
 Instances of the Linked QL client are created as shown in the [getting started](https://github.com/linked-db/linked-ql/) guide. See [`ClientOptions`](#-clientoptions) below for the list of options shared by most or all clients.
 
-## └ *`ClientOptions`*
+### └ *`ClientOptions`*
 
 ```ts
-type ClientOptions = {
+interface ClientOptions {
     // Language options
     dialect?: string;
     ansiQuotes?: boolean;
@@ -35,15 +35,15 @@ type ClientOptions = {
     schemaSelector?: object | object[];
     schemaCacheInvalidation?: number;
     // Savepoints options
-    autoSavepoints?: boolean;
     commitRef?: string;
-    // Other
-    autoBindings?: boolean;
 };
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `schemaCacheInvalidation?` | - | An optional flag that adds `CASCADE` flags to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
-| `schemaCacheInvalidation?` | - | An optional flag that adds `CASCADE` flags to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
-| `existsChecks?` | - | An optional flag that adds `EXISTS` checks to subtree manipulations. Defaults to false. *(See ➞ ALTER DATABASE ➞ [Managing Tables](ALTER-DATABASE#manage-tables))* |
+| `dialect?` | - | An optional parameter that specifies the SQL dialect of your database: `mysql \| postgres`. Defaults to `postgres`. |
+| `ansiQuotes?` | - | An optional parameter that, when true, tells the parser to treat double quotes `"` as an identifier quote character rather than as a string quote character. Defaults to `false` [for `dialect === 'mysql'`](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html#sqlmode_ansi_quotes); `true` otherwise. |
+| `mysqlReturningClause?` | - | An optional flag that controls Linked QL's experimental support for a `RETURNING` clause in MySQL. Defaults to `true`* |
+| `schemaSelector?` | - | An optional flag that controls the list of schemas included or excluded in Linked QL's [Automatic Schema Inference](Automatic-Schema-Inference) mode. Defaults to `['!information_schema', '!linked_db%', '!pg_%']` for `dialect === 'postgres'`; `['!information_schema', '!linked_db%']` otherwise.* |
+| `schemaCacheInvalidation?` | - | An optional flag that controls how cache invalidation works in Linked QL's [Automatic Schema Inference](Automatic-Schema-Inference): `0` === "lookup once and never invalidate"; `1` === "lookup once and invalidate on relevant DDL operations"; `2` === "lookup on each query". Defaults to `1`.* |
+| `commitRef?` | - | An optional flag that specifies a default value for [`QueryOptions.ref`](client.query()#-queryoptions), [`RollbackOptions.ref`](savepoint.rollback()#-rollbackoptions), [`RecommitOptions.ref`](savepoint.recommit()#-recommitoptions).* |

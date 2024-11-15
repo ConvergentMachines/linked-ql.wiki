@@ -19,4 +19,6 @@ Welcome to the Linked QL docs. Here are the different sections:
 
 ## Specs
 
+| DOC      | Description   |
+| :------- | :------------ |
 | [`schema.json`](schema.json) | The `schema.json` spec. |

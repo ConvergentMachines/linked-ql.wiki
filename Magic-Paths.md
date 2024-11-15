@@ -2,7 +2,7 @@
 
 -------------------
 
-💥 *Express relationships graphically! You shouldn't always have to write JOINS!*
+💥 *Express relationships graphically!*
 
 Linked QL supports special path operators, a syntax extension to SQL, that let you tie-in columns from other tables without writing a single JOIN clause. Linked QL draws on its 100% schema awareness to figure out the relevant JOINS behind the scenes.
 
@@ -58,9 +58,9 @@ SELECT id, title, content, created_time, author ~> id, author ~> title, author ~
 FROM books
 ```
 
-✨ _Being about 50% of the original code and with whole namespacing exercise gone!
+✨ *Being about 50% of the original code and with whole namespacing exercise gone!*
 
-Taking things further, you are able to chain these operators to any level for your multi-level relationships:
+You are able to chain these operators to any level for your multi-level relationships:
 
 ```sql
 -- Linked QL
@@ -84,8 +84,6 @@ SELECT users.* FROM users, some_other_table.id
 LEFT JOIN some_other_table USING some_other_condition
 WHERE author <~ books ~> title = 'Beauty and the Beast'
 ```
-
-together giving you a new way to be productive!
 
 ## Example 1:
 

@@ -10,18 +10,18 @@ Perform a recommit.
 
 ```ts
 savepoint.recommit(
-    options?: CommitDetails
+    options?: RecommitOptions
 ): Promise<boolean>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `options?` | [`CommitDetails`](#-commitdetails) | Optional extra parameters for the operation. |
+| `options?` | [`RecommitOptions`](#-commitoptions) | Optional extra parameters for the operation. |
 
-### └ *`CommitDetails`*
+### └ *`RecommitOptions`*
 
 ```ts
-type CommitDetails = {
+type RecommitOptions = {
     desc?: string;
     ref?: string;
 };
