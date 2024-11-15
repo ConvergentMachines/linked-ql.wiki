@@ -23,14 +23,12 @@ savepoint.recommit(
 ```ts
 type RecommitOptions = {
     desc?: string;
-    ref?: string;
 };
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
-| `desc?` | - | An optional string description of the commit operation. |
-| `ref?` | - | An optional means of identification of the commit operator for audit purposes. Can be any agreed-upon identifier; e.g. email, some username or profile URL, etc. Defaults to the global [`ClientOptions.commitRef`](Client-API#-clientoptions). |
+| `desc?` | - | An optional string description of the commit operation. Required if the Linked DB's [`config.require_commit_descs`](Linked-DB#config) is active. |
 
 ## Usage
 
@@ -46,7 +44,7 @@ const savepoint1 = await client.createDatabase(
             columns: [],
         }]
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 // Perform a DDL operation and obtain savepoint (2)
 const savepoint2 = await client.database('database_1').createTable(
@@ -54,7 +52,7 @@ const savepoint2 = await client.database('database_1').createTable(
         name: 'table_2',
         columns: [],
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 ```
 

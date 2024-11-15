@@ -26,7 +26,7 @@ const databaseSchema = {
         columns: []
     }]
 };
-const savepoint = await client.createDatabase(databaseSchema, { returning: 'savepoint' });
+const savepoint = await client.createDatabase(databaseSchema, { desc: 'Create description', returning: 'savepoint' });
 ```
 
 Get the database schema snapshot:

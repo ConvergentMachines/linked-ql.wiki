@@ -166,12 +166,7 @@ console.log(await database.version()); // 4
 
 ## Disabling Auto-Savepoints
 
-You can configure Linked QL to not auto-create savepoints on the database. Simply set the `auto_savepoints` config to `0`:
-
-```js
-const linkedDB = await client.linkedDB();
-await linkedDB.config('auto_savepoints', 0);
-```
+You can configure Linked QL to not auto-create savepoints on the database. Simply set the Linked DB's [`config.auto_savepoints`](Linked-DB#config) parameter to `0`.
 
 This configuration takes effect at the database level and thus will apply to all clients connected to the database.
 

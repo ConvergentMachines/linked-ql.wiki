@@ -24,7 +24,7 @@ const savepoint = await client.createDatabase(
             columns: [],
         }]
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 console.log(savepoint.versionState()); // "commit"
 ```

@@ -26,7 +26,7 @@ const savepoint = await client.createDatabase(
             columns: [],
         }]
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 console.log(savepoint.versionTag()); // 1
 ```
@@ -40,7 +40,7 @@ const savepoint = await client.database('database_1').createTable(
         name: 'table_2',
         columns: [],
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 console.log(savepoint.versionTag()); // 2
 ```

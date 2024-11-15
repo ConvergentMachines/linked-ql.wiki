@@ -14,12 +14,12 @@
 | [`savepoint.versionState()`](savepoint.versionState()) | Get the Savepoint's version state. |
 | [`savepoint.commitDate()`](savepoint.commitDate()) | Get the Savepoint's *commit* date. |
 | [`savepoint.commitDesc()`](savepoint.commitDesc()) | Get the Savepoint's *commit* description. |
-| [`savepoint.commitRef()`](savepoint.commitRef()) | Get the Savepoint's *commit* reference. |
-| [`savepoint.commitPID()`](savepoint.commitPID()) | Get the Savepoint's *commit* PID reference. |
+| [`savepoint.commitClientID()`](savepoint.commitClientID()) | Get the Savepoint's *commit* client ID. |
+| [`savepoint.commitClientPID()`](savepoint.commitClientPID()) | Get the Savepoint's *commit* client PID. |
 | [`savepoint.rollbackDate()`](savepoint.rollbackDate()) | Get the Savepoint's *rollback* date. |
 | [`savepoint.rollbackDesc()`](savepoint.rollbackDesc()) | Get the Savepoint's *rollback* description. |
-| [`savepoint.rollbackRef()`](savepoint.rollbackRef()) | Get the Savepoint's *rollback* reference. |
-| [`savepoint.rollbackPID()`](savepoint.rollbackPID()) | Get the Savepoint's *rollback* PID reference. |
+| [`savepoint.rollbackClientID()`](savepoint.rollbackClientID()) | Get the Savepoint's *rollback* client ID. |
+| [`savepoint.rollbackClientPID()`](savepoint.rollbackClientPID()) | Get the Savepoint's *rollback* client PID. |
 | [`savepoint.reverseSQL()`](savepoint.reverseSQL()) | Get the *rollback* or *recommit* SQL for preview. |
 | [`savepoint.isNextRestorePoint()`](savepoint.isNextRestorePoint()) | Check if Savepoint can be restored. |
 | [`savepoint.rollback()`](savepoint.rollback()) | Perform a rollback. |

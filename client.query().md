@@ -80,15 +80,13 @@ type Statement =
 ```ts
 interface QueryOptions {
     desc?: string;
-    ref?: string;
     inspect?: boolean;
 }
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `desc?` | - | Applicable to DDL operations; an optional *commit* description. |
-| `ref?` | - | Applicable to DDL operations; an optional *commit* reference. *(See ➞ [`savepoint.commitRef()`](savepoint.commitRef()).)* Defaults to the global [`ClientOptions.commitRef`](Client-API#-clientoptions) |
+| `desc?` | - | Applicable to DDL operations; an optional *commit* description. Required if the Linked DB's [`config.require_commit_descs`](Linked-DB#config) is active. |
 | `inspect?` | - | An optional directive to log details of the query to the console. |
 
 ### └ *`QueryResult`*

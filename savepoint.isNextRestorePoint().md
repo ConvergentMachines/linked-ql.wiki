@@ -24,7 +24,7 @@ const savepoint1 = await client.createDatabase(
             columns: [],
         }]
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 console.log(await savepoint1.isNextRestorePoint()); // true
 ```
@@ -38,7 +38,7 @@ const savepoint2 = await client.database('database_1').createTable(
         name: 'table_2',
         columns: [],
     },
-    { returning: 'savepoint' }
+    { desc: 'Create description', returning: 'savepoint' }
 );
 console.log(await savepoint2.isNextRestorePoint()); // true
 console.log(await savepoint1.isNextRestorePoint()); // false

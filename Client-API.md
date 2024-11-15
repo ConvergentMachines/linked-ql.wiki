@@ -35,7 +35,7 @@ interface ClientOptions {
     schemaSelector?: object | object[];
     schemaCacheInvalidation?: number;
     // Savepoints options
-    commitRef?: string;
+    clientID?: string;
 };
 ```
 
@@ -46,4 +46,4 @@ interface ClientOptions {
 | `mysqlReturningClause?` | - | An optional flag that controls Linked QL's experimental support for a `RETURNING` clause in MySQL. Defaults to `true` |
 | `schemaSelector?` | - | An optional flag that controls the list of schemas included or excluded in Linked QL's [Automatic Schema Inference](Automatic-Schema-Inference) mode. Defaults to `['!information_schema', '!linked_db%', '!pg_%']` for `dialect === 'postgres'`; `['!information_schema', '!linked_db%']` otherwise. |
 | `schemaCacheInvalidation?` | - | An optional flag that controls how cache invalidation works in Linked QL's [Automatic Schema Inference](Automatic-Schema-Inference): `0` === "lookup once and never invalidate"; `1` === "lookup once and invalidate on relevant DDL operations"; `2` === "lookup on each query". Defaults to `1`. |
-| `commitRef?` | - | An optional flag that specifies a default value for [`QueryOptions.ref`](client.query()#-queryoptions), [`RollbackOptions.ref`](savepoint.rollback()#-rollbackoptions), [`RecommitOptions.ref`](savepoint.recommit()#-recommitoptions). |
+| `clientID?` | - | An optional means of identification of the Linked QL instance. Client IDs are encoded into every DDL operation in Linked QL for audit purposes. Can be any agreed-upon identifier; e.g. application code name, etc. Required if the Linked DB's [`config.require_client_ids`](Linked-DB#config) is active. |

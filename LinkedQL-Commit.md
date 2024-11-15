@@ -16,7 +16,13 @@ Use the `--desc` flag to provide a *commit description*. (REQUIRED)
 npx linkedql commit --desc="Initial DB creation"
 ```
 
-*(If you ommit the `--desc` flag, you are prompted for a commit description on a db-by-db basis. This can be useful, depending!)*
+> [!TIP]
+>
+> If you ommit the `--desc` flag, you are prompted for a commit description on a db-by-db basis. This can be useful, depending!
+
+> [!NOTE]
+>
+> The `--desc` flag will be required if the Linked DB's [`config.require_commit_descs`](Linked-DB#config) is active.
 
 Use the `--select` flag to explicitly list local schemas to commit:
 
@@ -24,7 +30,9 @@ Use the `--select` flag to explicitly list local schemas to commit:
 npx linkedql commit --select=database_1,database_3 --desc="Initial DB creations"
 ```
 
-*(In this case, any changes ommitted by the selection are discarded!)*
+> [!NOTE]
+>
+> In this case, any changes ommitted by the selection are discarded!
 
 Use the `--quiet` flag to turn off SQL previews:
 
