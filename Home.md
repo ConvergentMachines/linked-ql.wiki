@@ -1,5 +1,5 @@
 
-Welcome to the Linked QL docs. You're one of the earliest persons to check out what we're doing. And we hope that you find this just as exciting as we think it is.
+Welcome to the Linked QL documentation. You're one of the earliest persons to check out what we're doing. And we hope that you find this just as exciting as we think it is.
 
 Note that this a fast-evolving project and this documentation will also be evolving along.
 
