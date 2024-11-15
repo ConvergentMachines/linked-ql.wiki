@@ -122,7 +122,7 @@ npx linkedql rollback
 
 ## In `schema.json`
 
-The concept of automatic schema versioning is an integral part of Linked QL [Migrations](Migrations). Here, you declaratively model your database structure in a `schema.json` file and Linked QL gives you the relevant versions alongside each database object therein:
+The concept of automatic schema versioning is an integral part of Linked QL [Migrations](Migrations). Here, you declaratively model your database structure in a [`schema.json`](schema.json) file and Linked QL helps you manage versioning information alongside each database object therein. Version numbers like the below will appear after your first commit operation:
 
 ```js
 [
