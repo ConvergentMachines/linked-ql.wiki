@@ -17,8 +17,8 @@ Note that this a fast-evolving project and this documentation will also be evolv
 | :------- | :------------ |
 | [JSON Sugars](JSON-Sugars) | Linked QL's JSON Sugars syntax extension. |
 | [Magic Paths](Magic-Paths) | Linked QL's Magic Paths syntax extension. |
-| [Automatic Schema Inference](Automatic-Schema-Inference) | Linked QL's Automatic Schema Inference feature. |
-| [Automatic Schema Versioning](Automatic-Schema-Versioning) | Linked QL's Automatic Schema Versioning feature. |
+| [Automatic Schema Inference](Automatic-Schema-Inference) | Linked QL's Automatic Schema Inference capabilities. |
+| [Automatic Schema Versioning](Automatic-Schema-Versioning) | Linked QL's Automatic Schema Versioning capabilities. |
 | [Diff-Based Migrations](Migrations) | Linked QL's Diff-Based Migrations. |
 
 ## Specs
