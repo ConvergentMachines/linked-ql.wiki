@@ -10,9 +10,9 @@ This specification is your guide!
 
 ## Spec
 
-Below, we start with a plain JSON example in each case, then the relevant spec.
+Below, we start with plain JSON examples in each case, then the relevant spec.
 
-### └ *`database`*
+### database
 
 ```js
 {
@@ -34,7 +34,7 @@ interface DatabaseSchema {
 
 </details>
 
-### └ *`table`*
+### table
 
 ```js
 {
@@ -62,7 +62,7 @@ interface TableSchema {
 
 </details>
 
-### └ *`column`*
+### column
 
 ```js
 {
@@ -123,7 +123,7 @@ interface ColumnSchema {
 
 </details>
 
-### └ *`constraint`*
+### constraint
 
 ```js
 {
@@ -245,7 +245,7 @@ interface OnUpdateConstraintSchema {
 
 </details>
 
-### └ *`index`*
+### index
 
 ```js
 {
@@ -268,7 +268,7 @@ interface IndexSchema {
 
 </details>
 
-## Rename Rules
+## Renaming Rules
 
 To rename a database or table or column or constraint or index, use a temporary attribute (called a diff tag) to specify the new name: `$name`, while leaving the old name in place:
 

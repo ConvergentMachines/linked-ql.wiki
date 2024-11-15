@@ -2,13 +2,15 @@
 
 -------------------
 
-This is Linked QL's underlying persistent layer! It also functions as the administrative interface to Linked QL.
+Linked DB is Linked QL's underlying persistent layer! It also functions as an administrative interface to Linked QL. Some of that is what we cover here.
+
+Linked DB is automatically setup on your first relevant use of Linked QL. 
+
 
 ```js
 const linkedDB = await client.linkedDB();
 ```
 
-Linked DB is automatically setup on your first relevant use of Linked QL. 
 
 ## Uninstallation
 
