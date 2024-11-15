@@ -6,9 +6,9 @@
 
 Manage your entire database structure declaratively here. Add objects, remove object, modify existing objects in-place, and Linked QL's perfect diffing process will diff your new structure with your active DB structure and compose the relevant SQL that executes against your database. *(See ➞ [Migrations](Migrations).)*
 
-This specification is your guide!
-
 ## Spec
+
+This specification is your guide!
 
 Below, we start with plain JSON examples in each case, then the relevant spec.
 
@@ -23,7 +23,7 @@ Below, we start with plain JSON examples in each case, then the relevant spec.
 }
 ```
 
-<details><summary>Spec</summary>
+<details><summary>└ Spec</summary>
 
 ```ts
 interface DatabaseSchema {
@@ -49,7 +49,7 @@ interface DatabaseSchema {
 }
 ```
 
-<details><summary>Spec</summary>
+<details><summary>└ Spec</summary>
 
 ```ts
 interface TableSchema {
@@ -101,7 +101,7 @@ interface TableSchema {
 }
 ```
 
-<details><summary>Spec</summary>
+<details><summary>└ Spec</summary>
 
 ```ts
 interface ColumnSchema {
@@ -171,7 +171,7 @@ interface ColumnSchema {
 }
 ```
 
-<details><summary>Spec</summary>
+<details><summary>└ Spec</summary>
 
 ```ts
 type TableConstraintSchemaType = TablePrimaryKeySchema | TableForeignKeySchema | TableUniqueKeySchema | TableCheckConstraintSchema;
@@ -256,7 +256,7 @@ interface OnUpdateConstraintSchema {
 }
 ```
 
-<details><summary>Spec</summary>
+<details><summary>└ Spec</summary>
 
 ```ts
 interface IndexSchema {
