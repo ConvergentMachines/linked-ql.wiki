@@ -8,6 +8,8 @@
 
 What it does: generates schemas not yet managed by Linked QL into local schema file. 
 
+> *See related ➞ [`linkedql refresh`](LinkedQL-Refresh)*
+
 ### Usage
 
 ```cmd

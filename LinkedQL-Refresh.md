@@ -8,6 +8,8 @@
 
 What it does: updates your local schema file to reflect current state of the DB (with local file changes that have not been committed discarded).
 
+> *See related ➞ [`linkedql generate`](LinkedQL-Generate)*
+
 ### Usage
 
 ```cmd

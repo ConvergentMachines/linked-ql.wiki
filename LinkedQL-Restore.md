@@ -10,6 +10,8 @@ What it does: works as an alias of the [`linkedql rollback`](LinkedQL-Rollback) 
 
 *By default, `linkedql rollback` is implied, but you can add the flag `--forward` to imply `linkedql rollforward`.*
 
+> *See related ➞ [`linkedql commit`](LinkedQL-Commit)*
+
 ### Usage
 
 Use the `--desc` flag to provide a *restore description*. (REQUIRED)
