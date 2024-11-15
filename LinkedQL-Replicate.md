@@ -86,6 +86,6 @@ A situation caused when target database is modified outside of a replication pro
 
 Conflicts happen when target database is directly modified with a DDL operation: `CREATE`, `ALTER`, `DROP`, `RENAME`. But it is OK to directly *rollback* or *rollforward* existing savepoints in a *target* database. Those savepoints are realigned with corresponding *origin* savepoints during replication. (Well, then, that comes as a light form of conflict resolution.)
 
-You can configure Linked DB to recognise your master database and thus disallow direct modifications on the database. Simply set the Linked DB's [`config.database_role`](LinkedDB#config) config to `master`:
+You can configure Linked DB to recognise your master database and thus disallow direct modifications on the database. Simply set the Linked DB's [`config.database_role`](Linked-DB#config) config to `master`:
 
 Direct DLL operations on master database, outside of a replication process, will now result in an error.

@@ -27,7 +27,7 @@ Note that this a fast-evolving project and this documentation will also be evolv
 | :------- | :------------ |
 | [`schema.json`](schema.json) | The `schema.json` spec. |
 
-## Configs
+## Configurations
 
 | Config      | Description   |
 | :------- | :------------ |
