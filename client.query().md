@@ -173,7 +173,8 @@ Run a DML operation (`CREATE`, `ALTER`, `DROP`, `RENAME`) and get back a referen
 // Savepoint as return type
 const savepoint = await client.query(
     `ALTER TABLE users
-    RENAME TO accounts`
+        RENAME TO accounts
+    RETURNING SAVEPOINT`
 );
 console.log(savepoint.versionTag()); // number
 

@@ -30,7 +30,7 @@ type RecommitOptions = {
 | Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
 | `desc?` | - | An optional string description of the commit operation. |
-| `ref?` | - | An optional means of identification of the commit operator for audit purposes. Can be any agreed-upon identifier; e.g. email, some username or profile URL, etc. Defaults to the global [`ClientOptions.commitRef`](Client-API#-clientoptions).* |
+| `ref?` | - | An optional means of identification of the commit operator for audit purposes. Can be any agreed-upon identifier; e.g. email, some username or profile URL, etc. Defaults to the global [`ClientOptions.commitRef`](Client-API#-clientoptions). |
 
 ## Usage
 
