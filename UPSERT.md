@@ -9,7 +9,7 @@ An `UPSERT` operation is an `INSERT` operation that automatically converts to an
 
 The whole idea falls right within Linked QL's full awareness of your schema. You can thus simply provide your input data and leave the rest to Linked QL.
 
-An `UPSERT` statement in Linked QL follows the exact same syntax of an `INSERT` statement but are prohibited from having an explicit `ON CONFLICT`/`ON DUPLICATE KEY` clause.
+The `UPSERT` statement in Linked QL has the exact same syntax as the `INSERT` statement but are prohibited from having an `ON CONFLICT`/`ON DUPLICATE KEY` clause of their own.
 
 > *See APIS ➞ [`client.query()`](client.query()), [`table.upsert()`](table.upsert())*
 
