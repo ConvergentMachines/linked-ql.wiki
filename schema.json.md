@@ -12,7 +12,7 @@ This specification is your guide!
 
 Below, we start with plain JSON examples in each case, then the relevant spec.
 
-### database
+### `DatabaseSchema`
 
 ```js
 {
@@ -34,7 +34,7 @@ interface DatabaseSchema {
 
 </details>
 
-### table
+### `TableSchema`
 
 ```js
 {
@@ -62,7 +62,7 @@ interface TableSchema {
 
 </details>
 
-### column
+### `ColumnSchema`
 
 ```js
 {
@@ -123,7 +123,7 @@ interface ColumnSchema {
 
 </details>
 
-### constraint
+### `ConstraintSchema`
 
 ```js
 {
@@ -245,7 +245,7 @@ interface OnUpdateConstraintSchema {
 
 </details>
 
-### index
+### `IndexSchema`
 
 ```js
 {
@@ -281,7 +281,7 @@ To rename a database or table or column or constraint or index, use a temporary 
 
 Old names are needed in-place as a means of identification when diffing against your active DB schema. The temporary diff tag (`$name`) is automatically removed after new name has been picked up by Linked QL during migration.
 
-## Example 1:
+## Example:
 
 ```js
 [

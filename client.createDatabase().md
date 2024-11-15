@@ -17,7 +17,7 @@ client.createDatabase(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `createSpec` | [`DatabaseSchemaJson`](schema.json#database) | A database name, or an object specifying the intended database structure to create. |
+| `createSpec` | [`DatabaseSchemaJson`](schema.json#databaseschema) | A database name, or an object specifying the intended database structure to create. |
 | `options?` | [`CreateOptions`](#-createoptions) | Optional extra parameters for the query. |
 
 ### └ *`CreateOptions`*
@@ -63,7 +63,7 @@ const database = await client.createDatabase(
 );
 ```
 
-or by a schema object, optionally specifying a list of tables to create along with the database. (With each listed table corresponding to `TableSchema` *(in [schema.json](schema.json#table))*.):
+or by a schema object, optionally specifying a list of tables to create along with the database. (With each listed table corresponding to `TableSchema` *(in [schema.json](schema.json#tableschema))*.):
 
 ```js
 const database = await client.createDatabase(

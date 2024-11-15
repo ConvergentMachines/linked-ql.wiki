@@ -17,7 +17,7 @@ database.createTable(
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `createSpec` | [`TableSchemaJson`](schema.json#table) | A table name, or an object specifying the intended table structure to create. |
+| `createSpec` | [`TableSchemaJson`](schema.json#tableschema) | A table name, or an object specifying the intended table structure to create. |
 | `options?` | [`CreateOptions`](#-createoptions) | Optional extra parameters for the query. |
 
 ### └ *`CreateOptions`*

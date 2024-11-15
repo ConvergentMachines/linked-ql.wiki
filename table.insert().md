@@ -34,7 +34,7 @@ table.insert(
 | :------- | :--------- | :------------ |
 | `entry` | [`Entry`](#-entry) | A key/value data object. |
 | `entries` | [`Entry`](#-entry) | An array of data objects. |
-| `columns` | [`Column`](#column) | An array of columns. |
+| `columns` | [`Column`](schema.json#columnschema) | An array of columns. |
 | `valueMatrix` | - | A two-dimensional array of values; i.e. an array of values to a row. |
 | `modifiers?` | [`InsertOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`InsertStatement`]() instance for manipulation. |
 
