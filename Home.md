@@ -3,7 +3,7 @@ Welcome to the Linked QL docs. You're one of the earliest persons to check out w
 
 Note that this a fast-evolving project and this documentation will also be evolving along.
 
-# Main Documentation
+## Main Documentation
 
 | DOC      | Description   |
 | :------- | :------------ |
