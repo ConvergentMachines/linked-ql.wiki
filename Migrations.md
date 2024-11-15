@@ -57,6 +57,10 @@ export default async function() {
 
 Now, have your DB structure defined in a `schema.json` (or `schema.yml`) file in that directory. (Use the [`schema.json`](schema.json) spec as a guide.)
 
+> [!TIP]
+>
+> For an existing DB, you can usa a command to automatically generate your DB structure: [`npx linkedql generate`](linkedql-generate).
+
 ## To Operate
 
 Go ahead and edit your schema file in-place: add new objects, drop existsing ones, or modify existsing objects in-place to their smallest detail/attribute.
