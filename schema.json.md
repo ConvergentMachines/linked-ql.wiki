@@ -1,22 +1,272 @@
-> *[DOCS](Home) • [Concepts](Home#concepts)*
+> *[DOCS](Home) • [Specs](Home#specs)*
 
 -------------------
 
-The `schema.js` spec.
+⚡️ *The `schema.js` spec.*
 
-> *See also ➞ [Migrations](Migrations)*
+Manage your entire database structure declaratively here. Add objects, remove object, modify existing objects in-place, and Linked QL's perfect diffing process will diff your new structure with your active DB structure and compose the relevant SQL that executes against your database. *(See ➞ [Migrations](Migrations).)*
+
+This specification is your guide!
 
 ## Spec
 
+Below, we start with a plain JSON example in each case, then the relevant spec.
+
 ### └ *`database`*
+
+```js
+{
+    // Database name - required
+    "name": "database_1",
+    // List of tables - required, even if empty
+    "tables": []
+}
+```
+
+<details><summary>Spec</summary>
+
+```ts
+interface DatabaseSchema {
+    name: string;
+    tables: TableSchema[];
+}
+```
+
+</details>
 
 ### └ *`table`*
 
+```js
+{
+    // Table name - required
+    "name": "users",
+    // List of columns - required, even if empty
+    "columns": [],
+    // List of constraints
+    "constraints": [],
+    // List of indexes
+    "indexes": []
+}
+```
+
+<details><summary>Spec</summary>
+
+```ts
+interface TableSchema {
+    name: string;
+    columns: ColumnSchema[];
+    constraints: TableConstraintSchemaType[];
+    indexes: IndexSchema[];
+}
+```
+
+</details>
+
 ### └ *`column`*
+
+```js
+{
+    // Column name - required
+    "name": "id",
+    // Column type - required
+    "type": "int",
+    // PRIMARY_KEY constraint
+    "primaryKey": true,
+    // IDENTITY constraint
+    "identity": true
+}
+```
+
+```js
+{
+    // Column name - required
+    "name": "parent",
+    // Column type - required
+    "type": ["int", 3],
+    // NOT_NULL constraint
+    "notNull": true,
+    // FOREIGN_KEY constraint
+    "foreignKey": {
+        // Target table - required
+        "targetTable": "users",
+        // Target columns - required
+        "targetColumns": ["id"],
+        // Match rule
+        "matchRule": "full",
+        // Update rule
+        "updateRule": "cascade",
+        // Delete rule
+        "deleteRule": "restrict"
+    }
+}
+```
+
+<details><summary>Spec</summary>
+
+```ts
+interface ColumnSchema {
+    name: string;
+    type: string | array;
+    primaryKey?: boolean | PrimaryKeySchema;
+    foreignKey?: ForeignKeySchema;
+    uniqueKey?: boolean | UniqueKeySchema;
+    check?: string | CheckConstraintSchema;
+    default?: string | DefaultConstraintSchema;
+    expression?: string | ExpressionConstraintSchema;
+    identity: boolean | IdentityConstraintSchema;
+    onUpdate?: string | OnUpdateConstraintSchema; // (MySQL-specific attribute)
+    autoIncrement?: boolean; // (MySQL-specific attribute)
+    notNull?: boolean;
+    null?: boolean;
+}
+```
+
+</details>
 
 ### └ *`constraint`*
 
+```js
+{
+    // Constraint type - required
+    "type": "PRIMARY_KEY",
+    // Columns - required
+    "columns": ["id_2"],
+}
+```
+
+```js
+{
+    // Constraint type - required
+    "type": "FOREIGN_KEY",
+    // Columns - required
+    "columns": ["parent_2"],
+    // Target table - required
+    "targetTable": "users",
+    // Target columns - required
+    "targetColumns": ["id"],
+    // Match rule
+    "matchRule": "full",
+    // Update rule
+    "updateRule": "cascade",
+    // Delete rule
+    "deleteRule": "restrict"
+}
+```
+
+```js
+{
+    // Constraint type - required
+    "type": "UNIQUE_KEY",
+    // Columns - required
+    "columns": ["parent", "full_name"]
+}
+```
+
+```js
+{
+    // Constraint type - required
+    "type": "CHECK",
+    // Expr - required
+    "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] }
+}
+```
+
+<details><summary>Spec</summary>
+
+```ts
+type TableConstraintSchemaType = TablePrimaryKeySchema | TableForeignKeySchema | TableUniqueKeySchema | TableCheckConstraintSchema;
+```
+
+```ts
+interface TablePrimaryKeySchema extends PrimaryKeySchema {
+    type: 'PRIMARY_KEY';
+    columns: string[];
+}
+
+interface TableForeignKeySchema extends ForeignKeySchema {
+    type: 'FOREIGN_KEY';
+    columns: string[];
+}
+
+interface TableUniqueKeySchema extends UniqueKeySchema {
+    type: 'UNIQUE_KEY';
+    columns: string[];
+}
+
+interface TableCheckConstraintSchema extends CheckConstraintSchema {
+    type: 'CHECK';
+}
+```
+
+```ts
+type ColumnConstraintSchemaType = PrimaryKeySchema | ForeignKeySchema | UniqueKeySchema | CheckConstraintSchema | DefaultConstraintSchema | ExpressionConstraintSchema | IdentityConstraintSchema | OnUpdateConstraintSchema;
+```
+
+```ts
+interface PrimaryKeySchema {
+    name: string;
+}
+
+interface ForeignKeySchema {
+    targetTable: string | string[];
+    targetColumns: string[];
+    matchRule?: string;
+    updateRule?: string | { rule: string, columns: string[] };
+    deleteRule?: string | { rule: string, columns: string[] };
+    name?: string;
+}
+
+interface UniqueKeySchema {
+    name: string;
+}
+
+interface CheckConstraintSchema {
+    expr: Expr;
+    name?: string;
+}
+
+interface DefaultConstraintSchema {
+    expr: Expr;
+}
+
+interface ExpressionConstraintSchema {
+    expr: Expr;
+    stored: boolean;
+}
+
+interface IdentityConstraintSchema {
+    always: boolean;
+}
+
+interface OnUpdateConstraintSchema {
+    expr: Expr;
+}
+```
+
+</details>
+
 ### └ *`index`*
+
+```js
+{
+    // Index type - required
+    "type": "FULLTEXT",
+    // Columns - required
+    "columns": ["full_name"]
+}
+```
+
+<details><summary>Spec</summary>
+
+```ts
+interface IndexSchema {
+    type: string;
+    columns: string[];
+    name?: string;
+}
+```
+
+</details>
 
 ## Rename Rules
 
@@ -38,130 +288,81 @@ Old names are needed in-place as a means of identification when diffing against 
 > ```js
 > [
 >     {
->         // string - required
 >         "name": "database_1",
->         // TableSchemaSpec[]
 >         "tables": [
 >             {
->                 // string - required
 >                 "name": "users",
->                 // ColumnSchemaSpec[] - required
 >                 "columns": [
 >                     {
->                         // string - required
 >                         "name": "id",
->                         // string or array like ["int",3] - required
 >                         "type": "int",
->                         // boolean or PrimaryKeySchemaSpec
 >                         "primaryKey": true,
->                         // boolean or IdentityConstraintSchemaSpec
 >                         "identity": true
 >                     },
 >                     {
->                         // string - required
 >                         "name": "first_name",
->                         // array or string like "varchar" - required
 >                         "type": ["varchar", 101]
 >                     },
 >                     {
->                         // string - required
 >                         "name": "last_name",
->                         // array or string like "varchar" - required
 >                         "type": ["varchar", 101]
 >                     },
 >                     {
->                         // string - required
 >                         "name": "full_name",
->                         // array or string like "varchar" - required
 >                         "type": ["varchar", 101],
->                         // string or ExpressionConstraintSchemaSpec
 >                         "expression": { "join": ["first_name", " ", "last_name"]}
 >                     },
 >                     {
->                         // string - required
 >                         "name": "email",
->                         // array or string like "varchar" - required
 >                         "type": ["varchar", 50],
->                         // boolean or UniqueKeySchemaSpec
 >                         "uniqueKey": true,
->                         // boolean
 >                         "notNull": true,
->                         // string or CheckConstraintSchemaSpec
 >                         "check": { "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] } }
 >                     },
 >                     {
->                         // string - required
 >                         "name": "parent",
->                         // string or array like ["int",3] - required
 >                         "type": "int",
->                         // boolean
 >                         "notNull": true,
->                         // ForeignKeySchemaSpec
 >                         "foreignKey": {
->                             // string or string[] like ["database_2", "users"] - required
 >                             "targetTable": "users",
->                             // string[] - required
 >                             "targetColumns": ["id"],
->                             // string
 >                             "matchRule": "full",
->                             // string or object like { rule: "cascade", columns: ["col1"] }
 >                             "updateRule": "cascade",
->                             // string or object like { rule: "restrict", columns: ["col1"] }
 >                             "deleteRule": "restrict"
 >                         }
 >                     }
 >                 ],
->                 // TableConstraintSchemaType[]
 >                 "constraints": [
 >                     {
->                         // string - required
 >                         "type": "PRIMARY_KEY",
->                         // string[] - required
 >                         "columns": ["id_2"],
 >                     },
 >                     {
->                         // string - required
 >                         "type": "FOREIGN_KEY",
->                         // string[] - required
 >                         "columns": ["parent_2"],
->                         // string or string[] like ["database_2", "users"] - required
 >                         "targetTable": "users",
->                         // string[] - required
 >                         "targetColumns": ["id"],
->                         // string
 >                         "matchRule": "full",
->                         // string or object like { rule: "cascade", columns: ["col1"] }
 >                         "updateRule": "cascade",
->                         // string or object like { rule: "restrict", columns: ["col1"] }
 >                         "deleteRule": "restrict"
 >                     },
 >                     {
->                         // string - required
 >                         "type": "UNIQUE_KEY",
->                         // string
 >                         "name": "constraint_name",
->                         // string[] - required
 >                         "columns": ["parent", "full_name"]
 >                     },
 >                     {
->                         // string - required
 >                         "type": "CHECK",
->                         // string - required
 >                         "expr": { "matches": ["email", "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"] }
 >                     }
 >                 ],
->                 // IndexSchemaSpec[]
 >                 "indexes": [
 >                     {
->                         // string - required
 >                         "type": "FULLTEXT",
->                         // string[] - required
 >                         "columns": ["full_name"]
 >                     },
 >                     {
->                         // string - required
 >                         "type": "SPATIAL",
->                         // string[] - required
 >                         "columns": ["full_name"]
 >                     }
 >                 ]
@@ -169,9 +370,7 @@ Old names are needed in-place as a means of identification when diffing against 
 >         ]
 >     },
 >     {
->         // string - required
 >         "name": "database_2",
->         // TableSchemaSpec[]
 >         "tables": []
 >     }
 > ]
