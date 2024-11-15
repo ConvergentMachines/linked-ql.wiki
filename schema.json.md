@@ -1,4 +1,4 @@
-*[DOCS](Home) • [Specs](Home#specs)*
+*[DOCS](Home) • [Specifications](Home#specifications)*
 
 -------------------
 

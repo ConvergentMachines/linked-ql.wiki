@@ -21,7 +21,7 @@ Note that this a fast-evolving project and this documentation will also be evolv
 | [Automatic Schema Versioning](Automatic-Schema-Versioning) | Linked QL's Automatic Schema Versioning capabilities. |
 | [Diff-Based Migrations](Migrations) | Linked QL's Diff-Based Migrations. |
 
-## Specs
+## Specifications
 
 | DOC      | Description   |
 | :------- | :------------ |
