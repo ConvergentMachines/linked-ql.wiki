@@ -8,12 +8,13 @@ Welcome to the Linked QL docs. Here are the different sections:
 | [API](API) | The Linked QL API documentation. |
 | [CLI](CLI) | The Linked QL CLI documentation. |
 
-## Reference Manuals
+## Concepts
 
 | DOC      | Description   |
 | :------- | :------------ |
 | [JSON Sugars](JSON-Sugars) | Linked QL's JSON Sugars syntax extension. |
 | [Magic Paths](Magic-Paths) | Linked QL's Magic Paths syntax extension. |
+| [Automatic Schema Inference](Automatic-Schema-Inference) | Linked QL's Automatic Schema Inference feature. |
 | [Automatic Schema Versioning](Automatic-Schema-Versioning) | Linked QL's Automatic Schema Versioning feature. |
 | [Diff-Based Migrations](Migrations) | Linked QL's Diff-Based Migrations. |
 

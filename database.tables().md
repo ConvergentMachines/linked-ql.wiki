@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [API](API) • [Database API](Database-API)*
+> *[DOCS](Home) • [API](API) • [Database API](Database-API)*
 
 -------------------
 

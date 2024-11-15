@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [LANG](LANG) • [CREATE](CREATE)*
+> *[DOCS](Home) • [LANG](LANG) • [CREATE](CREATE)*
 
 -------------------
 

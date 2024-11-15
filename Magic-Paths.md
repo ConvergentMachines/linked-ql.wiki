@@ -1,4 +1,4 @@
-> *[DOCS](https://github.com/linked-db/linked-ql/wiki) • [Concepts](Concepts)*
+> *[DOCS](Home) • [Concepts](Home#concepts)*
 
 -------------------
 
