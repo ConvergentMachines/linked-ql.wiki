@@ -2,21 +2,23 @@
 
 -------------------
 
-## The API
+This is Linked QL's underlying persistent layer! It also functions as the administrative interface to Linked QL.
 
 ```js
 const linkedDB = await client.linkedDB();
 ```
 
-## Uninstall
+Linked DB is automatically setup on your first relevant use of Linked QL. 
 
-To completely erase all Linked QL footprint from your database, run the "uninstall" process:
+## Uninstallation
+
+To completely erase all Linked QL and Linked QB footprints from your database, run the "uninstall" process:
 
 ```js
 await linkedDB.uninstall(true);
 ```
 
-Re-installation happens automatically on first subsequent usage of Linked QL.
+Re-installation happens automatically on first subsequent use of Linked QL.
 
 ## Config
 
