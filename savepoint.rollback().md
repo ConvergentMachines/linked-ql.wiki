@@ -30,7 +30,7 @@ type RollbackOptions = {
 | Param    | Interfaces | Description   |
 | :------- | :------------ | :------------ |
 | `desc?` | - | A string description of the rollback operation. |
-| `ref?` | - | A means of identification of the rollback operator for audit purposes. Can be any agreed-upon identifier; e.g. email, some username or profile URL, etc. Defaults to the global `ClientOptions.commitRef`. |
+| `ref?` | - | A means of identification of the rollback operator for audit purposes. Can be any agreed-upon identifier; e.g. email, some username or profile URL, etc. Defaults to the global [`ClientOptions.commitRef`](Client-API#-clientoptions). |
 
 ## Usage
 

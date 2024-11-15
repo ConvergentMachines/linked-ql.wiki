@@ -27,4 +27,4 @@
 
 ## Instantiation
 
-Instances of `Savepoint` are obtained via the [`database.savepoint()`](database.savepoint()) method and via a [`CREATE`](CREATE), [`ALTER`](ALTER), or [`DROP`](DROP) operation with the `RETURNING` clause: `SAVEPOINT`.
+Instances of `Savepoint` are obtained via the [`database.savepoint()`](database.savepoint()) method and via a [`CREATE`](CREATE), [`ALTER`](ALTER), or [`DROP`](DROP) operation with a `RETURNING` clause set to `SAVEPOINT`.

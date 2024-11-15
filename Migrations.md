@@ -27,12 +27,12 @@ A `schema.json` file has the general form:
 
 > More details in the [`schema.json`](schema.json) spec.
 
-If you had the above somewhere in your application, say at `./database/schema.json`, Linked QL would help keep it in sync both ways with your database:
+If you had the above somewhere in your application, say at `./database/schema.json`, Linked QL could help keep it in sync both ways with your database:
 
 + you add or remove a database object or table object or column object... and it is automatically reflected in your DB structure at the click of a command: [`linkedql commit`](LinkedQL-Commit)
 + other people make changes to the same DB from their codebase... and it is automatically reflected in your local copy at your next `git pull`, or at the click of a command: [`linkedql refresh`](LinkedQL-Refresh)
 
-You gain it in operational simplicity! No need to maintain a growing list of migration files or manually write your DDL commands and their corresponding rollback commands.
+You gain a whole lot of operational simplicity! No need to maintain a growing list of migration files or manually write your DDL commands and their corresponding rollback commands.
 
 ## To Setup
 
@@ -59,7 +59,7 @@ Now, have your DB structure defined in a `schema.json` (or `schema.yml`) file in
 
 ## To Operate
 
-Simply edit your schema file in-place: add new objects, drop existsing ones, or modify existsing objects in-place to their smallest detail/attribute.
+Go ahead and edit your schema file in-place: add new objects, drop existsing ones, or modify existsing objects in-place to their smallest detail/attribute.
 
 On having made changes:
 
@@ -67,9 +67,9 @@ On having made changes:
 + Use [`linkedql rollback`](LinkedQL-Rollback) to walk through the latest savepoint at each database and interactively perform a rollback operation.
 + Use [`linkedql rollforward`](LinkedQL-Rollforward) to walk through the latest savepoint at each database and interactively perform a roll forward operation.
 
-Details of these commands and others are in the [CLI](CLI) area.
+Details of these commands and others are covered in the [CLI](CLI) area.
 
-Notice that Linked QL automatically adds a version number to each database schema in your local schema file after running any of the above commands:
+Notice that Linked QL automatically tells you the version of each database schema in your local schema file after running any of the above commands:
 
 ```js
 [

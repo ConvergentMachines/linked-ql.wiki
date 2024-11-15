@@ -22,7 +22,7 @@ Here, you alter your schema and get back a reference to a "savepoint" automatica
     );
     ```
 
-+ or using the `database.savepoint()` API at other times:
++ using the `database.savepoint()` API at any time:
 
     ```js
     const savepoint = await client.database('public').savepoint();
@@ -122,7 +122,7 @@ npx linkedql rollback
 
 ## In `schema.json`
 
-The concept of automatic schema versioning is a powerful part of Linked QL [Migrations](Migrations). Here, you simply declaratively model your database structure in a `schema.json` file and Linked QL gives you the relevant version tags on each database object therein:
+The concept of automatic schema versioning is a integral part of Linked QL [Migrations](Migrations). Here, you declaratively model your database structure in a `schema.json` file and Linked QL gives you the relevant versions alongside each database object therein:
 
 ```js
 [
@@ -143,6 +143,25 @@ The concept of automatic schema versioning is a powerful part of Linked QL [Migr
         "tables": []
     }
 ]
+```
+
+## On the `Database` API
+
+Your database's version information is directly available on your [`Database`](Database-API) instance. Simply call the [`database.version()`](database.version()) method:
+
+```js
+const database = client.database('public');
+console.log(await database.version()); // 2
+```
+
+```js
+const database = await client.renameDatabase('public', 'private');
+console.log(await database.version()); // 3
+```
+
+```js
+const database = await client.alterDatabase('private', (schema) => schema.name('public'));
+console.log(await database.version()); // 4
 ```
 
 ## Disabling Auto-Savepoints

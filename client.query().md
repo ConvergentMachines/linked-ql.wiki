@@ -88,7 +88,7 @@ interface QueryOptions {
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `desc?` | - | Applicable to DDL operations; an optional *commit* description. |
-| `ref?` | - | Applicable to DDL operations; an optional *commit* reference. |
+| `ref?` | - | Applicable to DDL operations; an optional *commit* reference. *(See ➞ [`savepoint.commitRef()`](savepoint.commitRef()).)* Defaults to the global [`ClientOptions.commitRef`](Client-API#-clientoptions) |
 | `inspect?` | - | An optional directive to log details of the query to the console. |
 
 ### └ *`QueryResult`*

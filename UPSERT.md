@@ -12,7 +12,7 @@ The `UPSERT` statement.
 ```js
 // (a): SQL syntax
 const result = await client.query(
-    `UPSERT TABLE public.users
+    `UPSERT INTO public.users
         (name, email)
     VALUES ('Jane', 'jane@example.com')`
 );

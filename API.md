@@ -54,6 +54,7 @@ await client.database('database_1').table('table_1').insert({
 
 While the primary query API in here is the [`client.query()`](client.query()) method, Linked QL comes with the additional APIs to let you programmatically do the same things possible with `client.query()`.
 
+<!--
 ## DQL APIs
 
 These are the Data Query APIs.
@@ -88,3 +89,4 @@ These are the Data Definition APIs.
 | [`CreateTable`](CreateTable-API) | The `CreateTable` API |
 | [`AlterTable`](AlterTable-API) | The `AlterTable` API |
 | [`DropTable`](DropTable-API) | The `DropTable` API |
+-->
