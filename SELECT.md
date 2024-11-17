@@ -6,19 +6,19 @@ The `SELECT` statement.
 
 > *See APIS ➞ [`client.query()`](client.query()), [`table.select()`](table.select())*
 
-<details><summary>Jump to...</summary>
-
-+ [Basic Select](#basic-select)
-+ [The `WHERE` Clause](#the-where-clause)
-+ [The `ORDER BY` Clause](#the-order-by-clause)
-+ [The `LIMIT` Clause](#the-limit-clause)
-+ [The `OFFSET` Clause](#the-offset-clause)
-+ [The `JOIN` Clause](#the-join-clause)
-+ [The `GROUP BY` Clause](#the-group-by-clause)
-+ [The `HAVING` Clause](#the-having-clause)
-+ [The `WINDOW` Clause](#the-window-clause)
-+ [Structuring Syntax](#structuring-syntax)
-+ [Magic Paths](#magic-paths)
+| Section | Description |
+| :------ | :---------- |
+| [Basic Select](#basic-select) | Run a basic *SELECT* query. |
+| [The `WHERE` Clause](#the-where-clause) | Specify conditions against which to filter records. |
+| [The `ORDER BY` Clause](#the-order-by-clause) | Sort output rows by specific criteria. |
+| [The `LIMIT` Clause](#the-limit-clause) | Restrict the number of rows returned by a query to a specified count. |
+| [The `OFFSET` Clause](#the-offset-clause) | Skip a specified number of rows before returning rows. |
+| [The `JOIN` Clause](#the-join-clause) | Select records from one table and tie in relevamt records from related tables. |
+| [The `GROUP BY` Clause](#the-group-by-clause) | Group rows together by specified criteria for use with aggregate functions. |
+| [The `HAVING` Clause](#the-having-clause) | Filter groups based on the result of aggregate functions. |
+| [The `WINDOW` Clause](#the-window-clause) | Define reusable window specifications for window functions. |
+| [Structuring Syntax](#structuring-syntax) | Structure your output data without all the rough work. |
+| [Magic Paths](#magic-paths) | Express relationships graphically. |
 
 </details>
 
@@ -43,7 +43,7 @@ const result = await client.database('public').table('users').select();
 
 ## The `WHERE` Clause
 
-The `WHERE` clause in SQL is used to specify conditions against which to filter records!
+The `WHERE` clause in SQL is used to specify conditions against which to filter records.
 
 ### Example 1:
 
@@ -176,7 +176,7 @@ const result = await client.database('public').table('users').select(
 
 ## The `ORDER BY` Clause
 
-The `ORDER BY` clause in SQL is used to sort output rows by specific criteria!
+The `ORDER BY` clause in SQL is used to sort output rows by specific criteria.
 
 ### Example 1:
 
@@ -295,7 +295,7 @@ const result = await client.database('public').table('books').select(
 
 ## The `JOIN` Clause
 
-With the `JOIN` clause, SQL allows you to select records from one table and tie in relevamt records from related tables!
+With the `JOIN` clause, SQL allows you to select records from one table and tie in relevamt records from related tables.
 
 ### Example 1:
 
@@ -502,6 +502,8 @@ With the `WINDOW` clause, SQL allows you to define reusable window specification
 ### Example 1:
 
 Do a little statistics on the books table: for each book, get the daily engagement score on the day book was published:
+
+> The path syntax is covered [just ahead](#magic-paths).
 
 ```js
 // (a): SQL syntax
