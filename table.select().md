@@ -37,6 +37,12 @@ interface SelectClauses {
     orderBy?: OrderByClause;
     limit?: LimitClause;
     offset?: OffsetClause;
+    leftJoin?: LeftJoinClause;
+    rightJoin?: RightJoinClause;
+    innerJoin?: InnerJoinClause;
+    crossJoin?: CrossJoinClause;
+    fullJoin?: FullJoinClause;
+    joins?: (LeftJoinClause | RightJoinClause | InnerJoinClause | CrossJoinClause | FullJoinClause)[];
     groupBy?: GroupByClause;
     having?: HavingClause;
     window?: WindowClause;
@@ -49,6 +55,12 @@ interface SelectClauses {
 | `orderBy?` | [`OrderByClause`]() | An optional [`ORDER BY`](SELECT#the-order-by-clause) clause. |
 | `limit?` | [`LimitClause`]() | An optional [`LIMIT`](SELECT#the-limit-clause) clause. |
 | `offset?` | [`OffsetClause`]() | An optional [`OFFSET`](SELECT#the-offset-clause) clause. |
+| `leftJoin?` | [`LeftJoinClause`]() | An optional [`LEFT JOIN`](SELECT#the-join-clause) clause. |
+| `rightJoin?` | [`RightJoinClause`]() | An optional [`RIGHT JOIN`](SELECT#the-join-clause) clause. |
+| `innerJoin?` | [`InnerJoinClause`]() | An optional [`INNER JOIN`](SELECT#the-join-clause) clause. |
+| `crossJoin?` | [`CrossJoinClause`]() | An optional [`CROSS JOIN`](SELECT#the-join-clause) clause. |
+| `fullJoin?` | [`FullJoinClause`]() | An optional [`FULL JOIN`](SELECT#the-join-clause) clause. |
+| `joins?` | [`LeftJoinClause`]()<br>[`RightJoinClause`]()<br>[`InnerJoinClause`]()<br>[`CrossJoinClause`]()<br>[`FullJoinClause`]() | An optional list of [`JOIN`](SELECT#the-join-clause) clauses. |
 | `groupBy?` | [`GroupByClause`]() | An optional [`GROUP BY`](SELECT#the-group-by-clause) clause. |
 | `having?` | [`HavingClause`]() | An optional [`HAVING`](SELECT#the-having-clause) clause. |
 | `window?` | [`WindowClause`]() | An optional [`WINDOW`](SELECT#the-window-clause) clause. |
