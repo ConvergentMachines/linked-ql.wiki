@@ -10,18 +10,18 @@ Programmatically perform a `DELETE` query.
 
 ```ts
 table.delete(
-    modifiers?: DeleteOptions | Callback,
+    clauses?: DeleteClauses | Callback,
 ): Promise<DeleteResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `modifiers?` | [`DeleteOptions`](#-deleteoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
+| `clauses?` | [`DeleteClauses`](#-deleteoptions) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
 
-### └ *`DeleteOptions`*
+### └ *`DeleteClauses`*
 
 ```ts
-interface DeleteOptions {
+interface DeleteClauses {
     where?: WhereClause;
     returning?: Field[];
 }

@@ -10,27 +10,15 @@ Programmatically perform a `COUNT` query.
 
 ```ts
 table.count(
-    expr?: any,
-    modifiers?: CountOptions | Callback,
+    expr?: string | string[],
+    clauses?: SelectClauses | Callback,
 ): Promise<number>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `expr?` | - | Optional expression to pass to the `COUNT()` function; e.g. a column name. Defaults to star `*`. |
-| `modifiers?` | [`CountOptions`](#-countoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
-
-### └ *`CountOptions`*
-
-```ts
-interface CountOptions {
-    where?: WhereClause;
-}
-```
-
-| Param    | Interfaces | Description   |
-| :------- | :--------- | :------------ |
-| `where?` | [`WhereClause`]() | An optional [`WHERE`](SELECT#the-where-clause) clause. |
+| `clauses?` | [`SelectClauses`](table.select()#-selectclauses) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
 
 ## Usage
 

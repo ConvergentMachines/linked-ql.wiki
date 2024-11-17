@@ -11,19 +11,19 @@ Programmatically perform an `UPDATE` query.
 ```ts
 table.update(
     entry: Entry,
-    modifiers?: UpdateOptions | Callback,
+    clauses?: UpdateClauses | Callback,
 ): Promise<UpdateResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `entry` | [`Entry`](#-entry) | A key/value data object. |
-| `modifiers?` | [`UpdateOptions`](#-updateoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
+| `clauses?` | [`UpdateClauses`](#-updateoptions) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
 
-### └ *`UpdateOptions`*
+### └ *`UpdateClauses`*
 
 ```ts
-interface UpdateOptions {
+interface UpdateClauses {
     where?: WhereClause;
     returning?: Field[];
 }

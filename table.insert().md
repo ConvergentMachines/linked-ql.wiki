@@ -132,7 +132,7 @@ Insert a multi-dimensional record:
 // Structured multi-dimensional INSERT | MANY-TO-ONE
 // DESC: for each book entry CREATED, CREATE a user with specified name and email, RETURNING entire tree
 const result = await table.insert(
-    [ 'title', 'content', { path: ['author', { columns: ['name', 'email'] }]} ],
+    [ 'title', 'content', { rpath: ['author', { columns: ['name', 'email'] }]} ],
     [
         ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', [
             'John Doe',

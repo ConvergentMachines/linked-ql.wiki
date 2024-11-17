@@ -10,42 +10,48 @@ Programmatically perform a `SELECT` query.
 
 ```ts
 table.select(
-    fields?: Field[],
-    modifiers?: QueryOptions | LimitClause | Callback,
+    fields?: string | Field[],
+    clauses?: SelectClauses | Callback,
 ): Promise<QueryResult>;
 ```
 
 ```ts
 table.select(
     arg?: {
-        fields?: Field[];
-    } & QueryOptions | LimitClause | Callback
+        fields?: string | Field[];
+    } & SelectClauses | Callback
 ): Promise<QueryResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `fields?` | [`Field`]() | Optional list of fields to select. Defaults to all fields if omitted. |
-| `modifiers?` | [`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
-| `arg?` | [`Field`]()<br>[`QueryOptions`](#-queryoptions)<br>[`LimitClause`]() | Optional argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
+| `clauses?` | [`SelectClauses`](#-queryoptions) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
+| `arg?` | [`Field`]()<br>[`SelectClauses`](#-queryoptions) | Optional argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
 
-### └ *`QueryOptions`*
+### └ *`SelectClauses`*
 
 ```ts
-interface QueryOptions {
+interface SelectClauses {
     where?: WhereClause;
     orderBy?: OrderByClause;
-    groupBy?: GroupByClause;
     limit?: LimitClause;
+    offset?: OffsetClause;
+    groupBy?: GroupByClause;
+    having?: HavingClause;
+    window?: WindowClause;
 }
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
 | `where?` | [`WhereClause`]() | An optional [`WHERE`](SELECT#the-where-clause) clause. |
-| `orderBy?` | [`OrderByClause`]() | An optional [`ORDER BY`](SELECT#the-orderby-clause) clause. |
-| `groupBy?` | [`GroupByClause`]() | An optional [`GROUP BY`](SELECT#the-groupby-clause) clause. |
+| `orderBy?` | [`OrderByClause`]() | An optional [`ORDER BY`](SELECT#the-order-by-clause) clause. |
 | `limit?` | [`LimitClause`]() | An optional [`LIMIT`](SELECT#the-limit-clause) clause. |
+| `offset?` | [`OffsetClause`]() | An optional [`OFFSET`](SELECT#the-offset-clause) clause. |
+| `groupBy?` | [`GroupByClause`]() | An optional [`GROUP BY`](SELECT#the-group-by-clause) clause. |
+| `having?` | [`HavingClause`]() | An optional [`HAVING`](SELECT#the-having-clause) clause. |
+| `window?` | [`WindowClause`]() | An optional [`WINDOW`](SELECT#the-window-clause) clause. |
 
 ### └ *`QueryResult`*
 
@@ -66,19 +72,19 @@ Two-parameter call pattern:
 
 ```js
 // Fields list and query limit passed distinctly
-const result = await table.select(['first_name', 'last_name', 'email'], 4);
+const result = await table.select(['first_name', 'last_name', 'email'], { limit: 4 });
 ```
 
 Single-parameter call pattern:
 
 ```js
-// Fields list only
-const result = await table.select(['first_name', 'last_name', 'email']);
+// Query limit only
+const result = await table.select('first_name');
 ```
 
 ```js
-// Query limit only
-const result = await table.select(4);
+// Fields list only
+const result = await table.select(['first_name', 'last_name', 'email']);
 ```
 
 ```js
@@ -122,7 +128,7 @@ Select a multi-dimensional record:
 // DESC: Tie-in structure from the users table
 const result = await table.select(
     [ 'title', 'content', { expr: {
-        path: ['author', { fields: ['name', 'email'] }]
+        rpath: ['author', { fields: ['name', 'email'] }]
     }, as: 'author' } ],
     { where: { eq: [
         { path: ['author', '~>', 'role'] },
