@@ -11,16 +11,14 @@ The `SELECT` statement.
 | [Basic Select](#basic-select) | Run a basic *SELECT* query. |
 | [The `WHERE` Clause](#the-where-clause) | Specify conditions against which to filter records. |
 | [The `ORDER BY` Clause](#the-order-by-clause) | Sort output rows by specific criteria. |
-| [The `LIMIT` Clause](#the-limit-clause) | Restrict the number of rows returned by a query to a specified count. |
+| [The `LIMIT` Clause](#the-limit-clause) | Restrict the number of rows returned by a query. |
 | [The `OFFSET` Clause](#the-offset-clause) | Skip a specified number of rows before returning rows. |
 | [The `JOIN` Clause](#the-join-clause) | Select records from one table and tie in relevamt records from related tables. |
-| [The `GROUP BY` Clause](#the-group-by-clause) | Group rows together by specified criteria for use with aggregate functions. |
+| [The `GROUP BY` Clause](#the-group-by-clause) | Group rows together by specific criteria for use with aggregate functions. |
 | [The `HAVING` Clause](#the-having-clause) | Filter groups based on the result of aggregate functions. |
 | [The `WINDOW` Clause](#the-window-clause) | Define reusable window specifications for window functions. |
 | [Structuring Syntax](#structuring-syntax) | Structure your output data without all the rough work. |
 | [Magic Paths](#magic-paths) | Express relationships graphically. |
-
-</details>
 
 <!-- JoinClause, LimitClause, OrderCriteria, Window, Literal, Aggr, CaseConstruct, Bool, Json, Num, Str, TypeCast -->
 
@@ -241,7 +239,7 @@ const result = await client.database('public').table('users').select(
 
 ## The `LIMIT` Clause
 
-The SQL `LIMIT` clause lets you restrict the number of rows returned by a query to a specified count.
+The SQL `LIMIT` clause lets you restrict the number of rows returned by a query.
 
 ### Example 1:
 
@@ -410,7 +408,7 @@ const result = await client.database('public').table('books').select(
 
 ## The `GROUP BY` Clause
 
-The SQL `GROUP BY` clause lets you group rows together by specified criteria for use with aggregate functions.
+The SQL `GROUP BY` clause lets you group rows together by specific criteria for use with aggregate functions.
 
 ### Example 2:
 
@@ -503,7 +501,7 @@ With the `WINDOW` clause, SQL allows you to define reusable window specification
 
 Do a little statistics on the books table: for each book, get the daily engagement score on the day book was published:
 
-> The path syntax is covered [just ahead](#magic-paths).
+> The path syntax below is covered [just ahead](#magic-paths).
 
 ```js
 // (a): SQL syntax
