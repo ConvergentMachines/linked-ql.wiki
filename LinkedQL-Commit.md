@@ -28,6 +28,12 @@ npx linkedql commit --desc="Initial DB creation"
 >
 > If you ommit the `--desc` flag in this instance, you are prompted for a commit description on a db-by-db basis. This can be useful, depending!
 
+Use the `--cascade-rule` flag to drop objects with a `CASCADE` or `RESTRICT` clause (PostgreSQL):
+
+```cmd
+npx linkedql commit --desc="Initial DB creation" --cascade-rule=CASCADE
+```
+
 Use the `--select` flag to explicitly list local schemas to commit:
 
 ```cmd

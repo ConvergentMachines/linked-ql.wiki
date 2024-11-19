@@ -20,6 +20,7 @@ The command name is `linkedql` and its assiciated commands are:
 | [`linkedql dump-histories`](LinkedQL-Dump-Histories) | Dump savepoints to a *histories* file. |
 | [`linkedql clear-histories`](LinkedQL-Clear-Histories) | Permanently erase savepoint histories. |
 | [`linkedql replicate`](LinkedQL-Replicate) | Replicate schema histories in a second database. |
+| [`linkedql config`](LinkedQL-Config) | Display existing configs or set new configs. |
 
 ## Usage
 
@@ -41,4 +42,10 @@ To turn off prompts and get Linked QL to take a predefined *sensible-default* ac
 
 ```cmd
 npx linkedql commit --yes
+```
+
+If your `driver.js` file depends on environmental variables from a `.env` file, you can tell Linked QL to pre-load them using the flag `--with-env`:
+
+```cmd
+npx linkedql commit --with-env
 ```

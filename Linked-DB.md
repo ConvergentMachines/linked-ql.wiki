@@ -50,6 +50,8 @@ console.log(await linkedDB.config(['auto_savepoints', 'other'])); // { auto_save
 console.log(await linkedDB.config()); // { auto_savepoints: 0, other: ... }
 ```
 
+*See related ➞ [`linkedql config`](LinkedQL-Config)*
+
 ### └ *`LinkedDBConfig`*
 
 ```ts

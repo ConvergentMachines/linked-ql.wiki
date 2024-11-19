@@ -2,9 +2,9 @@
 
 -------------------
 
-💥 *Manage your entire db structure declaratively here!*
+💥 *Manage your entire db structure declaratively with a diff-based migration approach!*
 
-As against the conventional script-based migrations approach, Linked QL follows a diff-based approach that lets you manage your entire DB structure <ins>declaratively</ins> out of a single [`schema.json`](schema.json) (or `schema.yml`) file!
+As against the conventional script-based migration approach, Linked QL follows a diff-based migration approach that lets you manage your entire DB structure <ins>declaratively</ins> out of a single [`schema.json`](schema.json) (or `schema.yml`) file!
 
 ## How It Works
 
