@@ -93,24 +93,24 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax
-const result = await client.database('public').table('users').select(
-    [ 'name', 'email' ],
-    { where: [
+const result = await client.database('public').table('users').select({
+    fields: [ 'name', 'email' ],
+    where: [
         { isNotNull: 'role' },
         { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
-    ] }
-);
+    ]
+});
 ```
 
 ```js
 // (c): Function-based syntax
-const result = await client.database('public').table('users').select(
-    [ 'name', 'email' ],
-    { where: [
+const result = await client.database('public').table('users').select({
+    fields: [ 'name', 'email' ],
+    where: [
         { isNotNull: 'role' },
         { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
-    ] }
-);
+    ]
+});
 ```
 
 ### Example 3:
@@ -134,9 +134,9 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax
-const result = await client.database('public').table('users').select(
-    [ 'name', 'email' ],
-    { where: [
+const result = await client.database('public').table('users').select({
+    fields: [ 'name', 'email' ],
+    where: [
         { some: [
             { eq: ['role', { binding: 'admin' }] },
             { eq: ['role', { binding: 'contributor' }] }
@@ -148,15 +148,15 @@ const result = await client.database('public').table('users').select(
                 { isNotNull: 'country_code' }
             ] }
         ] }
-    ] }
-);
+    ]
+});
 ```
 
 ```js
 // (c): Function-based syntax
-const result = await client.database('public').table('users').select(
-    [ 'name', 'email' ],
-    { where: [
+const result = await client.database('public').table('users').select({
+    fields: [ 'name', 'email' ],
+    where: [
         (q) => q.some(
             (r) => r.eq('role', (s) => s.binding('admin')),
             (r) => r.eq('role', (s) => s.binding('contributor')),
@@ -168,8 +168,8 @@ const result = await client.database('public').table('users').select(
                 (s) => s.isNotNull('country_code')
             )
         )
-    ] }
-);
+    ]
+});
 ```
 
 ## The `ORDER BY` Clause
@@ -196,9 +196,9 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax
-const result = await client.database('public').table('users').select(
-    [ 'name', 'email' ],
-    { orderBy: [
+const result = await client.database('public').table('users').select({
+    fields: [ 'name', 'email' ],
+    orderBy: [
         { expr: {
             switch: 'role',
             cases: [
@@ -212,15 +212,15 @@ const result = await client.database('public').table('users').select(
             default: 1
         }, desc: true },
         { expr: 'name', asc: true }
-    ] }
-);
+    ]
+});
 ```
 
 ```js
 // (c): Function-based syntax
-const result = await client.database('public').table('users').select(
-    [ 'name', 'email' ],
-    { orderBy: [
+const result = await client.database('public').table('users').select({
+    fields: [ 'name', 'email' ],
+    orderBy: [
         (q) => q.expr(
             (r) => r.switch('role').cases(
                 (s) => s.when((t) => t.value('admin')).then(1),
@@ -233,8 +233,8 @@ const result = await client.database('public').table('users').select(
             ).default(1)
         ).desc(),
         (q) => q.expr('name').asc()
-    ] }
-);
+    ]
+});
 ```
 
 ## The `LIMIT` Clause
@@ -258,10 +258,10 @@ const result = await client.query(
 
 ```js
 // (b): Function-based syntax
-const result = await client.database('public').table('books').select(
-    ['title', 'author'],
-    { limit: 3 }
-);
+const result = await client.database('public').table('books').select({
+    fields: ['title', 'author'],
+    limit: 3
+});
 ```
 
 ## The `OFFSET` Clause
@@ -285,10 +285,11 @@ const result = await client.query(
 
 ```js
 // (b): Function-based syntax
-const result = await client.database('public').table('books').select(
-    ['title', 'author'],
-    { limit: 3, offset: 3 }
-);
+const result = await client.database('public').table('books').select({
+    fields: ['title', 'author'],
+    limit: 3,
+    offset: 3
+});
 ```
 
 ## The `JOIN` Clause
@@ -572,30 +573,34 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax
-const result = await client.database('public').table('users').select([
-    { expr: 'name' },
-    { expr: 'phone' },
-    { expr: {
-        fields: ['email', { expr: 'phone', as: 'mobile'}]
-    }, as: 'contact1' },
-    { expr: {
-        items: ['email', 'phone']
-    }, as: 'contact2' }
-]);
+const result = await client.database('public').table('users').select({
+    fields: [
+        { expr: 'name' },
+        { expr: 'phone' },
+        { expr: {
+            fields: ['email', { expr: 'phone', as: 'mobile'}]
+        }, as: 'contact1' },
+        { expr: {
+            items: ['email', 'phone']
+        }, as: 'contact2' }
+    ]
+});
 ```
 
 ```js
 // (c): Function-based syntax
-const result = await client.database('public').table('users').select([
-    (q) => q.expr('name'),
-    (q) => q.expr('phone'),
-    (q) => q.expr(
-        (r) => r.fields('email', (s) => s.expr('phone').as('mobile'))
-    ).as('contact1'),
-    (q) => q.expr(
-        (r) => r.items('email', 'phone')
-    ).as('contact2')
-]);
+const result = await client.database('public').table('users').select({
+    fields: [
+        (q) => q.expr('name'),
+        (q) => q.expr('phone'),
+        (q) => q.expr(
+            (r) => r.fields('email', (s) => s.expr('phone').as('mobile'))
+        ).as('contact1'),
+        (q) => q.expr(
+            (r) => r.items('email', 'phone')
+        ).as('contact2')
+    ]
+});
 ```
 
 ## Magic Paths
