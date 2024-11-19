@@ -302,7 +302,7 @@ const result = await client.database('public').table('users').insert({
 > 
 > As before, this syntax lets you be explicit about relationships using paths.
 >
-> You're even able to qualify the second table name where necessary:
+> You're even able to qualify the implied table name where necessary:
 >
 > ```js
 > {

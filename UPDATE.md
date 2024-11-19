@@ -162,9 +162,9 @@ const result = await client.database('public').table('users').update({
 
 > [!TIP]
 > 
-> This syntax lets you work at a more granular level. While the above, by default, makes the same assumptions as in the first syntax, you are able to:
+> This syntax lets you work at a more granular level. While the above, by default, makes the same assumptions as the first syntax, you are able to:
 >
-> 1. explicitly specify the relevant foreign key using an explicit path expression, potentially supporting any number of references from second table to base table:
+> 1. use an explicit path expression, thus, potentially allowing for any number of references from the implied table to base table:
 >
 > ```js
 > {
@@ -177,12 +177,11 @@ const result = await client.database('public').table('users').update({
 >             ]
 >         ]]
 >     ],
->     explicitPaths: true,
 >     where: { eq: ['email', { value: 'johndoed@example.com' }] }
 > }
 > ```
 >
-> 2. extend the previous to optionally qualify the second table name:
+> 2. extend the previous to optionally qualify the implied table name:
 >
 > ```js
 > {
@@ -195,7 +194,6 @@ const result = await client.database('public').table('users').update({
 >             ]
 >         ]]
 >     ],
->     explicitPaths: true,
 >     where: { eq: ['email', { value: 'johndoed@example.com' }] }
 > }
 > ```
