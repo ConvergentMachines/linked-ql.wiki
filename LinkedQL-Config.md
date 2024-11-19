@@ -8,7 +8,7 @@
 
 What it does: displays the list of your DB-level configs or sets new configs.
 
-> *See related ➞ [`Linked DB Config`](Linked-DB#-linkeddbconfig)*
+> *See related ➞ [`Linked DB Config`](Linked-DB#config)*
 
 ### Usage
 
