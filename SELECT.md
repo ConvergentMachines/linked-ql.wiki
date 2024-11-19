@@ -501,8 +501,6 @@ With the `WINDOW` clause, SQL allows you to define reusable window specification
 
 Do a little statistics on the books table: for each book, get the daily engagement score on the day book was published:
 
-> The path syntax below is covered [just ahead](#magic-paths).
-
 ```js
 // (a): SQL syntax
 const result = await client.query(
@@ -510,14 +508,10 @@ const result = await client.query(
         title,
         content,
         RANK(num_views ORDER BY content ASC) OVER window_1 AS engagement_score,
-        author: {name, email} AS author
     FROM public.books
-    WHERE author ~> role IS NOT NULL 
     WINDOW window_1 AS (
         PARTITION BY created_at
-        ORDER BY
-            CASE author ~> role WHEN 'admin' THEN 1 WHEN 'contributor' THEN 2 ELSE 0 END ASC,
-            title ASC
+        ORDER BY title ASC
     )`
 );
 ```
@@ -530,22 +524,9 @@ const result = await client.database('public').table('books').select(
         { expr: 'content' },
         { expr: {
             fn: ['RANK', 'num_views'], over: 'window_1', orderBy: { expr: 'content', asc: true }
-        }, as: 'engagement_score' },
-        { expr: {
-            rpath: ['author', { fields: ['name', 'email'] }]
-        }, as: 'author' }
-    ], where: [
-        { isNotNull: [
-            { path: ['author', '~>', 'role'] }
-        ] }
+        }, as: 'engagement_score' }
     ], window: [
         { name: 'window_1', partitionBy: 'created_at', orderBy: [
-            { expr: {
-                switch: { rpath: ['author', 'role'] }, cases: [
-                    { when: { value: 'admin' }, then: 1 },
-                    { when: { value: 'contributor' }, then: 2 }
-                ], default: 0
-            }, asc: true },
             { expr: 'title', asc: true }
         ] }
     ] }
@@ -560,22 +541,9 @@ const result = await client.database('public').table('books').select(
         (q) => q.expr('content'),
         (q) => q.expr(
             (r) => r.fn('RANK', 'num_views').over('window_1').orderBy((s) => s.expr('content').asc())
-        ).as('engagement_score'),
-        (q) => q.expr(
-            (r) => r.rpath('author', (s) => s.fields('name', 'email'))
-        ).as('author')
-    ], where: [
-        (q) => q.isNotNull(
-            (r) => r.path('author', '~>', 'role')
-        )
+        ).as('engagement_score')
     ], window: [
         (q) => q.name('window_1').partitionBy('created_at').orderBy(
-            (r) => r.expr(
-                (s) => s.switch((t) => t.rpath('author', 'role')).cases(
-                    (t) => t.when((u) => u.value('admin')).then(1),
-                    (t) => t.when((u) => u.value('contributor')).then(2),
-                ).default(0)
-            ).asc(),
             (r) => r.expr('title').asc()
         )
     ] }

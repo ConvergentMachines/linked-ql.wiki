@@ -28,10 +28,23 @@ const result = await client.query(
 ```
 
 ```js
-// (b): Object-based syntax
-const result = await client.database('public').table('users').insert(
-    { name: 'Jane', email: 'jane@example.com' }
-);
+// (b): Object-based syntax (1)
+const result = await client.database('public').table('users').insert({
+    data: {
+        name: 'Jane',
+        email: 'jane@example.com'
+    }
+});
+```
+
+```js
+// (c): Object-based syntax (2)
+const result = await client.database('public').table('users').insert({
+    columns: ['name', 'email']
+    values: [
+        ['Jane', 'jane@example.com']
+    ]
+});
 ```
 
 ## The `COLUMNS`/`VALUES` Clause
@@ -72,24 +85,24 @@ const result = await client.query(
 ```
 
 ```js
-// (b): Object-based syntax (1)
-const result = await client.database('public').table('books').insert(
-    [ 'title', 'content', { rpath: ['author', 'email']} ],
-    [
-        ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', ['johndoed@example.com']],
-        ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', ['aliceblue@example.com']]
-    ]
-);
-```
-
-```js
-// (c): Function-based syntax (2)
-const result = await client.database('public').table('books').insert(
-    [
+// (b): Function-based syntax (1)
+const result = await client.database('public').table('books').insert({
+    data: [
         { title: 'Beauty and the Beast', content: '(C) 2024 johndoed@example.com\nBeauty and the Beast...', author: { email: 'johndoed@example.com' } },
         { title: 'The Secrets of Midnight Garden', content: '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', author: { email: 'aliceblue@example.com' } }
     ]
-);
+});
+```
+
+```js
+// (c): Object-based syntax (2)
+const result = await client.database('public').table('books').insert({
+    columns: [ 'title', 'content', { author: 'email' } ],
+    values: [
+        ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', ['johndoed@example.com']],
+        ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', ['aliceblue@example.com']]
+    ]
+});
 ```
 
 ### Example 2:
@@ -126,26 +139,8 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax (1)
-const result = await client.database('public').table('books').insert(
-    [ 'title', 'content', { rpath: ['author', { columns: ['name', 'email'] }]} ],
-    [
-        ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', [
-            'John Doe',
-            'johndoed@example.com'
-        ]],
-        ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', [
-            'Alice Blue',
-            'aliceblue@example.com'
-        ]]
-    ],
-    { returning: '*' }
-);
-```
-
-```js
-// (c): Object-based syntax (2)
-const result = await client.database('public').table('books').insert(
-    [
+const result = await client.database('public').table('books').insert({
+    data: [
         { title: 'Beauty and the Beast', content: '(C) 2024 johndoed@example.com\nBeauty and the Beast...', author: {
             name: 'John Doe',
             email: 'johndoed@example.com'
@@ -155,8 +150,26 @@ const result = await client.database('public').table('books').insert(
             email: 'aliceblue@example.com'
         } }
     ],
-    { returning: '*' }
-);
+    returning: '*'
+});
+```
+
+```js
+// (c): Object-based syntax (2)
+const result = await client.database('public').table('books').insert({
+    columns: [ 'title', 'content', { author: ['name', 'email'] } ],
+    values: [
+        ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', [
+            'John Doe',
+            'johndoed@example.com'
+        ]],
+        ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', [
+            'Alice Blue',
+            'aliceblue@example.com'
+        ]]
+    ],
+    returning: '*'
+});
 ```
 
 ### Example 3:
@@ -193,24 +206,8 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax (1)
-const result = await client.database('public').table('users').insert(
-    ['name', 'email', { rpath: [{ lpath: ['author', ['public', 'books']] }, { columns: ['title', 'content'] }] } ],
-    [
-        ['John Doe', 'johndoed@example.com', [
-            ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...']
-        ]],
-        ['Alice Blue', 'aliceblue@example.com', [
-            ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...']
-        ]]
-    ],
-    { returning: '*' }
-);
-```
-
-```js
-// (c): Object-based syntax (2)
-const result = await client.database('public').table('users').insert(
-    [
+const result = await client.database('public').table('users').insert({
+    data: [
         { name: 'John Doe', email: 'johndoed@example.com', books: [
             { title: 'Beauty and the Beast', content: '(C) 2024 johndoed@example.com\nBeauty and the Beast...' }
         ] },
@@ -218,17 +215,57 @@ const result = await client.database('public').table('users').insert(
             { title: 'The Secrets of Midnight Garden', content: '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...' }
         ] }
     ],
-    { returning: '*' }
-);
+    returning: '*'
+});
+```
+
+> [!NOTE]
+> 
+> This syntax uses the second table name (`books`) as key with assumption that the implied table is located within the same schema (`public`) as the base table.
+> 
+> It also makes the assumption that there is only one foreign key in the second table (`books`) referencing the base table (`users`).
+>
+> An error is thrown where any of these assumptions fails.
+
+```js
+// (c): Object-based syntax (2)
+const result = await client.database('public').table('users').insert({
+    columns: ['name', 'email', { books: ['title', 'content'] }],
+    values: [
+        ['John Doe', 'johndoed@example.com', [
+            ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...']
+        ]],
+        ['Alice Blue', 'aliceblue@example.com', [
+            ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...']
+        ]]
+    ],
+    returning: '*'
+});
 ```
 
 > [!TIP]
 > 
-> Notice that object-based syntax (2) uses the second table name (`books`) as key. In contrast to object-based syntax (1) which lets you optionally qualify the table name, this assumes that the specified table is located within the same schema (`public` in this case) as the base table.
-> 
-> Another assumption made is that there is only one foreign key in the second table (`books`) referencing the base table (`users`)—i.e. `author`. This is in contrast to object-based syntax (1) which carries the specific foreign key in the path syntax, potentially supporting any number of such references.
+> This syntax lets you work at a more granular level. While the above, by default, makes the same assumptions as in the first syntax, you are able to:
 >
-> An error is thrown where any of these assumptions fails.
+> 1. explicitly specify the relevant foreign key using an explicit path expression, potentially supporting any number of references from second table to base table:
+>
+> ```js
+> {
+>     columns: ['name', 'email', { rpath: [{ lpath: ['author', 'books'] }, { columns: ['title', 'content'] }] }],
+>     explicitPaths: true,
+>     values: [...]
+> }
+> ```
+>
+> 2. extend the previous to optionally qualify the second table name:
+>
+> ```js
+> {
+>     columns: ['name', 'email', { rpath: [{ lpath: ['author', ['public', 'books']] }, { columns: ['title', 'content'] }] }],
+>     explicitPaths: true,
+>     values: [...]
+> }
+> ```
 
 ### Example 4:
 
@@ -274,26 +311,8 @@ const result = await client.query(
 
 ```js
 // (b): Object-based syntax (1)
-const result = await client.database('public').table('users').insert(
-    ['name', 'email', { rpath: [{ lpath: ['author', 'books'] }, { columns: ['title', 'content'] }] } ],
-    [
-        ['John Doe', 'johndoed@example.com', [
-            ['Beauty and the Beast - Part 1', '(C) 2024 johndoed@example.com\nBeauty and the Beast...'],
-            ['Beauty and the Beast - Part 2', '(C) 2024 johndoed@example.com\nBeauty and the Beast...']
-        ]],
-        ['Alice Blue', 'aliceblue@example.com', [
-            ['The Secrets of Midnight Garden - Part 1', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...'],
-            ['The Secrets of Midnight Garden - Part 2', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...']
-        ]]
-    ],
-    { returning: '*' }
-);
-```
-
-```js
-// (c): Object-based syntax (2)
-const result = await client.database('public').table('users').insert(
-    [
+const result = await client.database('public').table('users').insert({
+    data: [
         { name: 'John Doe', email: 'johndoed@example.com', books: [
             { title: 'Beauty and the Beast - Part 1', content: '(C) 2024 johndoed@example.com\nBeauty and the Beast...' },
             { title: 'Beauty and the Beast - Part 2', content: '(C) 2024 johndoed@example.com\nBeauty and the Beast...' }
@@ -303,6 +322,24 @@ const result = await client.database('public').table('users').insert(
             { title: 'The Secrets of Midnight Garden - Part 2', content: '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...' }
         ] }
     ],
-    { returning: '*' }
-);
+    returning: '*'
+});
+```
+
+```js
+// (c): Object-based syntax (2)
+const result = await client.database('public').table('users').insert({
+    columns: ['name', 'email', { books: ['title', 'content'] } ],
+    values: [
+        ['John Doe', 'johndoed@example.com', [
+            ['Beauty and the Beast - Part 1', '(C) 2024 johndoed@example.com\nBeauty and the Beast...'],
+            ['Beauty and the Beast - Part 2', '(C) 2024 johndoed@example.com\nBeauty and the Beast...']
+        ]],
+        ['Alice Blue', 'aliceblue@example.com', [
+            ['The Secrets of Midnight Garden - Part 1', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...'],
+            ['The Secrets of Midnight Garden - Part 2', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...']
+        ]]
+    ],
+    returning: '*'
+});
 ```

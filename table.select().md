@@ -10,29 +10,19 @@ Programmatically perform a `SELECT` query.
 
 ```ts
 table.select(
-    fields?: string | Field[],
-    clauses?: SelectClauses | Callback,
-): Promise<QueryResult>;
-```
-
-```ts
-table.select(
-    arg?: {
-        fields?: string | Field[];
-    } & SelectClauses | Callback
+    spec?: SelectSpec | Callback
 ): Promise<QueryResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `fields?` | [`Field`]() | Optional list of fields to select. Defaults to all fields if omitted. |
-| `clauses?` | [`SelectClauses`](#-queryoptions) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
-| `arg?` | [`Field`]()<br>[`SelectClauses`](#-queryoptions) | Optional argument for a single-parameter call pattern. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
+| `spec?` | [`SelectSpec`](#-selectspec) | Optional select spec. Can be `Callback`—a callback function that recieves the underlying [`SelectStatement`]() instance for manipulation. |
 
-### └ *`SelectClauses`*
+### └ *`SelectSpec`*
 
 ```ts
-interface SelectClauses {
+interface SelectSpec {
+    fields?: string | Field[];
     where?: WhereClause;
     orderBy?: OrderByClause;
     limit?: LimitClause;
@@ -51,6 +41,7 @@ interface SelectClauses {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
+| `fields?` | [`Field`]() | Optional list of fields to select. Defaults to all fields if omitted. |
 | `where?` | [`WhereClause`]() | An optional [`WHERE`](SELECT#the-where-clause) clause. |
 | `orderBy?` | [`OrderByClause`]() | An optional [`ORDER BY`](SELECT#the-order-by-clause) clause. |
 | `limit?` | [`LimitClause`]() | An optional [`LIMIT`](SELECT#the-limit-clause) clause. |
@@ -78,75 +69,28 @@ type QueryResult = Array<object> | object;
 
 ## Usage
 
-### Call patterns
-
-Two-parameter call pattern:
+Select specific fields from first 4 records:
 
 ```js
-// Fields list and query limit passed distinctly
-const result = await table.select(['first_name', 'last_name', 'email'], { limit: 4 });
-```
-
-Single-parameter call pattern:
-
-```js
-// Query limit only
-const result = await table.select('first_name');
-```
-
-```js
-// Fields list only
-const result = await table.select(['first_name', 'last_name', 'email']);
-```
-
-```js
-// Fields list and query limit passed together
 const result = await table.select({
     fields: ['first_name', 'last_name', 'email'],
     limit: 4
 });
 ```
 
-Zero-parameter call pattern:
+Select all fields from all records:
 
 ```js
-// A SELECT * query
 const result = await table.select();
 ```
 
-### Find one
+> *See more ➞ [`SELECT`](SELECT)*
+
+## Find One
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
 ```js
-/**
- * SELECT *
- * WHERE automatically_figured_primary_key_name = 4
- */
-const result = await table.select(
-    { where: 4 }
-);
+const result = await table.select({ where: 4 });
 console.log(result); // single result object
 ```
-
-### Multi-dimensional query
-
-> *See also ➞ [Magic Paths](Magic-Paths)*
-
-Select a multi-dimensional record:
-
-```js
-// Structured relational query | MANY-TO-ONE
-// DESC: Tie-in structure from the users table
-const result = await table.select(
-    [ 'title', 'content', { expr: {
-        rpath: ['author', { fields: ['name', 'email'] }]
-    }, as: 'author' } ],
-    { where: { eq: [
-        { path: ['author', '~>', 'role'] },
-        { binding: ['admin'] }
-    ] } }
-);
-```
-
-> *See ➞ Magic Paths ➞ [Example 2](Magic-Paths#example-2)*

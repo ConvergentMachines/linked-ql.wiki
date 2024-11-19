@@ -10,18 +10,18 @@ Programmatically perform a `DELETE` query.
 
 ```ts
 table.delete(
-    clauses?: DeleteClauses | Callback,
+    spec: DeleteSpec | Callback,
 ): Promise<DeleteResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `clauses?` | [`DeleteClauses`](#-deleteoptions) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
+| `spec` | [`DeleteSpec`](#-deletespec) | The delete spec. Can be `Callback`—a callback function that recieves the underlying [`DeleteStatement`]() instance for manipulation. |
 
-### └ *`DeleteClauses`*
+### └ *`DeleteSpec`*
 
 ```ts
-interface DeleteClauses {
+interface DeleteSpec {
     where?: WhereClause;
     returning?: Field[];
 }
@@ -46,49 +46,38 @@ type DeleteResult = number | Array<object> | object;
 
 ## Usage
 
-### Call pattern
-
 Delete all records:
 
 ```js
-// { where: true } being a good practice
-await table.delete(
-    { where: true }
-);
+await table.delete( { where: true });
 ```
 
-### Find one
+> *See more ➞ [`DELETE`](DELETE)*
+
+## Find One
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
 ```js
-/**
- * DELETE ...
- * WHERE automatically_figured_primary_key_name = 4
- */
-await table.select(
-    { where: 4 }
-);
+await table.select({ where: 4 });
 ```
 
-### Returning records
+## Returning Records
 
 Return the just deleted records (array):
 
 ```js
-// Delete all records that match and return all
-const deletedRecords = await table.delete(
-    { where: {
-        eq: ['email', { value: 'johndoe@example.com' }]
-    }, returning: ['*'] }
-);
+const deletedRecords = await table.delete({
+    where: { eq: ['email', { value: 'johndoe@example.com' }] },
+    returning: '*'
+});
 ```
 
 Return the just deleted record (object):
 
 ```js
-// A "find-one" condition
-const deletedRecord = await table.delete(
-    { where: 4, returning: ['*'] }
-);
+const deletedRecord = await table.delete({
+    where: 4,
+    returning: '*'
+});
 ```

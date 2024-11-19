@@ -10,20 +10,20 @@ Programmatically perform an `UPDATE` query.
 
 ```ts
 table.update(
-    entry: Entry,
-    clauses?: UpdateClauses | Callback,
+    spec: UpdateSpec | Callback
 ): Promise<UpdateResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `entry` | [`Entry`](#-entry) | A key/value data object. |
-| `clauses?` | [`UpdateClauses`](#-updateoptions) | Optional additional query clauses. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
+| `spec` | [`UpdateSpec`](#-updatespec) | The update spec. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
 
-### └ *`UpdateClauses`*
+### └ *`UpdateSpec`*
 
 ```ts
-interface UpdateClauses {
+interface UpdateSpec {
+    data?: Data;
+    set?: any[][];
     where?: WhereClause;
     returning?: Field[];
 }
@@ -31,6 +31,8 @@ interface UpdateClauses {
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
+| `data?` | [`Data`]() | An optional key/value data object. |
+| `set?` | - | An optional array of key/value assignments. Required if `data` is not specified. |
 | `where?` | [`WhereClause`]() | An optional [`WHERE`](UPDATE#the-where-clause) clause. |
 | `returning?` | [`Field`]() | Optional list of fields to return from the updated records. |
 
@@ -48,57 +50,55 @@ type UpdateResult = number | Array<object> | object;
 
 ## Usage
 
-### Call pattern
-
 Update all records:
 
 ```js
-// { where: true } being a good practice
-await table.update(
-    { updated_at: new Date }, 
-    { where: true }
-);
+await table.update({
+    data: { updated_at: new Date }, 
+    where: true
+});
 ```
 
-### Find one
+> *See more ➞ [`UPDATE`](UPDATE)*
+
+## Find One
 
 Find by ID—with actual ID name automatically figured by Linked QL:
 
 ```js
-/**
- * UPDATE ...
- * WHERE automatically_figured_primary_key_name = 4
- */
-await table.select(
-    { first_name: 'John', last_name: 'Doe' },
-    { where: 4 }
-);
+await table.select({
+    data: {
+        first_name: 'John',
+        last_name: 'Doe'
+    },
+    where: 4
+});
 ```
 
-### Returning records
+## Returning Records
 
 Return the just updated records (array):
 
 ```js
-// Update all records that match and return all
-const updatedRecords = await table.update(
-    { first_name: 'John', last_name: 'Doe' },
-    { where: {
-        eq: ['email', { value: 'johndoe@example.com' }]
-    }, returning: ['*'] }
-);
+const updatedRecords = await table.update({
+    data: {
+        first_name: 'John',
+        last_name: 'Doe'
+    },
+    where: { eq: ['email', { value: 'johndoe@example.com' }] },
+    returning: '*'
+});
 ```
 
 Return the just updated record (object):
 
 ```js
-// A "find-one" condition
-const updatedRecord = await table.update(
-    { first_name: 'John', last_name: 'Doe' },
-    { where: 4, returning: ['*'] }
-);
+const updatedRecord = await table.update({
+    data: {
+        first_name: 'John',
+        last_name: 'Doe'
+    },
+    where: 4,
+    returning: '*'
+});
 ```
-
-### Multi-dimensional update
-
-*See ➞ [Magic Paths](Magic-Paths)*

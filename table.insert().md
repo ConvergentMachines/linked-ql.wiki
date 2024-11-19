@@ -10,44 +10,30 @@ Programmatically perform an `INSERT` query.
 
 ```ts
 table.insert(
-    entry: Entry,
-    modifiers?: InsertOptions | Callback,
-): Promise<InsertResult>;
-```
-
-```ts
-table.insert(
-    entries: Entry[],
-    modifiers?: InsertOptions | Callback,
-): Promise<InsertResult>;
-```
-
-```ts
-table.insert(
-    columns: Column[],
-    valueMatrix: any[][],
-    modifiers?: InsertOptions | Callback,
+    spec: InsertSpec | Callback
 ): Promise<InsertResult>;
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
-| `entry` | [`Entry`](#-entry) | A key/value data object. |
-| `entries` | [`Entry`](#-entry) | An array of data objects. |
-| `columns` | [`Column`](schema.json#columnschema) | An array of columns. |
-| `valueMatrix` | - | A two-dimensional array of values; i.e. an array of values to a row. |
-| `modifiers?` | [`InsertOptions`](#-insertoptions) | Optional additional query modifiers. Can be `Callback`—a callback function that recieves the underlying [`InsertStatement`]() instance for manipulation. |
+| `spec` | [`InsertSpec`](#-insertspec) | The Insert spec. Can be `Callback`—a callback function that recieves the underlying [`UpdateStatement`]() instance for manipulation. |
 
-### └ *`InsertOptions`*
+### └ *`InsertSpec`*
 
 ```ts
-interface InsertOptions {
+interface InsertSpec {
+    data?: Data | Data[];
+    columns?: Column[];
+    values?: any[][];
     returning?: Field[];
 }
 ```
 
 | Param    | Interfaces | Description   |
 | :------- | :--------- | :------------ |
+| `data?` | [`Data`]() | An optional key/value data object or an array of data objects. |
+| `columns?` | [`Column`]() | An optional array of columns. Required if `data` is not specified. |
+| `values?` | - | A optional two-dimensional array of values; i.e. an array of values to a row. Required if `columns` is specified. |
 | `returning?` | [`Field`]() | Optional list of fields to return from the just created records. |
 
 ### └ *`InsertResult`*
@@ -64,87 +50,69 @@ type InsertResult = number | Array<object> | object;
 
 ## Usage
 
-### Call patterns
-
-Single-entry insert:
+Insert single record:
 
 ```js
-// Single object as payload
-await table.insert(
-    { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}
-);
+await table.insert({
+    data: {
+        first_name: 'John',
+        last_name: 'Doe',
+        email: 'johndoe@example.com'
+    }
+});
 ```
 
-Multi-entry insert:
+Insert multiple records:
 
 ```js
-// Multiple objects as payload
-await table.insert([
-    { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'},
-    { first_name: 'James', last_name: 'Clerk', email: 'jamesclerk@example.com'}
-]);
+await table.insert({
+    data: [
+        { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'},
+        { first_name: 'James', last_name: 'Clerk', email: 'jamesclerk@example.com'}
+    ]
+});
 ```
 
-Columns/values insert:
+Repeat the previous using the *columns*/*values* syntax:
 
 ```js
-// Columns list and values passed distinctly
-await table.insert(
-    ['first_name', 'last_name', 'email'],
-    [
+await table.insert({
+    columns: ['first_name', 'last_name', 'email'],
+    values: [
         ['John', 'Doe', 'johndoe@example.com'],
         ['James', 'Clerk', 'jamesclerk@example.com'],
     ]
-);
+});
 ```
 
-### Returning records
+> *See more ➞ [`INSERT`](INSERT)*
 
-Return the just created record (object):
-
-```js
-// ...limited to just the "id" column
-const result = await table.insert(
-    { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'},
-    { returning: ['id'] }
-);
-```
+## Returning Records
 
 Return the just created records (array):
 
 ```js
-// ...limited to just the "id" column per record
-const result = await table.insert(
-    [
-        { first_name: 'John', last_name: 'Doe', email: 'johndoe@example.com'}
+const result = await table.insert({
+    data: [
+        {
+            first_name: 'John',
+            last_name: 'Doe',
+            email: 'johndoe@example.com'
+        }
     ],
-    { returning: ['id'] }
-);
+    returning: 'id'
+});
 ```
 
-### Multi-dimensional insert
-
-> *See also ➞ [Magic Paths](Magic-Paths)*
-
-Insert a multi-dimensional record:
+Return the just created record (object):
 
 ```js
-// Structured multi-dimensional INSERT | MANY-TO-ONE
-// DESC: for each book entry CREATED, CREATE a user with specified name and email, RETURNING entire tree
-const result = await table.insert(
-    [ 'title', 'content', { rpath: ['author', { columns: ['name', 'email'] }]} ],
-    [
-        ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', [
-            'John Doe',
-            'johndoed@example.com'
-        ]],
-        ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', [
-            'Alice Blue',
-            'aliceblue@example.com'
-        ]]
-    ],
-    { returning: ['*'] }
-);
+const result = await table.insert({
+    data: {
+        first_name: 'John',
+        last_name: 'Doe',
+        email: 'johndoe@example.com'
+    },
+    returning: 'id'
+});
 ```
-
-> *See ➞ Magic Paths ➞ [Example 7](Magic-Paths#example-7)*
