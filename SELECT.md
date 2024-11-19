@@ -41,7 +41,7 @@ const result = await client.database('public').table('users').select();
 
 ## The `WHERE` Clause
 
-The `WHERE` clause in SQL is used to specify conditions against which to filter records.
+Use the `WHERE` clause to specify conditions against which to filter records.
 
 ### Example 1:
 
@@ -174,7 +174,7 @@ const result = await client.database('public').table('users').select({
 
 ## The `ORDER BY` Clause
 
-The `ORDER BY` clause in SQL is used to sort output rows by specific criteria.
+Use the `ORDER BY` clause to sort output rows by specific criteria.
 
 ### Example 1:
 
@@ -239,7 +239,7 @@ const result = await client.database('public').table('users').select({
 
 ## The `LIMIT` Clause
 
-The SQL `LIMIT` clause lets you restrict the number of rows returned by a query.
+Use the `LIMIT` clause to limit the number of rows returned by a query.
 
 ### Example 1:
 
@@ -266,7 +266,7 @@ const result = await client.database('public').table('books').select({
 
 ## The `OFFSET` Clause
 
-The SQL `OFFSET` clause lets you skip a specified number of rows before returning rows.
+Use the `OFFSET` clause to skip a specified number of rows before returning rows.
 
 ### Example 1:
 
@@ -294,7 +294,7 @@ const result = await client.database('public').table('books').select({
 
 ## The `JOIN` Clause
 
-With the `JOIN` clause, SQL allows you to select records from one table and tie in relevamt records from related tables.
+Using the `JOIN` clause, select records from one table and tie in relevamt records from related tables.
 
 ### Example 1:
 
@@ -409,7 +409,7 @@ const result = await client.database('public').table('books').select(
 
 ## The `GROUP BY` Clause
 
-The SQL `GROUP BY` clause lets you group rows together by specific criteria for use with aggregate functions.
+Use the `GROUP BY` clause to group rows together by specific criteria for use with aggregate functions.
 
 ### Example 2:
 
@@ -450,7 +450,7 @@ const result = await client.database('public').table('books').select(
 
 ## The `HAVING` Clause
 
-The `HAVING` clause lets you filter groups based on the result of aggregate functions.
+Use the `HAVING` clause to filter groups based on the result of aggregate functions.
 
 ### Example 1:
 
@@ -496,7 +496,7 @@ const result = await client.database('public').table('books').select(
 
 ## The `WINDOW` Clause
 
-With the `WINDOW` clause, SQL allows you to define reusable window specifications for window functions, enabling consistent and concise definitions across multiple functions in a query.
+Using the `WINDOW` clause, define reusable window specifications for window functions, enabling consistent and concise definitions across multiple functions in a query.
 
 ### Example 1:
 
