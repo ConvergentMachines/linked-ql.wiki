@@ -107,13 +107,35 @@ const result = await client.database('public').table('books').insert({
 ```js
 // (c): Object-based syntax (2)
 const result = await client.database('public').table('books').insert({
-    columns: [ 'title', 'content', { author: 'email' } ],
+    columns: [ 'title', 'content', { rpath: ['author', 'email'] } ],
     values: [
         ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', ['johndoed@example.com']],
         ['The Secrets of Midnight Garden', '(C) 2024 aliceblue@example.com\nThe Secrets of Midnight Garden...', ['aliceblue@example.com']]
     ]
 });
 ```
+
+> [!TIP]
+> 
+> This syntax lets you be explicit about relationships using paths. But you can also opt in to shorthand paths:
+>
+> ```js
+> {
+>     shorthands: true,
+>     columns: ['title', 'content', { author: 'email' }],
+>     values: [...]
+> }
+> ```
+>
+> And in fact, that can take the form:
+>
+> ```js
+> {
+>     shorthands: true,
+>     columns: { title: true, content: true, author: 'email' },
+>     values: [...]
+> }
+> ```
 
 ### Example 2:
 
@@ -167,7 +189,7 @@ const result = await client.database('public').table('books').insert({
 ```js
 // (c): Object-based syntax (2)
 const result = await client.database('public').table('books').insert({
-    columns: [ 'title', 'content', { author: ['name', 'email'] } ],
+    columns: [ 'title', 'content', { rpath: ['author', { columns: ['name', 'email'] }] } ],
     values: [
         ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...', [
             'John Doe',
@@ -181,6 +203,29 @@ const result = await client.database('public').table('books').insert({
     returning: '*'
 });
 ```
+
+> [!TIP]
+> 
+> As before, this syntax lets you be explicit about relationships using paths. But you can also opt in to shorthand paths:
+>
+> ```js
+> {
+>     shorthands: true,
+>     columns: ['title', 'content', { author: ['name', 'email'] }],
+>     values: [...]
+> }
+> ```
+>
+> And in fact, that can take the form:
+>
+> ```js
+> {
+>     shorthands: true,
+>     columns: { title: true, content: true, author: { name: true, email: true } },
+>     //OR: columns: { title: true, content: true, author: ['name', 'email'] },
+>     values: [...]
+> }
+> ```
 
 ### Example 3:
 
@@ -240,7 +285,7 @@ const result = await client.database('public').table('users').insert({
 ```js
 // (c): Object-based syntax (2)
 const result = await client.database('public').table('users').insert({
-    columns: ['name', 'email', { books: ['title', 'content'] }],
+    columns: ['name', 'email', { rpath: [{ lpath: ['author', 'books'] }, { columns: ['title', 'content'] }] }],
     values: [
         ['John Doe', 'johndoed@example.com', [
             ['Beauty and the Beast', '(C) 2024 johndoed@example.com\nBeauty and the Beast...']
@@ -255,24 +300,34 @@ const result = await client.database('public').table('users').insert({
 
 > [!TIP]
 > 
-> This syntax lets you work at a more granular level. While the above, by default, makes the same assumptions as in the first syntax, you are able to:
+> As before, this syntax lets you be explicit about relationships using paths.
 >
-> 1. explicitly specify the relevant foreign key using an explicit path expression, potentially supporting any number of references from second table to base table:
->
-> ```js
-> {
->     columns: ['name', 'email', { rpath: [{ lpath: ['author', 'books'] }, { columns: ['title', 'content'] }] }],
->     explicitPaths: true,
->     values: [...]
-> }
-> ```
->
-> 2. extend the previous to optionally qualify the second table name:
+> You're even able to qualify the second table name where necessary:
 >
 > ```js
 > {
 >     columns: ['name', 'email', { rpath: [{ lpath: ['author', ['public', 'books']] }, { columns: ['title', 'content'] }] }],
->     explicitPaths: true,
+>     values: [...]
+> }
+> ```
+>
+> But where the assumptions of the first syntax also hold, you can opt in to shorthand paths:
+>
+> ```js
+> {
+>     shorthands: true,
+>     columns: ['name', 'email', { books: ['title', 'content'] }],
+>     values: [...]
+> }
+> ```
+>
+> And in fact, that can take the form:
+>
+> ```js
+> {
+>     shorthands: true,
+>     columns: { name: true, email: true, books: { title: true, content: true } },
+>     //OR: columns: { name: true, email: true, books: ['title', 'content'] },
 >     values: [...]
 > }
 > ```
@@ -339,6 +394,7 @@ const result = await client.database('public').table('users').insert({
 ```js
 // (c): Object-based syntax (2)
 const result = await client.database('public').table('users').insert({
+    shorthands: true,
     columns: ['name', 'email', { books: ['title', 'content'] } ],
     values: [
         ['John Doe', 'johndoed@example.com', [
