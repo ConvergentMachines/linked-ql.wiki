@@ -6,11 +6,11 @@ Linked DB is Linked QL's underlying persistent layer! It also functions as an ad
 
 Linked DB is automatically setup on your first relevant use of Linked QL. 
 
+This interface is obtained as:
 
 ```js
 const linkedDB = await client.linkedDB();
 ```
-
 
 ## Uninstallation
 

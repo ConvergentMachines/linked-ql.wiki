@@ -8,12 +8,6 @@ Linked QL comes to your database with a powerful database versioning system—co
 
 Here, you alter your schema and get back a reference to a "savepoint" automatically created for you:
 
-+ using the `database.savepoint()` API at any time:
-
-    ```js
-    const savepoint = await client.database('public').savepoint();
-    ```
-
 + using a `RETURNING` clause at DDL execution time:
 
     ```js
@@ -26,6 +20,12 @@ Here, you alter your schema and get back a reference to a "savepoint" automatica
         RETURNING SAVEPOINT`,
         { desc: 'Create users table' }
     );
+    ```
+
++ or using the `database.savepoint()` API at any time:
+
+    ```js
+    const savepoint = await client.database('public').savepoint();
     ```
 
 Either way, you get a piece of a magic wand tool right in your hands!

@@ -2,7 +2,7 @@
 
 -------------------
 
-💥 *Modelling structure right within the language!*
+💥 *Model structure right within the language!*
 
 While you could stitch relevant SQL functions together to structure your output data, Linked QL supports special JSON-like syntaxes that abstract the rough work.
 
