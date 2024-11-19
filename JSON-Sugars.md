@@ -2,9 +2,9 @@
 
 -------------------
 
-Linked QL supports a few JSON-like syntaxes for modelling structure right within the language.
+💥 *Modelling structure right within the language!*
 
-These syntax sugars are designed to give your queries an extra dose of clarity and beauty!
+While you could stitch relevant SQL functions together to structure your output data, Linked QL supports special JSON-like syntaxes that abstract the rough work.
 
 | Syntax | Syntax | Equivalent Function (PostgreSQL) | Equivalent Function (MySQL) |
 | :--- | :--- | :--- | :--- |
