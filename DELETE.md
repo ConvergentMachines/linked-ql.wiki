@@ -110,6 +110,6 @@ const result = await client.database('public').table('users').delete(
 );
 ```
 
-The `RETURNING` Clause
+## The `RETURNING` Clause
 
 *Examples coming soon.*
