@@ -6,6 +6,12 @@ The `DELETE` statement.
 
 > *See APIS ➞ [`client.query()`](client.query()), [`table.delete()`](table.delete())*
 
+| Section | Description |
+| :------ | :---------- |
+| [Basic Delete](#basic-delete) | Run a basic *DELETE* operation. |
+| [The `WHERE` Clause](#the-where-clause) | - |
+| [The `RETURNING` Clause](#the-returning-clause) | - |
+
 ## Basic Delete
 
 ```js
@@ -48,36 +54,6 @@ const result = await client.database('public').table('users').delete(
     { where: [
         (q) => q.eq('name', (r) => r.value('John')),
         (q) => q.eq('role', (r) => r.value('guest'))
-    ] }
-);
-```
-
-Find by simple expression:
-
-```js
-// (a): SQL syntax
-const result = await client.query(
-    `DELETE FROM public.users
-    WHERE role IS NOT NULL AND COALESCE(email, phone) IS NOT NULL)`
-);
-```
-
-```js
-// (b): Object-based syntax
-const result = await client.database('public').table('users').delete(
-    { where: [
-        { isNotNull: 'role' },
-        { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
-    ] }
-);
-```
-
-```js
-// (c): Function-based syntax
-const result = await client.database('public').table('users').delete(
-    { where: [
-        { isNotNull: 'role' },
-        { isNotNull: { fn: ['COALESCE', 'email', 'phone'] } }
     ] }
 );
 ```
@@ -133,3 +109,7 @@ const result = await client.database('public').table('users').delete(
     ] }
 );
 ```
+
+The `RETURNING` Clause
+
+*Examples coming soon.*

@@ -50,7 +50,11 @@ const result = await client.database('public').table('users').update({
 
 ## The `WHERE` Clause
 
+*Examples coming soon.*
+
 ## The `RETURNING` Clause
+
+*Examples coming soon.*
 
 ## Multi-Dimensional Updates
 
@@ -134,7 +138,7 @@ const result = await client.database('public').table('users').update({
 
 > [!NOTE]
 > 
-> This syntax uses the second table name (`books`) as key with assumption that the implied table is located within the same schema (`public`) as the base table.
+> This syntax uses the second table name (`books`) as key with the assumption that the implied table is located within the same schema (`public`) as the base table.
 > 
 > It also makes the assumption that there is only one foreign key in the second table (`books`) referencing the base table (`users`).
 >

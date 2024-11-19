@@ -49,13 +49,23 @@ const result = await client.database('public').table('users').insert({
 
 ## The `COLUMNS`/`VALUES` Clause
 
+*Examples coming soon.*
+
 ## The `SELECT` Clause
+
+*Examples coming soon.*
 
 ## The `SET` Clause
 
+*Examples coming soon.*
+
 ## The `ON CONFLICT` Clause
 
+*Examples coming soon.*
+
 ## The `RETURNING` Clause
+
+*Examples coming soon.*
 
 ## Multi-Dimensional Inserts
 
@@ -221,7 +231,7 @@ const result = await client.database('public').table('users').insert({
 
 > [!NOTE]
 > 
-> This syntax uses the second table name (`books`) as key with assumption that the implied table is located within the same schema (`public`) as the base table.
+> This syntax uses the second table name (`books`) as key with the assumption that the implied table is located within the same schema (`public`) as the base table.
 > 
 > It also makes the assumption that there is only one foreign key in the second table (`books`) referencing the base table (`users`).
 >
