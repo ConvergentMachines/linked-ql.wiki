@@ -8,7 +8,7 @@ SQL schemas already describe relationships —
 DeepRefs let you **traverse those foreign-key declarations directly**, inline, without writing a join.
 
 ```sql
-SELECT fk ~> col FROM ...
+SELECT author ~> name FROM posts
 ```
 
 If you’ve declared a relationship, you can draw arrows on it.
