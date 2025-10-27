@@ -39,6 +39,7 @@ LinkedQL automatically handles the mechanics and resolves them all from the sche
   - [3.3 Nested and Mixed Chains](#33-nested-and-mixed-chains)
   - [3.4 Default and Derived Sources](#34-default-and-derived-sources)
   - [3.5 Upserts](#35-upserts)
+      - [3.5.1 Explicit Conditionals (Conflict-Handling)](#351-explicit-conditionals-conflict-handling)
   - [3.6 Updates](#36-updates)
   - [3.7 Deletes](#37-deletes)
   - [3.8 Mutation Summary](#38-mutation-summary)
@@ -58,8 +59,8 @@ LinkedQL automatically handles the mechanics and resolves them all from the sche
 
 DeepRefs are path expressions. You use:
 
-* **DeepRef (`~>`)** — walk *forward* along a foreign-key path (from the current row *A* to the referenced row *B*).
-* **BackRef (`<~`)** — walk *backward* along the same path (from rows *B* that reference the current row *A*).
+* **DeepRef (`~>`)** to walk *forward* along a foreign-key path (from the current row *A* to the referenced row *B*).
+* **BackRef (`<~`)** to walk *backward* along the same path (from rows *B* that reference the current row *A*).
 
 Essentially, DeepRefs and BackRefs mirror each other — one walks forward, the other walks back.
 
@@ -112,11 +113,11 @@ They behave like columns — and work anywhere a column reference works.
 * `SELECT ... ORDER BY fk ~> col` (ordering)
 * `UPDATE ... SET fk ~> col = 2` (writes)
 * `INSERT INTO ... (fk ~> col) VALUES (...)` (writes) <!-- * `INSERT/UPDATE/DELETE ... RETURNING fk ~> col` (outputs) -->
-* `INSERT INTO ... ON CONFLICT ... DO UPDATE fk ~> col = 2` (conditional writes)
+* `INSERT INTO ... ON CONFLICT ... DO UPDATE SET fk ~> col = 2` (conditional writes)
 * `SELECT v.fk ~> col FROM (SELECT fk) AS v` (derived queries)
 * `FROM t1 LEFT JOIN LATERAL (SELECT t1.fk ~> col)` (lateral joins)
 
-Essentially, wherever SQL expects a column, you can just as well drop a *ref* — DeepRef.
+Essentially, wherever SQL expects a column, you can just as well drop a *ref* — a *DeepRef*.
 
 ---
 
@@ -129,7 +130,7 @@ Multi-hop chains become hierarchies of nested LEFT JOINs, preserving nullability
 
 ### 1.1 Projection Semantics
 
-Inside a projection list, DeepRefs work exactly like columns — being **first-class column references**. Each yields values from the referenced row. And being syntactic sugar for LEFT JOINs, a *ref* may return `NULL` where no *right* rows match — just as standard JOIN cardinality has it.
+Inside a projection list, DeepRefs work exactly like columns — being **first-class column references**. Each yields values from the referenced row. And being syntactic sugar for LEFT JOINs, a *ref* may return `NULL` where no *right* rows match — just as standard JOIN cardinality applies.
 
 #### 1.1.1 DeepRefs (`~>`)
 
@@ -341,7 +342,7 @@ DeepRef operators — `~>` and `<~` — bind tighter than any other SQL operator
 Thus, above, the `~>` operator resolves before the `+` operator.
 
 Essentially, DeepRefs hold together as indivisible units, just like ordinary columns. Thus,
-parentheses around them aren't always necessary; but they're perfectly valid and can be used to clarify intent.
+parentheses around them aren't necessary; but those are perfectly valid and can be used to clarify intent.
 
 Each expression is evaluated on the **dereferenced value**.
 
@@ -363,7 +364,7 @@ ORDER BY author ~> name;
 
 ### 2.2 Structural Contexts
 
-DeepRefs can terminate as composite record types in contexts where record types are used:
+DeepRefs can terminate as composite record types in contexts where record types apply:
 
 ```sql
 SELECT *
@@ -574,17 +575,18 @@ FROM orders;
 That expands conceptually to:
 
 ```sql
-WITH resolved_authors AS (
-  INSERT INTO users (name)
-  VALUES ('Ada Lovelace')
-  ON CONFLICT (name)
-  DO UPDATE SET name = EXCLUDED.name
+WITH source_orders AS (
+  SELECT id, title, customer_name, customer_email FROM orders
+),
+inserted_authors AS (
+  INSERT INTO users (name, email)
+  SELECT customer_name, customer_email FROM source_orders
   RETURNING id
 )
-INSERT INTO posts (title, author)
-SELECT 'Intro to DeepRefs', id FROM resolved_authors
-ON CONFLICT (title)
-DO UPDATE SET author = EXCLUDED.author;
+INSERT INTO posts (id, title, author)
+SELECT o.id, o.title, a.id
+FROM source_orders AS o
+JOIN inserted_authors AS a ON deterministic row alignment;
 ```
 
 Each row from the source query becomes one complete relational structure and executes deterministically within the same transaction.
@@ -628,7 +630,7 @@ ON CONFLICT (title)
 DO UPDATE SET author = EXCLUDED.author;
 ```
 
-#### Explicit Conditionals (Conflict-Handling)
+#### 3.5.1 Explicit Conditionals (Conflict-Handling)
 
 Refs remain traversable inside conflict-handling clauses.<br>
 The specified path is traversed only when the conflict condition happens.
@@ -639,8 +641,6 @@ VALUES ('Intro to DeepRefs')
 ON CONFLICT (title)
 DO UPDATE SET author ~> name = 'Ada Lovelace';
 ```
-
-*(PostgreSQL syntax shown.)*
 
 Here, if a post with the same title already exists, the `ON CONFLICT` clause updates the author’s name through the `author` reference, rather than overwriting the foreign key.
 
@@ -715,7 +715,7 @@ DELETE user (remove rows matching this relationship)
 ## 4. Foreign Key Scopes
 
 Foreign keys in LinkedQL's relational space retain their semantics across query scopes.<br>
-That means, foreign keys projected from an inner query or inherited from an outer query can be traversed seamlessly as *refs* across the query boundary.
+This means, foreign keys projected from an inner query or inherited from an outer query can be traversed seamlessly as *refs* across the query boundary.
 
 #### 4.1 Foreign Key Projected from an Inner Query
 
@@ -750,7 +750,7 @@ Here, the inner subquery inherits `p.author` from each row in the outer query.<b
 That crosses the query boundary as a foreign key and naturally supports traversal.
 
 The same semantics apply within **LATERAL** joins,
-where the derived table depends on each row of the outer query:
+where the derived table depends on the current row of an outer *FROM* item:
 
 ```sql
 SELECT p.title, sub.name AS author_name, sub.email AS author_email
@@ -777,7 +777,7 @@ The examples in this document assume a simple illustrative schema and a specific
 
 ### Default Dialect
 
-Unless otherwise noted, all examples use **PostgreSQL** syntax and semantics.<br>
+Unless otherwise noted, all examples assume the **PostgreSQL** syntax and semantics.<br>
 Equivalent behavior applies across other SQL dialects (e.g., MySQL, MariaDB) **where supported**.
 
 ### Reference Schema
