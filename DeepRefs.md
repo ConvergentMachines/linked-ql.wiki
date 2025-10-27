@@ -88,9 +88,9 @@ The `~>` arrow means:
 | Type            | Syntax                    | Direction      | Meaning                                                                                                              | Example                                 |
 | :-------------- | :------------------------ | :------------- | :------------------------------------------------------------------------------------------------------------------- | :-------------------------------------- |
 | **DeepRef**     | `fk ~> col`               | forward        | From the current row (A), follow the foreign key `fk` to the referenced row (B) and read `B.col`.                    | `post.author ~> name`                   |
-| **DeepDeepRef** | `fk ~> fk2 ~> col`        | forward depth  | Follow multiple foreign keys: `A.fk → B.fk2 → C.col`.                                                                | `comment.post ~> author ~> email`       |
+| **Multi-hop DeepRef** | `fk ~> fk2 ~> col`        | forward depth  | Follow multiple foreign key hops: `A.fk → B.fk2 → C.col`.                                                                | `comment.post ~> author ~> email`       |
 | **BackRef**     | `(fk <~ T) ~> col`        | backward       | From the current row (A), find rows in table `T` whose foreign key `fk` points to A’s primary key; read their `col`. | `(author <~ posts) ~> title`            |
-| **BackBackRef** | `(fk <~ fk2 <~ T) ~> col` | backward depth | Walk backward through two or more layers of referencing relationships.                                               | `(author <~ posts <~ comments) ~> text` |
+| **Multi-hop BackRef** | `(fk <~ fk2 <~ T) ~> col` | backward depth | Walk backward through multiple foreign key hops: relationships.                                               | `(author <~ posts <~ comments) ~> text` |
 
 **_Legend_**:
 
