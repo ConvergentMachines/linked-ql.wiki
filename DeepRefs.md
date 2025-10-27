@@ -1,4 +1,4 @@
-# DeepRefs (`@linked-db/linked-ql@next`)
+# DeepRefs
 
 _Follow relationships using simple arrow notation: `a ~> b`!_
 
@@ -13,8 +13,6 @@ SELECT author ~> name FROM posts
 
 If you’ve declared a relationship, you can draw arrows on it.
 LinkedQL automatically handles the mechanics and resolves them all from the schema catalog.
-
----
 
 ## Table of Contents
 
@@ -56,8 +54,6 @@ LinkedQL automatically handles the mechanics and resolves them all from the sche
 
 </details>
 
----
-
 ## General Syntax
 
 DeepRefs are path expressions. You use:
@@ -80,8 +76,6 @@ FROM posts AS p;
 The `~>` arrow means:
 
 > “From this post, follow the `author` foreign key to the `users` table, then take the `name` column.”
-
----
 
 ### Quick Cheatsheet
 
@@ -106,8 +100,6 @@ For BackRefs, a dot (`.`) may be used on the first outer hop:
 | :-------------------------------------- | :----------------------------------- |
 | `(author <~ posts) ~> title`            | `(author <~ posts).title`            |
 | `(author <~ comments) ~> post ~> title` | `(author <~ comments).post ~> title` |
-
----
 
 ## DeepRefs in Context
 
@@ -134,8 +126,6 @@ In addition to keeping queries short, consistent, and readable at any complexity
 
 Internally, these expand into **LEFT JOIN** expressions derived from the schema.
 Multi-hop chains become hierarchies of nested LEFT JOINs, preserving nullability and order at every step.
-
----
 
 ### 1.1 Projection Semantics
 
@@ -345,8 +335,6 @@ SELECT fk ~> col + 3        -- same as (fk ~> col) + 3
 FROM t;
 ```
 
----
-
 ### 2.1 Composability
 
 DeepRef operators — `~>` and `<~` — bind tighter than any other SQL operator (arithmetic, comparison, logical, etc.).<br>
@@ -373,8 +361,6 @@ WHERE author ~> email ILIKE '%@example.com'
 ORDER BY author ~> name;
 ```
 
----
-
 ### 2.2 Structural Contexts
 
 DeepRefs can terminate as composite record types in contexts where record types are used:
@@ -394,8 +380,6 @@ WHERE author ~> (id, name) IN (1, 'Ada');
 ```
 
 In each case, the tuple syntax applies to the dereferenced path, not to the path itself.
-
----
 
 ### 2.3 Expression Summary
 
@@ -431,8 +415,6 @@ Generally, the outer command defines what the statement does:
 
 The direction of traversal (`~>` or `<~`) determines the order of execution within the dependency graph.<br>
 The compiler builds and executes that graph automatically within one statement.
-
----
 
 ### 3.1 DeepRefs (`~>`)
 
@@ -479,8 +461,6 @@ VALUES
 
 Semantics and execution order remain the same.
 
----
-
 ### 3.2 BackRefs (`<~`)
 
 A BackRef mutation traverses in the opposite direction — from a referenced row to its dependents.
@@ -524,8 +504,6 @@ VALUES
   ('Ada Lovelace', ROW(12, 'Intro to DeepRefs'));
 ```
 
----
-
 ### 3.3 Nested and Mixed Chains
 
 As in the case of reads, refs can be multi-hop:
@@ -558,8 +536,6 @@ Execution order:
   2. CREATE user (name, email)
   3. CREATE comment (linked to post.id, user.id)
 ```
-
----
 
 ### 3.4 Default and Derived Sources
 
@@ -612,8 +588,6 @@ DO UPDATE SET author = EXCLUDED.author;
 ```
 
 Each row from the source query becomes one complete relational structure and executes deterministically within the same transaction.
-
----
 
 ### 3.5 Upserts
 
@@ -679,8 +653,6 @@ Execution order:
   2. UPDATE user (name)
 ```
 
----
-
 ### 3.6 Updates
 
 Updates execute **left-to-right**, regardless of traversal direction.<br>
@@ -716,8 +688,6 @@ SET name = 'Ada Lovelace', email = 'ada@example.com'
 WHERE id IN (SELECT author FROM updated_posts);
 ```
 
----
-
 ### 3.7 Deletes
 
 For deletes, refs have their place in the `WHERE` clause.<br>
@@ -733,8 +703,6 @@ Command:
 DELETE user (remove rows matching this relationship)
 ```
 
----
-
 ### 3.8 Mutation Summary
 
 * **Resolution (`~>`, `<~`)** — dependencies resolve first, with primary keys binding up the structure.
@@ -748,8 +716,6 @@ DELETE user (remove rows matching this relationship)
 
 Foreign keys in LinkedQL's relational space retain their semantics across query scopes.<br>
 That means, foreign keys projected from an inner query or inherited from an outer query can be traversed seamlessly as *refs* across the query boundary.
-
----
 
 #### 4.1 Foreign Key Projected from an Inner Query
 
@@ -765,8 +731,6 @@ FROM (
 
 Here, the inner query projects `post_fk` and `author_fk` as output columns.<br>
 Each crosses the query boundary as a foreign key and naturally supports traversal.
-
----
 
 #### 4.2 Foreign Key Inherited from an Outer Query
 
@@ -800,8 +764,6 @@ LEFT JOIN LATERAL (
 ```
 
 The LATERAL clause inherits `p` row by row, and traversal works naturally as before.
-
----
 
 ### 4.3 Scope Summary
 
