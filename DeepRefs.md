@@ -16,7 +16,7 @@ LinkedQL automatically handles the mechanics and resolves them all from the sche
 
 ## Table of Contents
 
-<details> open<summary>Show</summary>
+<details open><summary>Show</summary>
 
 - [General Syntax](#general-syntax)
 - [DeepRefs in Context](#deeprefs-in-context)
