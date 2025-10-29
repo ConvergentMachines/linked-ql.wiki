@@ -351,8 +351,6 @@ Concepts demonstrated:
 * Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
 * Ordering with `NULLS LAST`
 
----
-
 ### `1.3 |` LinkedQL Language Core
 
 FlashQL shares the same compiler and language layer as the rest of LinkedQL — bringing both standard SQL and LinkedQL's syntax extensions into the local runtime.
