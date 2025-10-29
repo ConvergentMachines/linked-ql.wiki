@@ -12,17 +12,34 @@ Use FlashQL to:
 * Materialize datasets for offline access.
 * Synchronize bidirectionally with arbitrary remote sources.
 
----
+## Table of Contents
 
-## 🧭 Overview
+<details><summary>Show</summary>
 
-FlashQL’s core capabilities fall into three domains:
+- [Overview](#overview)
+- [` 1 |` Language Capabilities](#-1--language-capabilities)
+    - [`1.1 |` Dialect Support](#11--dialect-support)
+    - [`1.2 |` Standard Support](#12--standard-support)
+        - [`1.2.1` DQL (Querying)](#121-dql-querying)
+        - [`1.2.2` DML (Modification)](#122-dml-modification)
+        - [`1.2.3` DDL (Definition)](#123-ddl-definition)
+        - [`1.2.4` EXPR (Expressions)](#124-expr-expressions)
+    - [`1.3 |` LinkedQL Language Core](#13--linkedql-language-core)
+- [` 2 |` Runtime Capabilities](#-2--runtime-capabilities)
+    - [`2.1 |` LinkedQL Runtime Core](#21--linkedql-runtime-core)
+    - [`2.2 |` Data Orchestration & Mirroring](#22--data-orchestration--mirroring)
+        - [`2.2.1` Query Federation](#221-query-federation)
+        - [`2.2.2` Data Materialization](#222-data-materialization)
+        - [`2.2.3` Data Sync](#223-data-sync)
+- [` 3 |` Storage Backends](#-3--storage-backends)
+- [` 4 |` Configuration & Extensibility](#-4--configuration--extensibility)
+- [Appendix A — Syntax & Compatibility](#appendix-a--syntax--compatibility)
 
-| Capability                | Description                                                                    |
-| :------------------------ | :----------------------------------------------------------------------------- |
-| **Language Capabilities** | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
-| **Runtime Capabilities**  | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
-| **Storage Options**       | In-memory by default, with optional persistent adapters                        |
+</details>
+
+## Overview
+
+FlashQL comes as a simple API, with zero setup.
 
 ```js
 import { FlashClient } from '@linked-db/linked-ql/flash';
@@ -36,6 +53,14 @@ console.log(result.rows); // [{ value: '2' }]
 await db.disconnect();
 ```
 
+Its core capabilities fall into three domains:
+
+| Capability                | Description                                                                    |
+| :------------------------ | :----------------------------------------------------------------------------- |
+| **Language Capabilities** | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
+| **Runtime Capabilities**  | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
+| **Storage Options**       | In-memory by default, with optional persistent adapters                        |
+
 ---
 
 ## ` 1 |` Language Capabilities
@@ -46,24 +71,25 @@ This section shows what the language layer can do and how it behaves across Post
 
 ### `1.1 |` Dialect Support
 
-* Supports both **PostgreSQL** and **MySQL** dialects.
-* Set globally:
+FlashQL supports both **PostgreSQL** and **MySQL** dialects.
 
-  ```js
-  const db = new FlashClient({ dialect: 'mysql' });
-  ```
+Set globally:
 
-* Optionally specify per query:
+```js
+const db = new FlashClient({ dialect: 'mysql' });
+```
 
-  ```js
-  await db.query('SELECT `name` FROM `users`', { dialect: 'mysql' });
-  ```
+Optionally specify per query:
+
+```js
+await db.query('SELECT `name` FROM `users`', { dialect: 'mysql' });
+```
 
 ### `1.2 |` Standard Support
 
 FlashQL implements every major branch of SQL — DQL, DML, DDL, and EXPR — unified under one in-memory runtime.
 
-#### DQL (Querying)
+#### `1.2.1` DQL (Querying)
 
 Everything you expect from a full SQL engine — aggregates, windows, grouping, and CTEs.
 
@@ -86,7 +112,7 @@ const { rows } = await db.query(`
 console.log('Result:', rows);
 ```
 
-#### DML (Modification)
+#### `1.2.2` DML (Modification)
 
 Supports `INSERT`, `UPDATE`, `DELETE`, and `UPSERT`.
 
@@ -109,7 +135,7 @@ const updated = await db.query(`
 console.log('Inserted:', inserted.rows, 'Updated:', updated.rows);
 ```
 
-#### DDL (Definition)
+#### `1.2.3` DDL (Definition)
 
 Define, alter, and drop structures dynamically.
 
@@ -127,7 +153,7 @@ await db.query(`ALTER TABLE users ADD COLUMN last_login TIMESTAMP;`);
 await db.query(`DROP TABLE IF EXISTS temp_users;`);
 ```
 
-#### EXPR (Expressions)
+#### `1.2.4` EXPR (Expressions)
 
 Full expression engine: subqueries, CASE/WHEN, COALESCE, JSON operations, date/time functions. (Expanding progressively)
 
@@ -434,7 +460,7 @@ FlashQL exposes a minimal configuration surface for adapting its behavior.
 
 ---
 
-## ` 5 |` Appendix — Syntax & Compatibility
+## Appendix A — Syntax & Compatibility
 
 The following summarizes FlashQL’s current feature matrix and compatibility across environments.
 
