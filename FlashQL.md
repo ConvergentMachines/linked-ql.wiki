@@ -176,6 +176,8 @@ await db.query(`
 
 For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways. (Note that this contains Postgres-specific syntax.)
 
+---
+
 ##### `1.2.5.1` Query 1:
 
 <details><summary>Show</summary>
@@ -246,6 +248,8 @@ Concepts demonstrated:
 + aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
 + analytic grouping (`CUBE`, `GROUPING()`)
 + expression logic
+
+---
 
 ##### `1.2.5.2` Query 2:
 
@@ -346,6 +350,8 @@ Concepts demonstrated:
 * `GROUPING SETS` multi-level aggregation
 * Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
 * Ordering with `NULLS LAST`
+
+---
 
 ### `1.3 |` LinkedQL Language Core
 
