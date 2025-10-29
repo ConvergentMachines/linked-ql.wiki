@@ -96,7 +96,7 @@ FROM orders
 GROUP BY GROUPING SETS ((region, product), (region), ());
 ```
 
-> Totals and subtotals rebalance in place as orders stream in. Charts update directly from the live view.
+— _Totals and subtotals rebalance in place as orders stream in. Charts update directly from the live view._
 
 ### _Collaborative Workspaces_
 
@@ -111,7 +111,7 @@ FROM documents d
 LEFT JOIN users u ON d.active_user = u.id;
 ```
 
-> When a user opens or leaves a document, the corresponding row simply mutates — the `active_editor` field changes.
+— _When a user opens or leaves a document, the corresponding row simply mutates — the `active_editor` field changes._
 
 ### _Live Feeds_
 
@@ -124,7 +124,7 @@ ORDER BY created_at DESC
 LIMIT 20;
 ```
 
-> New posts slide into the top of the view; older ones fall off. Ordering and window limits hold continuously.
+— _New posts slide into the top of the view; older ones fall off. Ordering and window limits hold continuously._
 
 ### _Leaderboards and Rankings_
 
@@ -139,7 +139,7 @@ FROM scores
 GROUP BY user_id;
 ```
 
-> Scores accumulate in place; ranks shift smoothly as updates land.
+— _Scores accumulate in place; ranks shift smoothly as updates land._
 
 ### _Mixed and Derived Sources_
 
@@ -162,7 +162,7 @@ LEFT JOIN (
 ) c ON c.post_id = p.id;
 ```
 
-> As reactions, comments, or post statuses change, their aggregates merge seamlessly into the main result — a single, continuously consistent view.
+— _As reactions, comments, or post statuses change, their aggregates merge seamlessly into the main result — a single, continuously consistent view._
 
 ---
 
@@ -172,7 +172,7 @@ Essentially, LinkedQL extends reactivity to the full semantic surface of `SELECT
 
 ## 1. Live Views in Detail
 
-`result.rows` behaves like a self-maintaining array of objects — each element reflecting a row in real time.
+`result.rows` is a self-maintaining array of objects — each element reflecting a row in real time.
 
 For a query like the below:
 
@@ -180,6 +180,8 @@ For a query like the below:
 const result = await client.query(`SELECT id, title FROM posts`, { live: true });
 console.log(result.rows);
 ```
+
+Assume this is the initial result:
 
 ```text
 [A, B, C, D] // initial result
@@ -217,7 +219,7 @@ DELETE FROM posts WHERE title = 'Hello Again';
 
 ### 1.1 Joins and Composites
 
-For queries that involve a `JOIN` or many `JOIN`s:
+For queries that involve a `JOIN` (or many `JOIN`s):
 
 ```js
 const result = await client.query(
@@ -231,7 +233,7 @@ Database-level mutations — `INSERT`, `UPDATE`, or `DELETE` — on either side 
 A right-hand or left-hand side that once matched may suddenly match no more, or the reverse may be the case.
 
 This means the result of an event like `INSERT` or `DELETE` may not always mean “add”, or “remove”, a row in the view.
-It might instead mean: *a row has transited from "no right-hand-side match" to "fully materialized"*, or the reverse.<br>
+It might instead mean: *a row has transited from "no matching right-hand-side" to "fully materialized"*, or the reverse.<br>
 This phenomenon is called a **Join Transition**.
 
 Join transitions, by default, create a "delete" + "add" effect — existing composition dissolves and a new one emerges.
