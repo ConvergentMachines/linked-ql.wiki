@@ -8,8 +8,8 @@ FlashQL can be used in place of SQLite or PGLite across local-first, offline-fir
 
 Use FlashQL to:
 
-* Run complex SQL queries in-app.
-* Query realtime data — Live Queries.
+* Run full SQL queries over arbitrary datasets — even runtime data.
+* Run *Live Queries* for analytics dashboards, collaborative applications, live feeds, etc.
 * Federate across local and remote databases.
 * Materialize datasets for offline access.
 * Synchronize bidirectionally with arbitrary remote sources.
