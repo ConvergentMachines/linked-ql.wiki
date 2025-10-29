@@ -1,4 +1,4 @@
-# 🔗 DeepRefs (_`@linked-db/linked-ql@next`_)
+# ≫ DeepRefs (_`@linked-db/linked-ql@next`_)
 
 _Follow relationships using simple arrow notation: `a ~> b`!_
 
