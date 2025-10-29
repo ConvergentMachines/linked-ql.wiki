@@ -178,9 +178,7 @@ For a quick reference to FlashQL's capabilities, here are **two master queries**
 
 ---
 
-##### `1.2.5.1` Query 1:
-
-<details><summary>Show</summary>
+<details><summary>Query 1</summary>
 
 ```js
 const { rows } = await db.query(
@@ -251,9 +249,7 @@ Concepts demonstrated:
 
 ---
 
-##### `1.2.5.2` Query 2:
-
-<details><summary>Show</summary>
+<details><summary>Query 2</summary>
 
 ```js
 const { rows } = await db.query(
