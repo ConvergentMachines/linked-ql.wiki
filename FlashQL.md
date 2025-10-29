@@ -174,16 +174,21 @@ await db.query(`
 
 #### `1.2.5` Combined
 
-For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways:
+For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways.
+
+_Note thah this contains Postgres-specific syntax._
 
 <details>
-<summary>
-  Query 1 — Multi-CTE, DML, Windows, Lateral, Inline Tables, and Advanced Grouping
-<summary>
+<summary>Query 1 — Multi-CTE, DML, Windows, Lateral, Inline Tables, and Advanced Grouping</summary>
 
 **Concepts demonstrated:**
-CTEs (`WITH`), writable CTE (`UPDATE…RETURNING`), `JOIN LATERAL`, aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`), analytic grouping (`CUBE`, `GROUPING()`), and expression logic.
-All Postgres-class syntax, 100% supported by FlashQL’s parser.
+
++ CTEs (`WITH`)
++ writable CTE (`UPDATE…RETURNING`)
++ `JOIN LATERAL`
++ aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
++ analytic grouping (`CUBE`, `GROUPING()`)
++ expression logic.
 
 ```js
 const { rows } = await db.query(
@@ -244,9 +249,7 @@ console.log('Result:', rows);
 </details>
 
 <details>
-<summary>
-Query 2 — Derived Tables, `JOIN (VALUES ())`, `ROWS FROM`, Set Operations, and Expression Playground
-<summary>
+<summary>Query 2 — Derived Tables, <code>JOIN (VALUES ())</code>, <code>ROWS FROM</code>, Set Operations, and Expression Playground</summary>
 
 **Concepts demonstrated:**
 
