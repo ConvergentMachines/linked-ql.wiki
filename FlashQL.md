@@ -70,7 +70,7 @@ Its core capabilities fall into three domains:
 
 ## ` 1 |` Language Capabilities
 
-FlashQL speaks real SQL — in native dialects, and with considerable syntax depth. It avoids the overhead of implementing the full PostgreSQL or MySQL systems — yet, without inhibiting expressive freedom. It in fact expands the scope of what's possible by incorporating LinkedQL's advanced language capabilities.
+FlashQL speaks real SQL — in native dialects, and with considerable syntax depth. It avoids the overhead of implementing the full PostgreSQL or MySQL systems without inhibiting expressive freedom. It in fact expands the scope of what's possible by incorporating LinkedQL's advanced language features.
 
 This section shows what the language layer can do and how it behaves across Postgres and MySQL modes.
 
@@ -206,7 +206,7 @@ Capabilities inherited from LinkedQL includes:
 | Capability            | Description                                     |   |
 | :-------------------- | :---------------------------------------------- |:--|
 | **Live Queries**      | LinkedQL's Live Queries capability.             | [_reference_](https://github.com/linked-db/linked-ql/wiki/RealtimeSQL) |
-| **Versioned Schemas** | LinkedQL's versioning system. |   |
+| **Database Versioning** | LinkedQL's versioning system. |   |
 
 ### `2.2 |` Data Orchestration & Mirroring
 
@@ -244,7 +244,7 @@ await local.connect();
 
 #### `2.2.1` Query Federation
 
-Join remote databases or arbitrary data sources in the same query — on demand. An internal planner decides which parts of a query runs locally or remotely, the engine executes — merging results in memory, and keeping reactivity coherent across boundaries.
+Join remote databases or arbitrary data sources in the same query — on demand. 
 
 ```
 ┌─────────────────┐                                ┌──────────────────┐
@@ -254,7 +254,7 @@ Join remote databases or arbitrary data sources in the same query — on demand.
 └─────────────────┘                                └──────────────────┘
 ```
 
-*(a) Federate your first remote dataset)*
+*(a) Federate a remote dataset (or many of such)*
 
 ```js
 await local.federate({ public: ['users', 'orders'] }, {
@@ -264,7 +264,7 @@ await local.federate({ public: ['users', 'orders'] }, {
 });
 ```
 
-*(b) Federate another with filters)*
+*(b) With filters*
 
 ```js
 await local.federate(
@@ -279,7 +279,7 @@ await local.federate(
 );
 ```
 
-*(c) Federate using custom SQL)*
+*(c) Using SQL*
 
 ```js
 await local.federate(
@@ -295,7 +295,7 @@ await local.federate(
 );
 ```
 
-*(d) Query across all federated origins)* LinkedQL automatically routes the relevant parts of your query to their respective origins and streams results back into the working dataset.
+*(d) Query across all federated origins* LinkedQL automatically routes the relevant parts of your query to their respective origins and streams results back into the working dataset.
 
 ```js
 const result = await local.query(`
@@ -331,7 +331,7 @@ Pull remote datasets locally for offline-first and edge-first workloads.
 └─────────────────┘         keep locally           └──────────────────┘
 ```
 
-*(a) Materialize specified tables immediately)*
+*(a) Materialize specified tables from a remote database (or many of such; executes immediately*
 
 ```js
 await local.materialize({ public: ['users', 'orders'] }, {
@@ -341,7 +341,7 @@ await local.materialize({ public: ['users', 'orders'] }, {
 });
 ```
 
-*(b) Materialize another with filters)*
+*(b) With filters*
 
 ```js
 await local.materialize(
@@ -356,7 +356,7 @@ await local.materialize(
 );
 ```
 
-*(c) Materialize using custom SQL)*
+*(c) Using SQL*
 
 ```js
 await local.materialize(
@@ -389,13 +389,13 @@ const result = await local.query(`
 console.log(result.rows);
 ```
 
-+ Materialization executes immediately and copies data locally.
-+ Use `{ live: true }` to keep the local copy continuously refreshed.
++ Materialization executes immediately and pulls the targeted data locally.
++ Use `{ live: true }` to make it self-updating.
 + Ideal for PWAs and edge runtimes where offline continuity matters.
 
 #### `2.2.3` Data Sync
 
-Materialize datasets and activate two-way synchronization between local and remote datasets. Offline writes are queued and replayed; conflicts are resolved. This is the mode you reach for in offline-first apps and edge nodes.
+Materialize datasets and activate two-way synchronization between local and remote datasets. Offline writes are queued and replayed; conflicts are resolved.
 
 ```
 ┌─────────────────┐                                ┌──────────────────┐
@@ -405,7 +405,7 @@ Materialize datasets and activate two-way synchronization between local and remo
 └─────────────────┘                                └──────────────────┘
 ```
 
-*(a) Initialize and activate sync)*
+*(a) Initialize and activate sync*
 
 ```js
 await local.sync(
@@ -431,7 +431,8 @@ await local.query(`
 
 + Sync combines materialization with live bidirectional updates and conflict resolution.
 + Changes queue automatically when offline and replay when connectivity returns.
-+ Current stage: alpha.
++ The mode you reach for in offline-first apps and edge nodes.
++ Current stage: **alpha**.
 
 ---
 
