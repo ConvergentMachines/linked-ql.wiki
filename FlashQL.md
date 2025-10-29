@@ -26,7 +26,6 @@ Use FlashQL to:
         - [`1.2.2` DML (Modification)](#122-dml-modification)
         - [`1.2.3` DDL (Definition)](#123-ddl-definition)
         - [`1.2.4` EXPR (Expressions)](#124-expr-expressions)
-        - [``1.2.5` Combined)](#125-combined)
     - [`1.3 |` LinkedQL Language Core](#13--linkedql-language-core)
 - [` 2 |` Runtime Capabilities](#-2--runtime-capabilities)
     - [`2.1 |` LinkedQL Runtime Core](#21--linkedql-runtime-core)
@@ -36,7 +35,8 @@ Use FlashQL to:
         - [`2.2.3` Data Sync](#223-data-sync)
 - [` 3 |` Storage Backends](#-3--storage-backends)
 - [` 4 |` Configuration & Extensibility](#-4--configuration--extensibility)
-- [Appendix A — Syntax & Compatibility](#appendix-a--syntax--compatibility)
+- [Appendix A — Quick Capability Reference](#appendix-a--quick-capability-reference)
+- [Appendix B — Syntax & Compatibility](#appendix-b--syntax--compatibility)
 
 </details>
 
@@ -171,181 +171,6 @@ await db.query(`
   FROM users
 `);
 ```
-
-#### `1.2.5` Combined
-
-For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways. (Note that this contains Postgres-specific syntax.)
-
----
-
-<details><summary>Query 1</summary>
-
-```js
-const { rows } = await db.query(
-    `WITH
-
-        -- 1️⃣  Writable CTE — mutate + return
-        updated AS (
-            UPDATE users
-            SET status = 'inactive'
-            WHERE last_login < NOW() - INTERVAL '90 days'
-            RETURNING id, name, department, last_login
-        ),
-
-        -- 2️⃣  Derived metrics using LATERAL subquery
-        metrics AS (
-            SELECT 
-            u.id,
-            u.name,
-            u.department,
-            m.avg_total,
-            m.order_rank
-            FROM updated u
-            LEFT JOIN LATERAL (
-            SELECT 
-                AVG(total) AS avg_total,
-                RANK() OVER (ORDER BY SUM(total) DESC) AS order_rank
-            FROM orders o
-            WHERE o.user_id = u.id
-            GROUP BY o.user_id
-            ) m ON TRUE
-        ),
-
-        -- 3️⃣  Aggregate by department with ROLLUP + CUBE
-        aggregates AS (
-            SELECT 
-            department,
-            COUNT(*) AS user_count,
-            ROUND(AVG(avg_total),2) AS avg_order_total,
-            GROUPING(department) AS dept_grouped
-            FROM metrics
-            GROUP BY CUBE (department)
-        )
-
-    -- 4️⃣  Combine results and compute analytics
-    SELECT 
-    a.department,
-    a.user_count,
-    a.avg_order_total,
-    SUM(a.user_count) OVER () AS total_users,
-    RANK() OVER (ORDER BY a.avg_order_total DESC NULLS LAST) AS perf_rank
-    FROM aggregates a
-    ORDER BY a.department NULLS LAST`
-);
-
-console.log('Result:', rows);
-```
-
-</details>
-
-Concepts demonstrated:
-
-+ CTEs (`WITH`)
-+ writable CTE (`UPDATE…RETURNING`)
-+ `JOIN LATERAL`
-+ aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
-+ analytic grouping (`CUBE`, `GROUPING()`)
-+ expression logic
-
----
-
-<details><summary>Query 2</summary>
-
-```js
-const { rows } = await db.query(
-    `WITH
-        --  Inline VALUES table
-        recent_logins AS (
-            SELECT *
-            FROM (VALUES
-            (1, '2025-10-01'::date),
-            (2, '2025-10-15'::date),
-            (3, '2025-10-20'::date)
-            ) AS t(user_id, last_login)
-        ),
-
-        -- 2️⃣  Combine multiple function outputs with ROWS FROM
-        generated AS (
-            SELECT *
-            FROM ROWS FROM (
-            generate_series(1, 3) AS gen_id,
-            unnest(ARRAY['A', 'B', 'C']) AS label
-            )
-        ),
-
-        -- 3️⃣  Join VALUES + ROWS FROM + base table
-        enriched AS (
-            SELECT 
-                u.id,
-                u.name,
-                r.last_login,
-                g.label,
-                COALESCE(o.total, 0) AS total_spent
-            FROM users u
-            JOIN recent_logins r ON r.user_id = u.id
-            JOIN generated g ON g.gen_id = u.id
-            LEFT JOIN (VALUES 
-                (1, 1200), 
-                (2, 500), 
-                (3, 900)
-            ) AS o(user_id, total) ON o.user_id = u.id
-        ),
-
-        -- 4️⃣  Aggregate and group with GROUPING SETS
-        grouped AS (
-            SELECT 
-                label,
-                DATE_TRUNC('month', last_login) AS login_month,
-                COUNT(*) AS active_users,
-                SUM(total_spent) AS revenue
-            FROM enriched
-            GROUP BY GROUPING SETS (
-                (label, login_month),
-                (label),
-                ()
-            )
-        )
-
-    -- 5️⃣  Combine with another set using UNION / INTERSECT / EXCEPT
-    SELECT * FROM grouped
-    UNION ALL
-    SELECT 
-        label, 
-        NULL AS login_month, 
-        0 AS active_users, 
-        0 AS revenue
-    FROM generated
-    EXCEPT
-    SELECT 
-        label, 
-        NULL, 
-        0, 
-        0
-    FROM grouped
-    INTERSECT
-    SELECT 
-        label, 
-        NULL, 
-        0, 
-        0
-    FROM grouped
-    ORDER BY label NULLS LAST`
-);
-
-console.log('Result:', rows);
-```
-
-</details>
-
-Concepts demonstrated:
-
-* Inline `VALUES` tables
-* `ROWS FROM` with multiple functions
-* Combined `JOIN`s on derived tables
-* `COALESCE` and `DATE_TRUNC` expressions
-* `GROUPING SETS` multi-level aggregation
-* Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
-* Ordering with `NULLS LAST`
 
 ### `1.3 |` LinkedQL Language Core
 
@@ -638,7 +463,178 @@ FlashQL exposes a minimal configuration surface for adapting its behavior.
 
 ---
 
-## Appendix A — Syntax & Compatibility
+## Appendix A — Quick Capability Reference
+
+For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways. (Note that this contains Postgres-specific syntax.)
+
+---
+
+<details><summary>Query 1: (click to show)</summary>
+
+```js
+const { rows } = await db.query(
+    `WITH
+
+        -- 1️⃣  Writable CTE — mutate + return
+        updated AS (
+            UPDATE users
+            SET status = 'inactive'
+            WHERE last_login < NOW() - INTERVAL '90 days'
+            RETURNING id, name, department, last_login
+        ),
+
+        -- 2️⃣  Derived metrics using LATERAL subquery
+        metrics AS (
+            SELECT 
+            u.id,
+            u.name,
+            u.department,
+            m.avg_total,
+            m.order_rank
+            FROM updated u
+            LEFT JOIN LATERAL (
+            SELECT 
+                AVG(total) AS avg_total,
+                RANK() OVER (ORDER BY SUM(total) DESC) AS order_rank
+            FROM orders o
+            WHERE o.user_id = u.id
+            GROUP BY o.user_id
+            ) m ON TRUE
+        ),
+
+        -- 3️⃣  Aggregate by department with ROLLUP + CUBE
+        aggregates AS (
+            SELECT 
+            department,
+            COUNT(*) AS user_count,
+            ROUND(AVG(avg_total),2) AS avg_order_total,
+            GROUPING(department) AS dept_grouped
+            FROM metrics
+            GROUP BY CUBE (department)
+        )
+
+    -- 4️⃣  Combine results and compute analytics
+    SELECT 
+    a.department,
+    a.user_count,
+    a.avg_order_total,
+    SUM(a.user_count) OVER () AS total_users,
+    RANK() OVER (ORDER BY a.avg_order_total DESC NULLS LAST) AS perf_rank
+    FROM aggregates a
+    ORDER BY a.department NULLS LAST`
+);
+
+console.log('Result:', rows);
+```
+
+</details>
+
++ CTEs (`WITH`)
++ writable CTE (`UPDATE…RETURNING`)
++ `JOIN LATERAL`
++ aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
++ analytic grouping (`CUBE`, `GROUPING()`)
++ expression logic
+
+---
+
+<details><summary>Query 2: (click to show)</summary>
+
+```js
+const { rows } = await db.query(
+    `WITH
+        --  Inline VALUES table
+        recent_logins AS (
+            SELECT *
+            FROM (VALUES
+            (1, '2025-10-01'::date),
+            (2, '2025-10-15'::date),
+            (3, '2025-10-20'::date)
+            ) AS t(user_id, last_login)
+        ),
+
+        -- 2️⃣  Combine multiple function outputs with ROWS FROM
+        generated AS (
+            SELECT *
+            FROM ROWS FROM (
+            generate_series(1, 3) AS gen_id,
+            unnest(ARRAY['A', 'B', 'C']) AS label
+            )
+        ),
+
+        -- 3️⃣  Join VALUES + ROWS FROM + base table
+        enriched AS (
+            SELECT 
+                u.id,
+                u.name,
+                r.last_login,
+                g.label,
+                COALESCE(o.total, 0) AS total_spent
+            FROM users u
+            JOIN recent_logins r ON r.user_id = u.id
+            JOIN generated g ON g.gen_id = u.id
+            LEFT JOIN (VALUES 
+                (1, 1200), 
+                (2, 500), 
+                (3, 900)
+            ) AS o(user_id, total) ON o.user_id = u.id
+        ),
+
+        -- 4️⃣  Aggregate and group with GROUPING SETS
+        grouped AS (
+            SELECT 
+                label,
+                DATE_TRUNC('month', last_login) AS login_month,
+                COUNT(*) AS active_users,
+                SUM(total_spent) AS revenue
+            FROM enriched
+            GROUP BY GROUPING SETS (
+                (label, login_month),
+                (label),
+                ()
+            )
+        )
+
+    -- 5️⃣  Combine with another set using UNION / INTERSECT / EXCEPT
+    SELECT * FROM grouped
+    UNION ALL
+    SELECT 
+        label, 
+        NULL AS login_month, 
+        0 AS active_users, 
+        0 AS revenue
+    FROM generated
+    EXCEPT
+    SELECT 
+        label, 
+        NULL, 
+        0, 
+        0
+    FROM grouped
+    INTERSECT
+    SELECT 
+        label, 
+        NULL, 
+        0, 
+        0
+    FROM grouped
+    ORDER BY label NULLS LAST`
+);
+
+console.log('Result:', rows);
+```
+
+</details>
+
+* Inline `VALUES` tables
+* `ROWS FROM` with multiple functions
+* Combined `JOIN`s on derived tables
+* `COALESCE` and `DATE_TRUNC` expressions
+* `GROUPING SETS` multi-level aggregation
+* Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
+* Ordering with `NULLS LAST`
+
+## Appendix B — Syntax & Compatibility
 
 The following summarizes FlashQL’s current feature matrix and compatibility across environments.
 
