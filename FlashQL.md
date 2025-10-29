@@ -2,9 +2,9 @@
 
 *A full SQL engine for the client, the edge, and the offline world.*
 
-FlashQL is LinkedQL’s embeddable database engine — a complete in-memory SQL runtime that runs anywhere JavaScript runs: Node.js, browser, worker, or edge.
+FlashQL is LinkedQL’s embeddable database engine — a complete in-memory SQL runtime that runs anywhere JavaScript does: Node.js, browser, worker, or edge.
 
-FlashQL can be used in place of SQLite or PGLite across local-first, offline-first, and hybrid usecases — this time, with standard SQL semantics combined with LinkedQL's defining capabilities, and the ability to federate and synchronize data seamlessly.
+FlashQL can replace SQLite or PGLite across local-first, offline-first, and hybrid use cases — with standard SQL semantics, LinkedQL’s extended language layer, and native support for federation and synchronization.
 
 Use FlashQL to:
 
@@ -42,7 +42,7 @@ Use FlashQL to:
 
 ## Overview
 
-Modern applications need database power without the overhead of a physical database server or the network layer. Sometimes, they want both — a hybrid model that pairs traditional databases with a local engine. FlashQL addresses just that **in less than `80KiB min|zip`**.
+Modern applications need database power without the overhead of a physical database server or a network layer. Sometimes, they want both — a hybrid model that pairs traditional databases with a local engine. FlashQL addresses just that **in less than `80KiB min|zip`**.
 
 Just spin up an instance in-app and run SQL:
 
@@ -70,7 +70,7 @@ Its core capabilities fall into three domains:
 
 ## ` 1 |` Language Capabilities
 
-FlashQL speaks real SQL and native dialects. It supports the standard query language surface (SELECTs, JOINs, aggregates), data manipulation language (INSERT/UPDATE/DELETE/UPSERT), data definition language (CREATE/ALTER/DROP), expressions (CASE, JSON operations, subqueries) .
+FlashQL speaks real SQL — in native dialects, and with considerable syntax depth. It avoids the overhead of implementing the full PostgreSQL or MySQL systems — without inhibiting expressive freedom. It in fact expands the scope of what's possible by incorporating the full language capabilities of LinkedQL itself.
 
 This section shows what the language layer can do and how it behaves across Postgres and MySQL modes.
 
@@ -92,7 +92,7 @@ await db.query('SELECT `name` FROM `users`', { dialect: 'postgres' });
 
 ### `1.2 |` Syntax Coverage
 
-FlashQL implements the most common families of the SQL syntax — DQL, DML, DDL, and ExpL — unified under one in-memory runtime.
+FlashQL supports the standard query language surface (SELECTs, JOINs, aggregates), data manipulation language (INSERT/UPDATE/DELETE/UPSERT), data definition language (CREATE/ALTER/DROP), expressions (CASE, JSON operations, subqueries).
 
 #### `1.2.1` DQL (Querying)
 
@@ -160,9 +160,16 @@ await db.query(`DROP TABLE IF EXISTS temp_users;`);
 
 #### `1.2.4` ExpL (Expressions)
 
-Full expression engine: subqueries, CASE/WHEN, COALESCE, JSON operations, date/time functions. (Expanding progressively)
+The **Expression Language (ExpL)** defines the full set of atomic components that resolve to a value within SQL. This is the **foundation of the language core**, providing comprehensive support for:
+
+* **Scalar Logic:** `CASE/WHEN`, `NULLIF`, `COALESCE`, and implicit type casting.
+* **Subqueries:** Full support for subqueries in `SELECT` lists and `WHERE` clauses.
+* **Functions:** Extensive support for standard PostgreSQL/MySQL functions, including date/time, string manipulation, and **JSON** operations.
+
+> *(Note: The LinkedQL extensions—DeepRefs and JSON Literals—are fundamentally powerful syntactic sugar built atop this ExpL core.)*
 
 ```js
+// The following demonstrates CASE logic and JSON function support:
 await db.query(`
   SELECT 
     id,
@@ -475,7 +482,7 @@ For a quick reference to FlashQL's capabilities, here are **two master queries**
 const { rows } = await db.query(
     `WITH
 
-        -- 1️⃣  Writable CTE — mutate + return
+        -- 1️⃣  Writable CTE: mutate + return
         updated AS (
             UPDATE users
             SET status = 'inactive'
