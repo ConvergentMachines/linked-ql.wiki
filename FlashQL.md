@@ -25,7 +25,7 @@ Use FlashQL to:
         - [`1.2.1` DQL (Querying)](#121-dql-querying)
         - [`1.2.2` DML (Modification)](#122-dml-modification)
         - [`1.2.3` DDL (Definition)](#123-ddl-definition)
-        - [`1.2.4` EXPR (Expressions)](#124-expr-expressions)
+        - [`1.2.4` ExpL (Expressions)](#124-expl-expressions)
     - [`1.3 |` LinkedQL Language Core](#13--linkedql-language-core)
 - [` 2 |` Runtime Capabilities](#-2--runtime-capabilities)
     - [`2.1 |` LinkedQL Runtime Core](#21--linkedql-runtime-core)
@@ -70,13 +70,13 @@ Its core capabilities fall into three domains:
 
 ## ` 1 |` Language Capabilities
 
-FlashQL speaks real SQL and native dialects. It supports the standard query language surface (SELECTs, JOINs, aggregates), data manipulation language (INSERT/UPDATE/DELETE/UPSERT), data definition language (CREATE/ALTER/DROP), and expression range (CASE, JSON operations, subqueries) — all locally, in memory.
+FlashQL speaks real SQL and native dialects. It supports the standard query language surface (SELECTs, JOINs, aggregates), data manipulation language (INSERT/UPDATE/DELETE/UPSERT), data definition language (CREATE/ALTER/DROP), expressions (CASE, JSON operations, subqueries) .
 
 This section shows what the language layer can do and how it behaves across Postgres and MySQL modes.
 
 ### `1.1 |` Dialect Support
 
-FlashQL supports both **PostgreSQL** and **MySQL** dialects.
+FlashQL supports both **PostgreSQL** and **MySQL** dialects. Where not specified, FlashQL's dialect defaults to `postgres`.
 
 Set globally:
 
@@ -87,12 +87,12 @@ const db = new FlashClient({ dialect: 'mysql' });
 Optionally specify per query:
 
 ```js
-await db.query('SELECT `name` FROM `users`', { dialect: 'mysql' });
+await db.query('SELECT `name` FROM `users`', { dialect: 'postgres' });
 ```
 
 ### `1.2 |` Syntax Coverage
 
-FlashQL implements every major branch of SQL — DQL, DML, DDL, and EXPR — unified under one in-memory runtime.
+FlashQL implements the most common families of the SQL syntax — DQL, DML, DDL, and ExpL — unified under one in-memory runtime.
 
 #### `1.2.1` DQL (Querying)
 
@@ -158,7 +158,7 @@ await db.query(`ALTER TABLE users ADD COLUMN last_login TIMESTAMP;`);
 await db.query(`DROP TABLE IF EXISTS temp_users;`);
 ```
 
-#### `1.2.4` EXPR (Expressions)
+#### `1.2.4` ExpL (Expressions)
 
 Full expression engine: subqueries, CASE/WHEN, COALESCE, JSON operations, date/time functions. (Expanding progressively)
 
@@ -643,7 +643,7 @@ The following summarizes FlashQL’s current feature matrix and compatibility ac
 | Category                | Highlights                                          |
 | :---------------------- | :-------------------------------------------------- |
 | **Dialects**            | PostgreSQL (default), MySQL                         |
-| **SQL Coverage**        | DQL, DML, DDL, EXPR, CTEs, Set Ops, JSON            |
+| **SQL Coverage**        | DQL, DML, DDL, ExpL, CTEs, Set Ops, JSON            |
 | **LinkedQL Extensions** | DeepRefs, JSON literals, UPSERTS, Versioned queries |
 | **Runtime**             | Live queries, Federation, Materialization, Sync     |
 | **Persistence**         | In-Memory, IndexedDB, Custom                        |
