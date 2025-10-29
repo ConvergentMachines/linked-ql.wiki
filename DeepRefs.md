@@ -1,4 +1,4 @@
-# DeepRefs (_`@linked-db/linked-ql@next`_)
+# 🗺️ DeepRefs (_`@linked-db/linked-ql@next`_)
 
 _Follow relationships using simple arrow notation: `a ~> b`!_
 
@@ -16,38 +16,38 @@ LinkedQL automatically handles the mechanics and resolves them all from the sche
 
 ## Table of Contents
 
-<details><summary>Show</summary>
+<details> open<summary>Show</summary>
 
 - [General Syntax](#general-syntax)
 - [DeepRefs in Context](#deeprefs-in-context)
 
-- [1. Projections](#1-projections)
-  - [1.1 Projection Semantics](#11-projection-semantics)
-    - [1.1.1 Forward Refs](#111-forward-refs)
-    - [1.1.2 Backward Refs](#112-backward-refs)
-  - [1.2 Structural Projection](#12-structural-projection)
-  - [1.3 Projection Summary](#13-projection-summary)
+- [` 1 |` Projections](#-1--projections)
+  - [`1.1 |` Projection Semantics](#11--projection-semantics)
+    - [`1.1.1` DeepRefs (`~>`)](#111-deeprefs-)
+    - [`1.1.2` BackRefs (`<~`)](#112-backrefs-)
+  - [`1.2 |` Structural Projection](#12--structural-projection)
+  - [`1.3 |` Projection Summary](#13--projection-summary)
 
-- [2. Expressions](#2-expressions)
-  - [2.1 Composability](#21-composability)
-  - [2.2 Structural Contexts](#22-structural-contexts)
-  - [2.3 Expression Summary](#23-expression-summary)
+- [` 2 |` Expressions](#-2--expressions)
+  - [`2.1 |` Composability](#21--composability)
+  - [`2.2 |` Structural Contexts](#22--structural-contexts)
+  - [`2.3 |` Expression Summary](#23--expression-summary)
 
-- [3. Mutations](#3-mutations)
-  - [3.1 DeepRefs (`~>`)](#31-deeprefs-)
-  - [3.2 BackRefs (`<~`)](#32-backrefs-)
-  - [3.3 Nested and Mixed Chains](#33-nested-and-mixed-chains)
-  - [3.4 Default and Derived Sources](#34-default-and-derived-sources)
-  - [3.5 Upserts](#35-upserts)
-      - [3.5.1 Explicit Conditionals (Conflict-Handling)](#351-explicit-conditionals-conflict-handling)
-  - [3.6 Updates](#36-updates)
-  - [3.7 Deletes](#37-deletes)
-  - [3.8 Mutation Summary](#38-mutation-summary)
+- [` 3 |` Mutations](#-3--mutations)
+  - [`3.1 |` DeepRefs (`~>`)](#31--deeprefs-)
+  - [`3.2 |` BackRefs (`<~`)](#32--backrefs-)
+  - [`3.3 |` Nested and Mixed Chains](#33--nested-and-mixed-chains)
+  - [`3.4 |` Default and Derived Sources](#34--default-and-derived-sources)
+  - [`3.5 |` Upserts](#35--upserts)
+    - [`3.5.1` Explicit Conditionals (Conflict-Handling)](#351-explicit-conditionals-conflict-handling)
+  - [`3.6 |` Updates](#36--updates)
+  - [`3.7 |` Deletes](#37--deletes)
+  - [`3.8 |` Mutation Summary](#38--mutation-summary)
 
-- [4. Foreign Key Scopes](#4-foreign-key-scopes)
-  - [4.1 Foreign Key Projected from an Inner Query](#41-foreign-key-projected-from-an-inner-query)
-  - [4.2 Foreign Key Inherited from an Outer Query](#42-foreign-key-inherited-from-an-outer-query)
-  - [4.3 Scope Summary](#43-scope-summary)
+- [` 4 |` Foreign Key Scopes](#-4--foreign-key-scopes)
+  - [`4.1 |` Foreign Key Projected from an Inner Query](#41--foreign-key-projected-from-an-inner-query)
+  - [`4.2 |` Foreign Key Inherited from an Outer Query](#42--foreign-key-inherited-from-an-outer-query)
+  - [`4.3 |` Scope Summary](#43--scope-summary)
 
 - [Appendix A — Implied Schema and Dialect](#appendix-a--implied-schema-and-dialect)
   - [Default Dialect](#default-dialect)
@@ -85,13 +85,13 @@ The `~>` arrow means:
 | **DeepRef**     | `fk ~> col`               | forward        | From the current row (A), follow the foreign key `fk` to the referenced row (B) and read `B.col`.                    | `post.author ~> name`                   |
 | **Multi-hop DeepRef** | `fk ~> fk2 ~> col`        | forward depth  | Follow multiple foreign key hops: `A.fk → B.fk2 → C.col`.                                                                | `comment.post ~> author ~> email`       |
 | **BackRef**     | `(fk <~ T) ~> col`        | backward       | From the current row (A), find rows in table `T` whose foreign key `fk` points to A’s primary key; read their `col`. | `(author <~ posts) ~> title`            |
-| **Multi-hop BackRef** | `(fk <~ fk2 <~ T) ~> col` | backward depth | Walk backward through multiple foreign key hops: relationships.                                               | `(author <~ posts <~ comments) ~> text` |
+| **Multi-hop BackRef** | `(fk <~ fk2 <~ T) ~> col` | backward depth | Walk backward through multiple foreign key hops.                                               | `(author <~ posts <~ comments) ~> text` |
 
 **_Legend_**:
 
 * **A** — the *current row* (the table you’re selecting from)
 * **B, C** — the rows reached by following arrows
-* Each `~>` or `<~` represents one foreign-key hop
+* Each `~>` or `<~` one foreign-key hop
 
 **_Variants_**:
 
@@ -121,18 +121,18 @@ Essentially, wherever SQL expects a column, you can just as well drop a *ref* �
 
 ---
 
-## 1. Projections
+## ` 1 |` Projections
 
 In addition to keeping queries short, consistent, and readable at any complexity, DeepRefs especially turn the query surface — the SELECT list — into a connected view of data.
 
 Internally, these expand into **LEFT JOIN** expressions derived from the schema.
 Multi-hop chains become hierarchies of nested LEFT JOINs, preserving nullability and order at every step.
 
-### 1.1 Projection Semantics
+### `1.1 |` Projection Semantics
 
 Inside a projection list, DeepRefs work exactly like columns — being **first-class column references**. Each yields values from the referenced row. And being syntactic sugar for LEFT JOINs, a *ref* may return `NULL` where no *right* rows match — just as standard JOIN cardinality applies.
 
-#### 1.1.1 DeepRefs (`~>`)
+#### `1.1.1` DeepRefs (`~>`)
 
 Forward *refs* model relationships that terminate on exactly one record:
 
@@ -170,7 +170,7 @@ LEFT JOIN (
 ) AS p ON c.post = p.id;
 ```
 
-#### 1.1.2 BackRefs (`<~`)
+#### `1.1.2` BackRefs (`<~`)
 
 Backward *refs* model relationships that may terminate on _multiple_ records — rows in other tables that reference the current one through a foreign key:
 
@@ -237,7 +237,7 @@ LEFT JOIN (
 
 For chained backward refs, those also just follow the semantics of what they translate to — a hierarchy of LEFT JOINs, preserving both nullability and join order across depth.
 
-### 1.2 Structural Projection
+### `1.2 |` Structural Projection
 
 DeepRefs can project structures instead of scalars — returning object-shaped results from the referenced rows.
 
@@ -312,7 +312,7 @@ LEFT JOIN (
     ON p.author = u.id;
 ```
 
-### 1.3 Projection Summary
+### `1.3 |` Projection Summary
 
 In the SELECT surface, DeepRefs can project:
 
@@ -327,7 +327,7 @@ Also, each follows the same join semantics:
 
 ---
 
-## 2. Expressions
+## ` 2 |` Expressions
 
 Because DeepRefs are **first-class column references**, they can participate in any expression exactly as ordinary columns do:
 
@@ -336,7 +336,7 @@ SELECT fk ~> col + 3        -- same as (fk ~> col) + 3
 FROM t;
 ```
 
-### 2.1 Composability
+### `2.1 |` Composability
 
 DeepRef operators — `~>` and `<~` — bind tighter than any other SQL operator (arithmetic, comparison, logical, etc.).<br>
 Thus, above, the `~>` operator resolves before the `+` operator.
@@ -362,7 +362,7 @@ WHERE author ~> email ILIKE '%@example.com'
 ORDER BY author ~> name;
 ```
 
-### 2.2 Structural Contexts
+### `2.2 |` Structural Contexts
 
 DeepRefs can terminate as composite record types in contexts where record types apply:
 
@@ -382,7 +382,7 @@ WHERE author ~> (id, name) IN (1, 'Ada');
 
 In each case, the tuple syntax applies to the dereferenced path, not to the path itself.
 
-### 2.3 Expression Summary
+### `2.3 |` Expression Summary
 
 DeepRefs behave as atomic references in expressions:
 
@@ -392,7 +392,7 @@ DeepRefs behave as atomic references in expressions:
 
 ---
 
-## 3. Mutations
+## ` 3 |` Mutations
 
 *Declaratively write through relationships*
 
@@ -417,7 +417,7 @@ Generally, the outer command defines what the statement does:
 The direction of traversal (`~>` or `<~`) determines the order of execution within the dependency graph.<br>
 The compiler builds and executes that graph automatically within one statement.
 
-### 3.1 DeepRefs (`~>`)
+### `3.1 |` DeepRefs (`~>`)
 
 A DeepRef mutation implies a write through a foreign key — from the referencing row to the referenced one.
 
@@ -462,7 +462,7 @@ VALUES
 
 Semantics and execution order remain the same.
 
-### 3.2 BackRefs (`<~`)
+### `3.2 |` BackRefs (`<~`)
 
 A BackRef mutation traverses in the opposite direction — from a referenced row to its dependents.
 
@@ -505,7 +505,7 @@ VALUES
   ('Ada Lovelace', ROW(12, 'Intro to DeepRefs'));
 ```
 
-### 3.3 Nested and Mixed Chains
+### `3.3 |` Nested and Mixed Chains
 
 As in the case of reads, refs can be multi-hop:
 
@@ -538,7 +538,7 @@ Execution order:
   3. CREATE comment (linked to post.id, user.id)
 ```
 
-### 3.4 Default and Derived Sources
+### `3.4 |` Default and Derived Sources
 
 Default and derived sources integrate seamlessly with DeepRefs.<br>
 Both preserve dependency ordering and transactional behavior.
@@ -591,7 +591,7 @@ JOIN inserted_authors AS a ON deterministic row alignment;
 
 Each row from the source query becomes one complete relational structure and executes deterministically within the same transaction.
 
-### 3.5 Upserts
+### `3.5 |` Upserts
 
 Upserts are like inserts, except that existing rows matching key constraints are updated in place.<br>
 This defines an **idempotent** operation: executing the same statement repeatedly always converges the database to the same final state.
@@ -630,7 +630,7 @@ ON CONFLICT (title)
 DO UPDATE SET author = EXCLUDED.author;
 ```
 
-#### 3.5.1 Explicit Conditionals (Conflict-Handling)
+#### `3.5.1` Explicit Conditionals (Conflict-Handling)
 
 Refs remain traversable inside conflict-handling clauses.<br>
 The specified path is traversed only when the conflict condition happens.
@@ -653,7 +653,7 @@ Execution order:
   2. UPDATE user (name)
 ```
 
-### 3.6 Updates
+### `3.6 |` Updates
 
 Updates execute **left-to-right**, regardless of traversal direction.<br>
 These also execute in a single transaction and maintain referential coherence across the chain.
@@ -688,7 +688,7 @@ SET name = 'Ada Lovelace', email = 'ada@example.com'
 WHERE id IN (SELECT author FROM updated_posts);
 ```
 
-### 3.7 Deletes
+### `3.7 |` Deletes
 
 For deletes, refs have their place in the `WHERE` clause.<br>
 Each ref simply expands to a relational join that filters the target rows before deletion.
@@ -703,7 +703,7 @@ Command:
 DELETE user (remove rows matching this relationship)
 ```
 
-### 3.8 Mutation Summary
+### `3.8 |` Mutation Summary
 
 * **Resolution (`~>`, `<~`)** — dependencies resolve first, with primary keys binding up the structure.
 * **Atomicity** — every structural mutation, regardless of complexity, compiles into **one SQL statement**.
@@ -712,12 +712,12 @@ DELETE user (remove rows matching this relationship)
 
 ---
 
-## 4. Foreign Key Scopes
+## ` 4 |` Foreign Key Scopes
 
 Foreign keys in LinkedQL's relational space retain their semantics across query scopes.<br>
 This means, foreign keys projected from an inner query or inherited from an outer query can be traversed seamlessly as *refs* across the query boundary.
 
-#### 4.1 Foreign Key Projected from an Inner Query
+#### `4.1 |` Foreign Key Projected from an Inner Query
 
 A foreign key projected from a derived query remains traversable in the outer scope:
 
@@ -732,7 +732,7 @@ FROM (
 Here, the inner query projects `post_fk` and `author_fk` as output columns.<br>
 Each crosses the query boundary as a foreign key and naturally supports traversal.
 
-#### 4.2 Foreign Key Inherited from an Outer Query
+#### `4.2 |` Foreign Key Inherited from an Outer Query
 
 A foreign key from an outer query can be referenced within an inner scope,
 allowing DeepRefs to resolve normally inside the subquery.
@@ -765,7 +765,7 @@ LEFT JOIN LATERAL (
 
 The LATERAL clause inherits `p` row by row, and traversal works naturally as before.
 
-### 4.3 Scope Summary
+### `4.3 |` Scope Summary
 
 Essentially, any foreign key in scope — whether inherited or projected — retains its relational meaning and can be traversed as a DeepRef.
 
