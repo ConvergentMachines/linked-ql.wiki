@@ -3,7 +3,7 @@
 **A full SQL engine for the client, the edge, and the offline world.**
 
 FlashQL is LinkedQL’s embeddable database engine — a complete in-memory SQL runtime that runs anywhere JavaScript runs: Node.js, browser, worker, or edge.
-It replaces **SQLite** or **PGLite** in local-first, offline-first, and hybrid setups — but with full SQL semantics combined with LinkedQL's defining capabilities, and the ability to federate and synchronize data seamlessly.
+It replaces **SQLite** or **PGLite** in local-first, offline-first, and hybrid setups — but with standard SQL semantics combined with LinkedQL's defining capabilities, and the ability to federate and synchronize data seamlessly.
 
 Use FlashQL to:
 
@@ -91,7 +91,7 @@ FlashQL implements every major branch of SQL — DQL, DML, DDL, and EXPR — uni
 
 #### `1.2.1` DQL (Querying)
 
-Everything you expect from a full SQL engine — aggregates, windows, grouping, and CTEs.
+The `SELECT` statement with considerable syntax depth — aggregates, windows, grouping, and CTEs.
 
 ```js
 const { rows } = await db.query(`
@@ -114,7 +114,7 @@ console.log('Result:', rows);
 
 #### `1.2.2` DML (Modification)
 
-Supports `INSERT`, `UPDATE`, `DELETE`, and `UPSERT`.
+The `INSERT`, `UPDATE`, `DELETE`, and `UPSERT` statements, and CTEs.
 
 ```js
 // Insert new record and return generated ID
@@ -137,7 +137,7 @@ console.log('Inserted:', inserted.rows, 'Updated:', updated.rows);
 
 #### `1.2.3` DDL (Definition)
 
-Define, alter, and drop structures dynamically.
+The `CREATE`, `ALTER`, `DROP` statements.
 
 ```js
 await db.query(`
