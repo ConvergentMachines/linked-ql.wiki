@@ -174,13 +174,9 @@ await db.query(`
 
 #### `1.2.5` Combined
 
-For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways.
+For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways. (Note that this contains Postgres-specific syntax.)
 
-_Note that this contains Postgres-specific syntax._
-
-##### Query 1
-
-Concepts demonstrated:
+##### `1.2.5.1` Query 1 — Multi-CTE, DML, Windows, Lateral, Inline Tables, and Advanced Grouping
 
 + CTEs (`WITH`)
 + writable CTE (`UPDATE…RETURNING`)
@@ -189,7 +185,7 @@ Concepts demonstrated:
 + analytic grouping (`CUBE`, `GROUPING()`)
 + expression logic.
 
-<details><summary>Show</summary>
+<details><summary>Show query</summary>
 
 ```js
 const { rows } = await db.query(
@@ -249,9 +245,7 @@ console.log('Result:', rows);
 
 </details>
 
-##### Query 2
-
-Concepts demonstrated:
+##### `1.2.5.2` Query 2 — Derived Tables, `JOIN (VALUES ())`, `ROWS FROM`, Set Operations, and Expression Playground
 
 * Inline `VALUES` tables
 * `ROWS FROM` with multiple functions
@@ -261,7 +255,7 @@ Concepts demonstrated:
 * Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
 * Ordering with `NULLS LAST`
 
-<details><summary>Show</summary>
+<details><summary>Show query</summary>
 
 ```js
 const { rows } = await db.query(
