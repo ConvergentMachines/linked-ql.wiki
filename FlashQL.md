@@ -176,7 +176,7 @@ await db.query(`
 
 For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways. (Note that this contains Postgres-specific syntax.)
 
-##### `1.2.5.1` Query 1 — Multi-CTE, DML, Windows, Lateral, Inline Tables, and Advanced Grouping
+##### `1.2.5.1` Query 1:
 
 + CTEs (`WITH`)
 + writable CTE (`UPDATE…RETURNING`)
@@ -245,7 +245,7 @@ console.log('Result:', rows);
 
 </details>
 
-##### `1.2.5.2` Query 2 — Derived Tables, `JOIN (VALUES ())`, `ROWS FROM`, Set Operations, and Expression Playground
+##### `1.2.5.2` Query 2:
 
 * Inline `VALUES` tables
 * `ROWS FROM` with multiple functions
