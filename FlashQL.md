@@ -529,6 +529,8 @@ console.log('Result:', rows);
 
 </details>
 
+Capabilities demonstrated:
+
 + CTEs (`WITH`)
 + writable CTE (`UPDATE…RETURNING`)
 + `JOIN LATERAL`
@@ -623,6 +625,8 @@ console.log('Result:', rows);
 ```
 
 </details>
+
+Capabilities demonstrated:
 
 * Inline `VALUES` tables
 * `ROWS FROM` with multiple functions
