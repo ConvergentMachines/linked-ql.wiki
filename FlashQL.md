@@ -178,14 +178,7 @@ For a quick reference to FlashQL's capabilities, here are **two master queries**
 
 ##### `1.2.5.1` Query 1:
 
-+ CTEs (`WITH`)
-+ writable CTE (`UPDATE…RETURNING`)
-+ `JOIN LATERAL`
-+ aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
-+ analytic grouping (`CUBE`, `GROUPING()`)
-+ expression logic.
-
-<details><summary>Show query</summary>
+<details><summary>Show</summary>
 
 ```js
 const { rows } = await db.query(
@@ -245,17 +238,18 @@ console.log('Result:', rows);
 
 </details>
 
+Concepts demonstrated:
+
++ CTEs (`WITH`)
++ writable CTE (`UPDATE…RETURNING`)
++ `JOIN LATERAL`
++ aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
++ analytic grouping (`CUBE`, `GROUPING()`)
++ expression logic
+
 ##### `1.2.5.2` Query 2:
 
-* Inline `VALUES` tables
-* `ROWS FROM` with multiple functions
-* Combined `JOIN`s on derived tables
-* `COALESCE` and `DATE_TRUNC` expressions
-* `GROUPING SETS` multi-level aggregation
-* Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
-* Ordering with `NULLS LAST`
-
-<details><summary>Show query</summary>
+<details><summary>Show</summary>
 
 ```js
 const { rows } = await db.query(
@@ -342,6 +336,16 @@ console.log('Result:', rows);
 ```
 
 </details>
+
+Concepts demonstrated:
+
+* Inline `VALUES` tables
+* `ROWS FROM` with multiple functions
+* Combined `JOIN`s on derived tables
+* `COALESCE` and `DATE_TRUNC` expressions
+* `GROUPING SETS` multi-level aggregation
+* Chained set operations (`UNION ALL … EXCEPT … INTERSECT`)
+* Ordering with `NULLS LAST`
 
 ### `1.3 |` LinkedQL Language Core
 
