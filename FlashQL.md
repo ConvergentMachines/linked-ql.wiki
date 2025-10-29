@@ -93,23 +93,60 @@ FlashQL implements every major branch of SQL — DQL, DML, DDL, and EXPR — uni
 
 #### `1.2.1` DQL (Querying)
 
-The `SELECT` statement with considerable syntax depth — aggregates, windows, grouping, and CTEs.
+The `SELECT` statement with considerable syntax depth — aggregates, windows, grouping, etc., and CTEs.
 
 ```js
-const { rows } = await db.query(`
-  WITH recent AS (
-    SELECT * FROM users WHERE last_login > NOW() - INTERVAL '30 days'
-  )
-  SELECT 
-    u.id,
-    u.name,
-    COUNT(o.id) AS order_count,
-    RANK() OVER (ORDER BY COUNT(o.id) DESC) AS rank
-  FROM recent u
-  LEFT JOIN orders o ON u.id = o.user_id
-  GROUP BY u.id, u.name
-  ORDER BY rank
-`);
+const { rows } = await db.query(
+    `WITH
+
+        -- 1️⃣  Writable CTE — mutate + return
+        updated AS (
+            UPDATE users
+            SET status = 'inactive'
+            WHERE last_login < NOW() - INTERVAL '90 days'
+            RETURNING id, name, department, last_login
+        ),
+
+        -- 2️⃣  Derived metrics using LATERAL subquery
+        metrics AS (
+            SELECT 
+            u.id,
+            u.name,
+            u.department,
+            m.avg_total,
+            m.order_rank
+            FROM updated u
+            LEFT JOIN LATERAL (
+            SELECT 
+                AVG(total) AS avg_total,
+                RANK() OVER (ORDER BY SUM(total) DESC) AS order_rank
+            FROM orders o
+            WHERE o.user_id = u.id
+            GROUP BY o.user_id
+            ) m ON TRUE
+        ),
+
+        -- 3️⃣  Aggregate by department with ROLLUP + CUBE
+        aggregates AS (
+            SELECT 
+            department,
+            COUNT(*) AS user_count,
+            ROUND(AVG(avg_total),2) AS avg_order_total,
+            GROUPING(department) AS dept_grouped
+            FROM metrics
+            GROUP BY CUBE (department)
+        )
+
+    -- 4️⃣  Combine results and compute analytics
+    SELECT 
+    a.department,
+    a.user_count,
+    a.avg_order_total,
+    SUM(a.user_count) OVER () AS total_users,
+    RANK() OVER (ORDER BY a.avg_order_total DESC NULLS LAST) AS perf_rank
+    FROM aggregates a
+    ORDER BY a.department NULLS LAST`
+);
 
 console.log('Result:', rows);
 ```
