@@ -4,7 +4,7 @@
 
 FlashQL is LinkedQL’s embeddable database engine — a complete in-memory SQL runtime that runs anywhere JavaScript does: Node.js, browser, worker, or edge.
 
-FlashQL can replace SQLite or PGLite across local-first, offline-first, and hybrid use cases — with standard SQL semantics, LinkedQL’s extended language layer, and native support for federation and synchronization.
+FlashQL can replace SQLite or PGLite across local-first, offline-first, and hybrid use cases — offering standard SQL semantics combined with LinkedQL’s extended language capabilities, and native support for federation and synchronization.
 
 Use FlashQL to:
 
