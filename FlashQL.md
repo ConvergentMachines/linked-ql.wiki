@@ -42,7 +42,7 @@ Use FlashQL to:
 
 ## Overview
 
-Modern applications need database power without the database distance or network layer. Sometimes, they want both — a hybrid model involving both traditional databases and a local solution. FlashQL addresses just that **in less than `80KiB min|zip`**.
+Modern applications need database power without the overhead of a physical database server or the network layer. Sometimes, they want both — a hybrid model that pairs traditional databases with a local engine. FlashQL addresses just that **in less than `80KiB min|zip`**.
 
 Just spin up an instance in-app and run SQL:
 
