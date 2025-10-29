@@ -1,4 +1,4 @@
-# 🔗 Realtime SQL (_`@linked-db/linked-ql@next`_)
+# ≋ Realtime SQL (_`@linked-db/linked-ql@next`_)
 
 *Turn on reactivity over arbitrary SQL.*
 
