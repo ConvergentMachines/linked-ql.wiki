@@ -1,4 +1,4 @@
-# Realtime SQL (_`@linked-db/linked-ql@next`_)
+# 🔗 Realtime SQL (_`@linked-db/linked-ql@next`_)
 
 *Turn on reactivity over arbitrary SQL.*
 
@@ -6,36 +6,31 @@
 const result = await client.query(`SELECT * FROM posts`, { live: true });
 ```
 
----
-
 ## Table of Contents
 
-<details><summary>Show</summary>
+<details open><summary>Show</summary>
 
 * [General Idea](#general-idea)
 * [Realworld Overview](#realworld-overview)
-* [1. Live Views in Detail](#1-live-views-in-detail)
-  * [1.1 Joins and Composites](#11-joins-and-composites)
-  * [1.2 Frames and Ordinality](#12-frames-and-ordinality)
-  * [1.3 Precision and Granularity](#13-precision-and-granularity)
-  * [1.4 Observability and Atomicity](#14-observability-and-atomicity)
-  * [1.5 Live Bindings](#15-live-bindings)
-* [2. Event Callbacks](#2-event-callbacks)
-* [3. Query Inheritance](#3-query-inheritance)
-  * [3.1 Scaling Behavior](#31-scaling-behavior)
+* [` 1 |` Live Views in Detail](#-1--live-views-in-detail)
+  * [`1.1 |` Joins and Composites](#11--joins-and-composites)
+  * [`1.2 |` Frames and Ordinality](#12--frames-and-ordinality)
+  * [`1.3 |` Precision and Granularity](#13--precision-and-granularity)
+  * [`1.4 |` Observability and Atomicity](#14--observability-and-atomicity)
+  * [`1.5 |` Live Bindings](#15--live-bindings)
+* [` 2 |` Event Callbacks](#-2--event-callbacks)
+* [` 3 |` Query Inheritance](#-3--query-inheritance)
+  * [`3.1 |` Scaling Behavior](#31--scaling-behavior)
 * [Appendix A — Implied Schema and Dialect](#appendix-a--implied-schema-and-dialect)
 
 </details>
-
----
 
 ## General Idea
 
 Live queries are a first-class concept in LinkedQL.
 They happen over the same `client.query()` API.
 
-The `.query()` method does what you expect — it returns a result set for a `SELECT` query.
-But it also works in **live mode**:
+The `.query()` method does what you expect. But for a `SELECT` query, it also works in **live mode**:
 
 ```js
 const result = await client.query(`SELECT * FROM posts`, { live: true });
@@ -80,11 +75,13 @@ An important design goal for LinkedQL is to make reactivity over SQL *a real-wor
 LinkedQL’s realtime engine isn’t constrained by query complexity.<br>
 If it’s a valid `SELECT`, you can have it live — whether for analytics dashboards, collaborative applications, or live feeds.
 
-Below are typical scenarios and a summary, each, of their *live view* behaviour.
+Below are typical scenarios, with a summary, each, of their *live view* behaviour.
 
 ### _Analytics Dashboards_
 
 A live metric board where aggregates and rollups update incrementally as source data changes.
+
+— _Totals and subtotals rebalance in place as orders stream in. Charts update directly from the live view._
 
 ```sql
 SELECT
@@ -96,11 +93,11 @@ FROM orders
 GROUP BY GROUPING SETS ((region, product), (region), ());
 ```
 
-— _Totals and subtotals rebalance in place as orders stream in. Charts update directly from the live view._
-
 ### _Collaborative Workspaces_
 
 A shared document list showing current editors — a typical join over volatile relationships.
+
+— _When a user opens or leaves a document, the corresponding row simply mutates — the `active_editor` field changes._
 
 ```sql
 SELECT
@@ -111,11 +108,11 @@ FROM documents d
 LEFT JOIN users u ON d.active_user = u.id;
 ```
 
-— _When a user opens or leaves a document, the corresponding row simply mutates — the `active_editor` field changes._
-
 ### _Live Feeds_
 
 A user-facing content feed ordered by recency and limited in size.
+
+— _New posts slide into the top of the view; older ones fall off. Ordering and window limits hold continuously._
 
 ```sql
 SELECT *
@@ -124,11 +121,11 @@ ORDER BY created_at DESC
 LIMIT 20;
 ```
 
-— _New posts slide into the top of the view; older ones fall off. Ordering and window limits hold continuously._
-
 ### _Leaderboards and Rankings_
 
 Window functions express live ordering logic for competitive or analytic views.
+
+— _Scores accumulate in place; ranks shift smoothly as updates land._
 
 ```sql
 SELECT
@@ -139,11 +136,11 @@ FROM scores
 GROUP BY user_id;
 ```
 
-— _Scores accumulate in place; ranks shift smoothly as updates land._
-
 ### _Mixed and Derived Sources_
 
 Queries that combine subqueries, derived tables, and inline relations behave the same way.
+
+— _As reactions, comments, or post statuses change, their aggregates merge seamlessly into the main result — a single, continuously consistent view._
 
 ```sql
 SELECT
@@ -162,17 +159,13 @@ LEFT JOIN (
 ) c ON c.post_id = p.id;
 ```
 
-— _As reactions, comments, or post statuses change, their aggregates merge seamlessly into the main result — a single, continuously consistent view._
-
----
-
 Essentially, LinkedQL extends reactivity to the full semantic surface of `SELECT` — from the simplest filter to multi-layer analytical compositions.
 
 ---
 
-## 1. Live Views in Detail
+## ` 1 |` Live Views in Detail
 
-`result.rows` is a self-maintaining array of objects — each element reflecting a row in real time.
+`result.rows` is a self-updating array of objects — each element reflecting a row in real time.
 
 For a query like the below:
 
@@ -181,7 +174,7 @@ const result = await client.query(`SELECT id, title FROM posts`, { live: true })
 console.log(result.rows);
 ```
 
-Assume this is the initial result:
+The initial result could be:
 
 ```text
 [A, B, C, D] // initial result
@@ -217,7 +210,9 @@ DELETE FROM posts WHERE title = 'Hello Again';
 [A, B, D, E] // C deleted
 ```
 
-### 1.1 Joins and Composites
+Essentially, a *live* view.
+
+### `1.1 |` Joins and Composites
 
 For queries that involve a `JOIN` (or many `JOIN`s):
 
@@ -233,13 +228,13 @@ Database-level mutations — `INSERT`, `UPDATE`, or `DELETE` — on either side 
 A right-hand or left-hand side that once matched may suddenly match no more, or the reverse may be the case.
 
 This means the result of an event like `INSERT` or `DELETE` may not always mean “add”, or “remove”, a row in the view.
-It might instead mean: *a row has transited from "no matching right-hand-side" to "fully materialized"*, or the reverse.<br>
-This phenomenon is called a **Join Transition**.
+It might instead mean: *a row has transited from "no matching right-hand side" to "fully materialized"*, or the reverse.<br>
+This is **Join Transition**.
 
-Join transitions, by default, create a "delete" + "add" effect — existing composition dissolves and a new one emerges.
-But LinkedQL helps to detect and properly communicate these transitions: as **in-place updates**, preserving continuity and identity.
+Join transitions would normally be observed as a "delete" + "add" effect — existing composition dissolves and a new one emerges.
+But LinkedQL is designed to detect these phenomena and properly communicate them as **in-place updates**, preserving continuity and identity.
 
-Observers see an in-place update, not a teardown+recreate flicker:
+Observers see an in-place update, not a *teardown + recreate* sequence:
 
 #### Example 1 — `INSERT` causes a join to materialize
 
@@ -288,7 +283,7 @@ DELETE FROM users WHERE id = 42;
 Essentially, LinkedQL interprets database mutations through the lens of query semantics —
 thus, join compositions remain continuous relationships over time.
 
-### 1.2 Frames and Ordinality
+### `1.2 |` Frames and Ordinality
 
 Queries that have ordering, limits, or offsets applied are materialized with the semantics of each modifier automatically maintained in the view.
 
@@ -302,7 +297,7 @@ const top5 = (await client.query(
 )).rows;
 ```
 
-This view will continuously represent “the newest 5 posts” across `INSERT` and `DELETE` operations.
+This view will _always_ represent “the newest 5 posts” across `INSERT` and `DELETE` operations.
 
 Initially:
 
@@ -324,7 +319,7 @@ Then on "_`UPDATE` a post’s `created_at`_":
 
 Essentially, ordering and slicing remain stable relationships — they evolve as data changes, without recomputation.
 
-### 1.3 Precision and Granularity
+### `1.3 |` Precision and Granularity
 
 Live updates apply the smallest possible change needed to keep the view correct. This reflects a key design goal in LinkedQL: precision and granularity.
 
@@ -362,11 +357,11 @@ After:  [A, C, B, D, E]
 
 Precision and granularity help keep costs low across consumers bound to the view. When rendering on the UI, for example:
 
-* The UI doesn't flicker.
+* The UI maintains state, avoids unnecessary rerenders, and never flickers.
 * Components keyed by row identity keep their state.
 * You don’t lose scroll position.
 
-### 1.4 Observability and Atomicity
+### `1.4 |` Observability and Atomicity
 
 Live views are not just auto-updating — they are also **observable**.
 
@@ -388,7 +383,7 @@ Observer.observe(result.rows, Observer.subtree(), (mutations) => {
 });
 ```
 
-Observer guarantees that events are delivered with the atomicity of the underlying database mutations. In other words, all mutations that happen inside a single database transaction arrive together as one callback turn.
+Observer guarantees that events are delivered with the atomicity of the underlying database transactions. In other words, all mutations that happen inside a single database transaction arrive together in one callback turn.
 
 For example:
 
@@ -416,7 +411,7 @@ Observer.observe(result.rows, Observer.subtree(), (mutations) => {
 
 Essentially, you never see half a transaction.
 
-### 1.5 Live Bindings
+### `1.5 |` Live Bindings
 
 LinkedQL’s live views are ordinary JavaScript objects and arrays. They simply happen to mutate over time as the database changes.
 
@@ -457,7 +452,7 @@ Essentially, with the Observer protocol as the shared vocabulary of change, cont
 
 ---
 
-## 2. Event Callbacks
+## ` 2 |` Event Callbacks
 
 In LinkedQL, live views (`result.rows`) are the high-level interface.
 Underneath it is a lower-level event stream.
@@ -553,7 +548,7 @@ Compared to the default live view concept, custom event handling sits closer to 
 
 ---
 
-## 3. Query Inheritance
+## ` 3 |` Query Inheritance
 
 Live queries are efficient because LinkedQL does not treat each subscription as an isolated process.
 Instead, LinkedQL groups overlapping queries into a shared structure called a **query inheritance tree**.
@@ -580,7 +575,7 @@ The benefit is twofold:
 1. **Work is shared.** A row change from the database is processed once, then fanned out to all relevant derived views.
 2. **State stays consistent.** Every subscriber downstream sees the same truth, because they inherit from the same canonical source.
 
-### 3.1 Scaling Behavior
+### `3.1 |` Scaling Behavior
 
 Traditional realtime systems (GraphQL subscriptions, ad-hoc changefeeds, client-side replicas) recompute each subscription independently.
 Cost scales with the number of listeners.
