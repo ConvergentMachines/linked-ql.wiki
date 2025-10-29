@@ -9,7 +9,7 @@ FlashQL can be used in place of SQLite or PGLite across local-first, offline-fir
 Use FlashQL to:
 
 * Run complex SQL queries in-app.
-* Build realtime apps using Live Queries.
+* Query realtime data — Live Queries.
 * Federate across local and remote databases.
 * Materialize datasets for offline access.
 * Synchronize bidirectionally with arbitrary remote sources.
@@ -21,7 +21,7 @@ Use FlashQL to:
 - [Overview](#overview)
 - [` 1 |` Language Capabilities](#-1--language-capabilities)
     - [`1.1 |` Dialect Support](#11--dialect-support)
-    - [`1.2 |` Standard Support](#12--standard-support)
+    - [`1.2 |` Syntax Coverage](#12--syntax-coverage)
         - [`1.2.1` DQL (Querying)](#121-dql-querying)
         - [`1.2.2` DML (Modification)](#122-dml-modification)
         - [`1.2.3` DDL (Definition)](#123-ddl-definition)
@@ -42,7 +42,9 @@ Use FlashQL to:
 
 ## Overview
 
-FlashQL comes as a simple API, with zero setup.
+Modern applications need database power without the database distance or network layer. Sometimes, they want both — a hybrid model involving both traditional databases and a local solution. FlashQL addresses just that **in less than `80KiB min|zip`**.
+
+Just spin up an instance in-app and run SQL:
 
 ```js
 import { FlashClient } from '@linked-db/linked-ql/flash';
@@ -60,9 +62,9 @@ Its core capabilities fall into three domains:
 
 | Capability                | Description                                                                    |
 | :------------------------ | :----------------------------------------------------------------------------- |
-| **Language Capabilities** | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
-| **Runtime Capabilities**  | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
-| **Storage Options**       | In-memory by default, with optional persistent adapters                        |
+| [**Language Capabilities**](#1--language-capabilities) | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
+| [**Runtime Capabilities** ](#2--runtime-capabilities) | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
+| [**Storage Options**](#3--storage-backends)       | In-memory by default, with optional persistent adapters                        |
 
 ---
 
@@ -88,7 +90,7 @@ Optionally specify per query:
 await db.query('SELECT `name` FROM `users`', { dialect: 'mysql' });
 ```
 
-### `1.2 |` Standard Support
+### `1.2 |` Syntax Coverage
 
 FlashQL implements every major branch of SQL — DQL, DML, DDL, and EXPR — unified under one in-memory runtime.
 
