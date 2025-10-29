@@ -1,0 +1,450 @@
+# 💾 FlashQL
+
+**A full SQL engine for the client, the edge, and the offline world.**
+
+FlashQL is LinkedQL’s embeddable database engine — a complete in-memory SQL runtime that runs anywhere JavaScript runs: Node.js, browser, worker, or edge.
+It replaces **SQLite** or **PGLite** in local-first, offline-first, and hybrid setups — but with full SQL semantics combined with LinkedQL's defining capabilities, and the ability to federate and synchronize data seamlessly.
+
+Use FlashQL to:
+
+* Run complex SQL queries in-app.
+* Federate across local and remote databases.
+* Materialize datasets for offline access.
+* Synchronize bidirectionally with arbitrary remote sources.
+
+---
+
+## 🧭 Overview
+
+FlashQL’s core capabilities fall into three domains:
+
+| Capability                | Description                                                                    |
+| :------------------------ | :----------------------------------------------------------------------------- |
+| **Language Capabilities** | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
+| **Runtime Capabilities**  | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
+| **Storage Options**       | In-memory by default, with optional persistent adapters                        |
+
+```js
+import { FlashClient } from '@linked-db/linked-ql/flash';
+
+const db = new FlashClient();
+await db.connect();
+
+const result = await db.query('SELECT 2::text AS value');
+console.log(result.rows); // [{ value: '2' }]
+
+await db.disconnect();
+```
+
+---
+
+## ` 1 |` Language Capabilities
+
+FlashQL speaks real SQL and native dialects. It supports the standard query language surface (SELECTs, JOINs, aggregates), data manipulation language (INSERT/UPDATE/DELETE/UPSERT), data definition language (CREATE/ALTER/DROP), and expression range (CASE, JSON operations, subqueries) — all locally, in memory.
+
+This section shows what the language layer can do and how it behaves across Postgres and MySQL modes.
+
+### `1.1 |` Dialect Support
+
+* Supports both **PostgreSQL** and **MySQL** dialects.
+* Set globally:
+
+  ```js
+  const db = new FlashClient({ dialect: 'mysql' });
+  ```
+
+* Optionally specify per query:
+
+  ```js
+  await db.query('SELECT `name` FROM `users`', { dialect: 'mysql' });
+  ```
+
+### `1.2 |` Standard Support
+
+FlashQL implements every major branch of SQL — DQL, DML, DDL, and EXPR — unified under one in-memory runtime.
+
+#### DQL (Querying)
+
+Everything you expect from a full SQL engine — aggregates, windows, grouping, and CTEs.
+
+```js
+const { rows } = await db.query(`
+  WITH recent AS (
+    SELECT * FROM users WHERE last_login > NOW() - INTERVAL '30 days'
+  )
+  SELECT 
+    u.id,
+    u.name,
+    COUNT(o.id) AS order_count,
+    RANK() OVER (ORDER BY COUNT(o.id) DESC) AS rank
+  FROM recent u
+  LEFT JOIN orders o ON u.id = o.user_id
+  GROUP BY u.id, u.name
+  ORDER BY rank
+`);
+
+console.log('Result:', rows);
+```
+
+#### DML (Modification)
+
+Supports `INSERT`, `UPDATE`, `DELETE`, and `UPSERT`.
+
+```js
+// Insert new record and return generated ID
+const inserted = await db.query(`
+  INSERT INTO users (name, email)
+  VALUES ('Ada Lovelace', 'ada@linkedql.io')
+  RETURNING id
+`);
+
+// Update and inspect affected rows
+const updated = await db.query(`
+  UPDATE users
+  SET status = 'inactive'
+  WHERE last_login < NOW() - INTERVAL '90 days'
+  RETURNING id, name
+`);
+
+console.log('Inserted:', inserted.rows, 'Updated:', updated.rows);
+```
+
+#### DDL (Definition)
+
+Define, alter, and drop structures dynamically.
+
+```js
+await db.query(`
+  CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    email TEXT UNIQUE,
+    created_at TIMESTAMP DEFAULT NOW()
+  );
+`);
+
+await db.query(`ALTER TABLE users ADD COLUMN last_login TIMESTAMP;`);
+await db.query(`DROP TABLE IF EXISTS temp_users;`);
+```
+
+#### EXPR (Expressions)
+
+Full expression engine: subqueries, CASE/WHEN, COALESCE, JSON operations, date/time functions. (Expanding progressively)
+
+```js
+await db.query(`
+  SELECT 
+    id,
+    CASE WHEN jsonb_extract_path_text(profile, 'verified') = 'true'
+      THEN 'verified'
+      ELSE 'unverified'
+    END AS status
+  FROM users
+`);
+```
+
+### `1.3 |` LinkedQL Language Core
+
+FlashQL shares the same compiler and language layer as the rest of LinkedQL — bringing both standard SQL and LinkedQL's syntax extensions into the local runtime.
+
+| Capability            | Description                                     |
+| :-------------------- | :---------------------------------------------- |
+| [**DeepRefs (~>)**](https://github.com/linked-db/linked-ql/wiki/DeepRefs)     | Declarative foreign-key dereferencing syntax.   |
+| [**JSON Literals**](https://github.com/linked-db/linked-ql/wiki/JSONLiterals)     | Inline object and array literals.               |
+| [**UPSERT Semantics**](https://github.com/linked-db/linked-ql/wiki/UPSERTS)  | Dedicated `UPSERT` statement.                    |
+| **Versioned Queries** | Access versioned schemas using `@version`.      |
+
+```sql
+SELECT name, posts~>title FROM users;
+```
+
+---
+
+## ` 2 |` Runtime Capabilities
+
+FlashQL operates a real SQL engine that plans and evaluates queries — with full dialect semantics. It also incorporates the same runtime core as the rest of LinkedQL, and extends that with Data Orchestration & Mirroring: federation, materialization, and sync.
+
+### `2.1 |` LinkedQL Runtime Core
+
+FlashQL shares the same runtime core as the rest of LinkedQL. That includes the realtime engine and the versioning system.
+
+| Capability            | Description                                     |
+| :-------------------- | :---------------------------------------------- |
+| [**Live Queries** ](https://github.com/linked-db/linked-ql/wiki/RealtimeSQL)         | You can `SELECT ...` and subscribe to the result. When data changes, the result updates automatically.           |
+| **Versioned Schemas** | FlashQL can operate against historical / versioned shapes of a table, not just whatever the DB looks like today. |
+
+### `2.2 |` Data Orchestration & Mirroring
+
+FlashQL runs a hybrid execution model that lets you join remote databases or APIs as part of your local database — without forcing you into one replication model. It can query universally on-the-fly, materialize remote data locally, or keep local and remote in sync — all through SQL alone.
+
+You get three modes:
+
++ **Federation**: join remote databases or arbitrary data sources in the same query — on demand
++ **Materialization**: pull remote datasets locally for offline-first and edge-first workloads
++ **Sync**: keep local and remote in continuous two-way sync
+
+```
+┌─────────────────┐                                ┌──────────────────┐
+│     FlashQL     │ ─────── Federation ──────────> │   Remote DB(s)   │
+│                 │ <────── Materialization ────── │                  │
+│     (Local)     │ <────── Sync ────────────────> │ (Postgres, etc.) │
+└─────────────────┘                                └──────────────────┘
+```
+
+Each mode requires FlashQL to be initialized with a remote connection factory:
+
+```js
+import { FlashClient } from '@linked-db/linked-ql/flash';
+import { PGClient } from '@linked-db/linked-ql/pg';
+
+const local = new FlashClient({
+  onCreateRemoteClient: async (opts) => {
+    const remote = new PGClient(opts);
+    await remote.connect();
+    return remote;
+  },
+});
+await local.connect();
+```
+
+#### `2.2.1` Query Federation
+
+Join remote databases or arbitrary data sources in the same query — on demand. An internal planner decides which parts of a query runs locally or remotely, the engine executes — merging results in memory, and keeping reactivity coherent across boundaries.
+
+```
+┌─────────────────┐                                ┌──────────────────┐
+│     FlashQL     │ ─────── Federation ──────────> │   Remote DB(s)   │
+│                 │         query parts run →      │                  │
+│     (Local)     │         results stream ←       │ (Postgres, etc.) │
+└─────────────────┘                                └──────────────────┘
+```
+
+*(a) Federate your first remote dataset)*
+
+```js
+await local.federate({ public: ['users', 'orders'] }, {
+  host: 'localhost',
+  port: 5432,
+  database: 'production'
+});
+```
+
+*(b) Federate another with filters)*
+
+```js
+await local.federate(
+  {
+    pg1: {
+      namespace: 'public',
+      name: 'products',
+      filters: { status: 1 }
+    }
+  },
+  { connectionString: 'postgresql://user:pass@remote-db:5432/analytics' }
+);
+```
+
+*(c) Federate using custom SQL)*
+
+```js
+await local.federate(
+  {
+    analytics: {
+      query: `
+        SELECT * FROM public.events 
+        WHERE created_at > NOW() - INTERVAL '7 days'
+      `
+    }
+  },
+  { connectionString: 'postgresql://user:pass@remote-db:5432/analytics' }
+);
+```
+
+*(d) Query across all federated origins)* LinkedQL automatically routes the relevant parts of your query to their respective origins and streams results back into the working dataset.
+
+```js
+const result = await local.query(`
+  SELECT 
+    u.id, 
+    u.name,
+    o.total, 
+    p.name AS product_name,
+    e.event_type
+  FROM public.users u
+  JOIN public.orders o ON u.id = o.user_id
+  JOIN pg1.products p ON o.product_id = p.id
+  LEFT JOIN analytics.events e ON u.id = e.user_id
+  WHERE o.created_at > NOW() - INTERVAL '30 days'
+  ORDER BY o.total DESC
+`);
+
+console.log(result.rows);
+```
+
++ Federation is lazy — data is streamed on demand, not bulk-copied.
++ Perfect for large datasets that don't fit into local memory at once.
+
+#### `2.2.2` Data Materialization
+
+Pull remote datasets locally for offline-first and edge-first workloads.
+
+```
+┌─────────────────┐                                ┌──────────────────┐
+│     FlashQL     │                                │   Remote DB(s)   │
+│                 │ <────── Materialization ────── │                  │
+│     (Local)     │         pull data ←            │ (Postgres, etc.) │
+└─────────────────┘         keep locally           └──────────────────┘
+```
+
+*(a) Materialize specified tables immediately)*
+
+```js
+await local.materialize({ public: ['users', 'orders'] }, {
+  host: 'localhost',
+  port: 5432,
+  database: 'production'
+});
+```
+
+*(b) Materialize another with filters)*
+
+```js
+await local.materialize(
+  {
+    pg1: {
+      namespace: 'public',
+      name: 'products',
+      filters: { status: 1 }
+    }
+  },
+  { connectionString: 'postgresql://user:pass@remote-db:5432/analytics' }
+);
+```
+
+*(c) Materialize using custom SQL)*
+
+```js
+await local.materialize(
+  {
+    analytics: {
+      query: `
+        SELECT * FROM public.events 
+        WHERE created_at > NOW() - INTERVAL '7 days'
+      `
+    }
+  },
+  { connectionString: 'postgresql://user:pass@remote-db:5432/analytics' }
+);
+```
+
+*(d) Query locally — offline)*
+
+```js
+const result = await local.query(`
+  SELECT 
+    u.id, 
+    u.name,
+    o.total,
+    p.name AS product_name
+  FROM public.users u
+  JOIN public.orders o ON u.id = o.user_id
+  JOIN pg1.products p ON o.product_id = p.id
+  ORDER BY o.total DESC
+`);
+console.log(result.rows);
+```
+
++ Materialization executes immediately and copies data locally.
++ Use `{ live: true }` to keep the local copy continuously refreshed.
++ Ideal for PWAs and edge runtimes where offline continuity matters.
+
+#### `2.2.3` Data Sync
+
+Materialize datasets and activate two-way synchronization between local and remote datasets. Offline writes are queued and replayed; conflicts are resolved. This is the mode you reach for in offline-first apps and edge nodes.
+
+```
+┌─────────────────┐                                ┌──────────────────┐
+│     FlashQL     │         changes ⇄              │   Remote DB(s)   │
+│                 │         resolve conflicts      │                  │
+│     (Local)     │ <────── Sync ────────────────> │ (Postgres, etc.) │
+└─────────────────┘                                └──────────────────┘
+```
+
+*(a) Initialize and activate sync)*
+
+```js
+await local.sync(
+  { public: ['users', 'orders'] },
+  { host: 'localhost', port: 5432, database: 'production' }
+);
+```
+
+*(b) Mutate locally — changes sync automatically)*
+
+```js
+await local.query(`
+  INSERT INTO users (name, email)
+  VALUES ('New User', 'user@example.com')
+`);
+
+await local.query(`
+  UPDATE orders
+  SET status = 'completed'
+  WHERE id = 123
+`);
+```
+
++ Sync combines materialization with live bidirectional updates and conflict resolution.
++ Changes queue automatically when offline and replay when connectivity returns.
++ Current stage: alpha.
+
+---
+
+## ` 3 |` Storage Backends
+
+FlashQL’s in-memory engine is volatile by default. To persist or share state, plug in an alternate backend.
+
+* **In-Memory (default)** — ephemeral, ultra-fast.
+* **IndexedDB (browser, planned)** — persistent storage for the web.
+* **Redis (planned)** — shared network memory.
+* **Custom (planned)** — plug-in adapter.
+
+```js
+const db = new FlashClient({
+  storage: new MyAdapter({
+    onLoad: async () => { /* load from disk */ },
+    onFlush: async (data) => { /* write to disk */ },
+  }),
+});
+```
+
+---
+
+## ` 4 |` Configuration & Extensibility
+
+FlashQL exposes a minimal configuration surface for adapting its behavior.
+
+| Hook                    | Purpose                                   |
+| :---------------------- | :---------------------------------------- |
+| `dialect`               | Specify default dialect                   |
+| `onCreateRemoteClient`  | Define how remote connections are created |
+| `storage` (*planned*)   | Customize persistence layer               |
+| `functions` (*planned*) | Register user-defined SQL functions       |
+| `hooks` (*planned*)     | Integrate orchestration or logging        |
+
+---
+
+## ` 5 |` Appendix — Syntax & Compatibility
+
+The following summarizes FlashQL’s current feature matrix and compatibility across environments.
+
+| Category                | Highlights                                          |
+| :---------------------- | :-------------------------------------------------- |
+| **Dialects**            | PostgreSQL (default), MySQL                         |
+| **SQL Coverage**        | DQL, DML, DDL, EXPR, CTEs, Set Ops, JSON            |
+| **LinkedQL Extensions** | DeepRefs, JSON literals, UPSERTS, Versioned queries |
+| **Runtime**             | Live queries, Federation, Materialization, Sync     |
+| **Persistence**         | In-Memory, IndexedDB, Custom                        |
+| **Environment**         | Node.js, Browser, Worker, Edge                      |
+| **Status**              | Stable (core), Alpha (sync)                         |
+
