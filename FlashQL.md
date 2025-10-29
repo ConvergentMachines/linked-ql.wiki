@@ -62,15 +62,15 @@ Its core capabilities fall into three domains:
 
 | Capability                | Description                                                                    |
 | :------------------------ | :----------------------------------------------------------------------------- |
-| [**Language Capabilities**](#1--language-capabilities) | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
-| [**Runtime Capabilities** ](#2--runtime-capabilities) | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
-| [**Storage Options**](#3--storage-backends)       | In-memory by default, with optional persistent adapters                        |
+| **Language Capabilities** | Dual SQL dialects (Postgres/MySQL) with full LinkedQL language features        |
+| **Runtime Capabilities**  | Reactivity, Data Orchestration & Mirroring (Federation, Materialization, Sync) |
+| **Storage Options**       | In-memory by default, with optional persistent adapters                        |
 
 ---
 
 ## ` 1 |` Language Capabilities
 
-FlashQL speaks real SQL — in native dialects, and with considerable syntax depth. It avoids the overhead of implementing the full PostgreSQL or MySQL systems — without inhibiting expressive freedom. It in fact expands the scope of what's possible by incorporating the full language capabilities of LinkedQL itself.
+FlashQL speaks real SQL — in native dialects, and with considerable syntax depth. It avoids the overhead of implementing the full PostgreSQL or MySQL systems — yet, without inhibiting expressive freedom. It in fact expands the scope of what's possible by incorporating LinkedQL's advanced language capabilities.
 
 This section shows what the language layer can do and how it behaves across Postgres and MySQL modes.
 
@@ -81,13 +81,13 @@ FlashQL supports both **PostgreSQL** and **MySQL** dialects. Where not specified
 Set globally:
 
 ```js
-const db = new FlashClient({ dialect: 'mysql' });
+const db = new FlashClient({ dialect: 'postgres' });
 ```
 
 Optionally specify per query:
 
 ```js
-await db.query('SELECT `name` FROM `users`', { dialect: 'postgres' });
+await db.query('SELECT `name` FROM `users`', { dialect: 'mysql' });
 ```
 
 ### `1.2 |` Syntax Coverage
@@ -160,16 +160,9 @@ await db.query(`DROP TABLE IF EXISTS temp_users;`);
 
 #### `1.2.4` ExpL (Expressions)
 
-The **Expression Language (ExpL)** defines the full set of atomic components that resolve to a value within SQL. This is the **foundation of the language core**, providing comprehensive support for:
-
-* **Scalar Logic:** `CASE/WHEN`, `NULLIF`, `COALESCE`, and implicit type casting.
-* **Subqueries:** Full support for subqueries in `SELECT` lists and `WHERE` clauses.
-* **Functions:** Extensive support for standard PostgreSQL/MySQL functions, including date/time, string manipulation, and **JSON** operations.
-
-> *(Note: The LinkedQL extensions—DeepRefs and JSON Literals—are fundamentally powerful syntactic sugar built atop this ExpL core.)*
+The Expression Language class (ExpL) defines the full set of atomic components that resolve to a value within SQL. This is the foundation of the language core, providing comprehensive support for: scalar expressions, subqueries, functions, etc.
 
 ```js
-// The following demonstrates CASE logic and JSON function support:
 await db.query(`
   SELECT 
     id,
@@ -183,14 +176,16 @@ await db.query(`
 
 ### `1.3 |` LinkedQL Language Core
 
-FlashQL shares the same compiler and language layer as the rest of LinkedQL — bringing both standard SQL and LinkedQL's syntax extensions into the local runtime.
+FlashQL shares the same compiler and language layer as the rest of LinkedQL.
 
-| Capability            | Description                                     |
-| :-------------------- | :---------------------------------------------- |
-| [**DeepRefs (~>)**](https://github.com/linked-db/linked-ql/wiki/DeepRefs)     | Declarative foreign-key dereferencing syntax.   |
-| [**JSON Literals**](https://github.com/linked-db/linked-ql/wiki/JSONLiterals)     | Inline object and array literals.               |
-| [**UPSERT Semantics**](https://github.com/linked-db/linked-ql/wiki/UPSERTS)  | Dedicated `UPSERT` statement.                    |
-| **Versioned Queries** | Access versioned schemas using `@version`.      |
+Capabilities inherited from LinkedQL includes:
+
+| Capability            | Description                                     |   |
+| :-------------------- | :---------------------------------------------- |:--|
+| **DeepRefs (~>)**     | Declarative foreign-key dereferencing syntax.   | [_reference_](https://github.com/linked-db/linked-ql/wiki/DeepRefs) |
+| **JSON Literals**     | Inline object and array literals.               | [_reference_](https://github.com/linked-db/linked-ql/wiki/JSONLiterals) |
+| **UPSERT Semantics**  | Dedicated `UPSERT` statement.                    | [_reference_](https://github.com/linked-db/linked-ql/wiki/UPSERTS) |
+| **Versioned Queries** | Access versioned schemas using `@version`.      |   |
 
 ```sql
 SELECT name, posts~>title FROM users;
@@ -200,20 +195,22 @@ SELECT name, posts~>title FROM users;
 
 ## ` 2 |` Runtime Capabilities
 
-FlashQL operates a real SQL engine that plans and evaluates queries — with full dialect semantics. It also incorporates the same runtime core as the rest of LinkedQL, and extends that with Data Orchestration & Mirroring: federation, materialization, and sync.
+FlashQL operates a real SQL engine that plans and evaluates queries — with good dialect fidelity. It also incorporates the same runtime core as the rest of LinkedQL, and extends that with data orchestration and mirroring capabilities.
 
 ### `2.1 |` LinkedQL Runtime Core
 
-FlashQL shares the same runtime core as the rest of LinkedQL. That includes the realtime engine and the versioning system.
+FlashQL shares the same runtime core as the rest of LinkedQL.
 
-| Capability            | Description                                     |
-| :-------------------- | :---------------------------------------------- |
-| [**Live Queries** ](https://github.com/linked-db/linked-ql/wiki/RealtimeSQL)         | You can `SELECT ...` and subscribe to the result. When data changes, the result updates automatically.           |
-| **Versioned Schemas** | FlashQL can operate against historical / versioned shapes of a table, not just whatever the DB looks like today. |
+Capabilities inherited from LinkedQL includes:
+
+| Capability            | Description                                     |   |
+| :-------------------- | :---------------------------------------------- |:--|
+| **Live Queries**      | LinkedQL's Live Queries capability.             | [_reference_](https://github.com/linked-db/linked-ql/wiki/RealtimeSQL) |
+| **Versioned Schemas** | LinkedQL's versioning system. |   |
 
 ### `2.2 |` Data Orchestration & Mirroring
 
-FlashQL runs a hybrid execution model that lets you join remote databases or APIs as part of your local database — without forcing you into one replication model. It can query universally on-the-fly, materialize remote data locally, or keep local and remote in sync — all through SQL alone.
+FlashQL runs a hybrid execution model that lets local queries span remote databases or APIs — without forcing a specific replication pattern. It can query on-the-fly, materialize datasets locally, or keep them in continuous sync — all through SQL alone.
 
 You get three modes:
 
