@@ -16,7 +16,7 @@ Use FlashQL to:
 
 ## Table of Contents
 
-<details><summary>Show</summary>
+<details open><summary>Show</summary>
 
 - [Overview](#overview)
 - [` 1 |` Language Capabilities](#-1--language-capabilities)
@@ -467,8 +467,6 @@ FlashQL exposes a minimal configuration surface for adapting its behavior.
 
 For a quick reference to FlashQL's capabilities, here are **two master queries** designed to stress FlashQL’s parser and executor in different ways. (Note that this contains Postgres-specific syntax.)
 
----
-
 <details><summary>Query 1: (click to show)</summary>
 
 ```js
@@ -535,8 +533,6 @@ console.log('Result:', rows);
 + aggregate and window functions (`AVG`, `RANK`, `SUM OVER()`)
 + analytic grouping (`CUBE`, `GROUPING()`)
 + expression logic
-
----
 
 <details><summary>Query 2: (click to show)</summary>
 
