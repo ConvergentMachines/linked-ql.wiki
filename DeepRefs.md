@@ -595,8 +595,7 @@ Each row from the source query becomes one complete relational structure and exe
 
 ### `3.5 |` Upserts
 
-Upserts are like inserts, except that existing rows matching key constraints are updated in place.<br>
-This defines an **idempotent** operation: executing the same statement repeatedly always converges the database to the same final state.
+DeepRefs are fully supported in [UPSERT](https://github.com/linked-db/linked-ql/wiki/UPSERTS) operations — being just a variation of the `INSERT` statement.
 
 ```sql
 UPSERT INTO posts
