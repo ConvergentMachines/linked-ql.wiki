@@ -633,8 +633,8 @@ DO UPDATE SET author = EXCLUDED.author;
 
 #### `3.5.1` Explicit Conditionals (Conflict-Handling)
 
-Refs remain traversable inside conflict-handling clauses.<br>
-The specified path is traversed only when the conflict condition happens.
+For the explicit `INSERT ... ON CONFLICT` form of upserts, refs remain traversable inside conflict-handling clauses.<br>
+The specified path is traversed only when the conflict condition is triggered.
 
 ```sql
 INSERT INTO posts (title)
