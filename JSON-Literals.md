@@ -43,7 +43,7 @@ The problem is: their imperative nature often complicates their core use case �
 Instead of enabling a mental model of shape, they force you to think procedurally — diverging from how we actually reason about structure and how we already represent it across languages.
 
 LinkedQL addresses this with first-class support for **JSON literals**.<br>
-These let you express structure the way you’d write JSON itself — each *being* the structure rather than an instruction for how to construct it.
+These let you express structure the way you’d write JSON itself — each *being* the structure itself rather than an instruction for how to construct it.
 
 The result is SQL that’s *actually* understood.
 
@@ -86,7 +86,7 @@ FROM users;
 If you omit the key, the column name becomes the key automatically.
 
 ```sql
-SELECT { name, email } AS user
+SELECT { full_name, email } AS user
 FROM users;
 ```
 
@@ -99,22 +99,22 @@ Object literals can appear in projections, expressions, or subqueries — anywhe
 The array notation `[ ... ]` is an expression that resolves to a JSON array — an ordered list of values. Under the hood, it expands to `JSON_BUILD_ARRAY()` in PostgreSQL, and `JSON_ARRAY()` in MySQL.
 
 ```sql
-SELECT [ name, email ] AS contact_list
+SELECT [ full_name, email ] AS contact_list
 FROM users;
 ```
 
 ```sql
-SELECT JSON_BUILD_ARRAY(name, email)
+SELECT JSON_BUILD_ARRAY(full_name, email)
 FROM users;
 ```
 
-Arrays, like objects, are expressions and can appear wherever their function counterparts can.
+Arrays, like objects, can appear wherever their function counterparts can.
 
 ---
 
 ## ` 2 |` Aggregation Syntax
 
-In place of explicit aggregation functions, LinkedQL lets you declare an aggregated array result using the postfix *collection* notation.
+In place of explicit aggregation functions, LinkedQL lets you declare an aggregated result using the postfix *collection* notation.
 
 ### `2.1 |` Postfixed Aliases
 
@@ -125,7 +125,16 @@ This is a shorthand for `JSON_AGG()`, or `JSON_ARRAYAGG()` in MySQL.
 ```sql
 SELECT
   u.id,
-  title AS titles[]
+  u.title AS titles[]
+FROM users AS u
+LEFT JOIN posts AS p ON p.author = u.id
+GROUP BY u.id;
+```
+
+```sql
+SELECT
+  u.id,
+  JSON_AGG(u.title) AS titles
 FROM users AS u
 LEFT JOIN posts AS p ON p.author = u.id
 GROUP BY u.id;
@@ -155,13 +164,16 @@ LinkedQL’s aggregation syntax doesn’t alter SQL’s grouping rules.
 * In **PostgreSQL**, all non-aggregated columns must appear in `GROUP BY`.
 * In **MySQL**, when `ONLY_FULL_GROUP_BY` is enabled (recommended), the same rule applies.
 
-They simplify expression, not semantics.
+It simplifies **expression**, not semantics.
+
+An exception to this rule appears in [DeepRefs](https://github.com/linked-db/linked-ql/wiki/DeepRefs#112-backrefs-) — where the aggregation syntax isolates its own grouping semantics from the main query.
 
 ---
 
 ## ` 3 |` Composition & Integration
 
-JSON literals compose naturally — nesting within each other and integrating seamlessly with relational constructs like DeepRefs.
+JSON literals are first-class expressions in LinkedQL’s language surface;
+they nest within each other and integrate seamlessly with relational constructs like DeepRefs.
 
 ### `3.1 |` Nesting
 
@@ -190,9 +202,6 @@ SELECT
   { comments[]: (post <~ comments) ~> { id, text } } AS related
 FROM posts AS p;
 ```
-
-JSON literals are first-class expressions in LinkedQL’s language surface;
-they work seamlessly inside projections, aggregations, and reactive queries.
 
 ---
 
