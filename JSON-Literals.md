@@ -18,8 +18,8 @@ LinkedQL translates that to its dialect-native JSON function:
 * [Overview](#overview)
 * [` 1 |` Modeling Objects and Arrays](#-1--modeling-objects-and-arrays)
 
-  * [`1.1 |` Object Literals (`{ ... }`)](#11--object-literals-)
-  * [`1.2 |` Array Literals (`[ ... ]`)](#12--array-literals-)
+  * [`1.1 |` Object Literals (`{ ... }`)](#11--object-literals---)
+  * [`1.2 |` Array Literals (`[ ... ]`)](#12--array-literals---)
 * [` 2 |` Aggregation Syntax](#-2--aggregation-syntax)
 
   * [`2.1 |` Postfixed Aliases](#21--postfixed-aliases)
@@ -118,7 +118,7 @@ In place of explicit aggregation functions, LinkedQL lets you declare an aggrega
 
 ### `2.1 |` Postfixed Aliases
 
-Annotate output aliases with the postfix *collection* notatio — `alias[]` — to aggregate expressions into collections.
+Annotate output aliases with the postfix *collection* notation — `alias[]` — to aggregate expressions into collections.
 
 This is a shorthand for `JSON_AGG()`, or `JSON_ARRAYAGG()` in MySQL.
 
@@ -131,11 +131,11 @@ LEFT JOIN posts AS p ON p.author = u.id
 GROUP BY u.id;
 ```
 
-`titles` becomes a collection of `title` entries across rows.
+`titles` becomes an array containing all `title` values for that group.
 
 ### `2.2 |` Collection Fields
 
-Like the previous, annotate object fields with the postfix *collection* notatio — `key[]` — to aggregate expressions into collections.
+Like the previous, annotate object fields with the postfix *collection* notation — `key[]` — to aggregate expressions into collections.
 
 ```sql
 SELECT
@@ -148,9 +148,9 @@ GROUP BY u.id, u.name;
 
 This form aggregates each user’s posts into a single object literal, producing nested, relational JSON structures inline.
 
-### `2.3 |` Grouping rules (PostgreSQL & MySQL)
+### `2.3 |` Grouping Rules (PostgreSQL & MySQL)
 
-The LinkedQL Aggregation Syntax doesn’t alter SQL’s grouping rules.
+LinkedQL’s aggregation syntax doesn’t alter SQL’s grouping rules.
 
 * In **PostgreSQL**, all non-aggregated columns must appear in `GROUP BY`.
 * In **MySQL**, when `ONLY_FULL_GROUP_BY` is enabled (recommended), the same rule applies.
@@ -191,7 +191,7 @@ SELECT
 FROM posts AS p;
 ```
 
-Essentially, JSON Literals are first-class expressions in LinkedQL’s language surface —
+JSON literals are first-class expressions in LinkedQL’s language surface;
 they work seamlessly inside projections, aggregations, and reactive queries.
 
 ---
