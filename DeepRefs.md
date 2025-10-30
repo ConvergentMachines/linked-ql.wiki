@@ -130,7 +130,7 @@ Multi-hop chains become hierarchies of nested LEFT JOINs, preserving nullability
 
 ### `1.1 |` Projection Semantics
 
-Inside a projection list, DeepRefs work exactly like columns — being **first-class column references**. Each yields values from the referenced row. And being syntactic sugar for LEFT JOINs, a *ref* may return `NULL` where no *right* rows match — just as standard JOIN cardinality applies.
+Inside a projection list, DeepRefs work exactly like columns — being **first-class column references**. Each yields values from the referenced row. And being syntactic sugar for LEFT JOINs, a *ref* may return `NULL` where no *right* rows match — as standard JOIN cardinality applies.
 
 #### `1.1.1` DeepRefs (`~>`)
 
@@ -209,7 +209,7 @@ LEFT JOIN (SELECT author, title FROM posts) AS p
 GROUP BY u.id;
 ```
 
-Alternatively, you can use the declarative aggregation syntax: `AS col[]`.<br>
+Alternatively, you can use the [declarative aggregation syntax](https://github.com/linked-db/linked-ql/wiki/JSON-Literals#-2--aggregation-syntax): `AS col[]`.<br>
 This performs aggregation **within** the BackRef’s inner scope rather than the outer query, isolating the grouping semantics to that subrelation.
 
 ```sql
@@ -229,6 +229,8 @@ LEFT JOIN (
 ) AS p
     ON p.author = u.id;
 ```
+
+This gives you aggregated results without requiring the `GROUP BY` clause on the main query.
 
 | Form                         | Aggregation Scope   | Outer Query Grouped | Effect                                                         |
 | :--------------------------- | :------------------ | :------------------ | :------------------------------------------------------------- |
