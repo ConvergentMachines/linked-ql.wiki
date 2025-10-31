@@ -7,7 +7,7 @@
 
 <br><br>
 
-## `1 |` Dialects & Clients
+## ` 1 |` Dialects & Clients
 
 LinkedQL ships with clients for each major SQL dialect.
 
@@ -164,7 +164,7 @@ No configuration required — FlashQL automatically emits and processes change e
 
 <br><br>
 
-## `2 |` Query Interface
+## ` 2 |` Query Interface
 
 LinkedQL provides a **unified** query interface across all dialects.
 
