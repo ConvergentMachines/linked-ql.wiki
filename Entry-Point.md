@@ -46,19 +46,18 @@ await client.disconnect();
 
 Additional options:
 
-* **`poolMode`** (*Default*: `false`) — whether to run on `pg.Pool` or `pg.Client`.
+* **`poolMode`** (*Default*: `false`) — whether to connect over `pg.Pool` or `pg.Client`.
 
 #### `1.1.2 |` Realtime Setup
 
-To enable **live queries**:
+To enable **live queries**, ensure [logical replication](https://www.postgresql.org/docs/current/view-pg-replication-slots.html) is enabled on your database.
 
-1. Ensure [logical replication](https://www.postgresql.org/docs/current/view-pg-replication-slots.html) is enabled on your database.
-2. Optionally specify the following to adapt LinkedQL to your setup:
+Optionally specify the following to adapt LinkedQL to your setup:
 
-   * **`walSlotName`** — (*Default*: `'linkedql_default_slot'`_) replication slot name.
-   * **`walSlotPersistence`** — slot lifecycle management:<br>
-     `0` = ephemeral, DB-managed · `1` = ephemeral, LinkedQL-managed · `2` = persistent, externally-managed.
-   * **`pgPublications`** — (*Default*: `'linkedql_default_publication'`_) publication name(s) to listen on.
+* **`walSlotName`** — (*Default*: `'linkedql_default_slot'`) replication slot name.
+* **`walSlotPersistence`** — slot lifecycle management:<br>
+  `0` = ephemeral, DB-managed · `1` = ephemeral, LinkedQL-managed · `2` = persistent, external management implied.
+* **`pgPublications`** — (*Default*: `'linkedql_default_publication'`) publication name(s) to listen on.
 
 ---
 
