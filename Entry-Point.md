@@ -1,150 +1,179 @@
+# Entry Point (_`@linked-db/linked-ql@next`_)
 
-# Entry Point
-
-<div align="center">
-
-|  |  |
-|:---|:---|
+|                        |        |
+| :--------------------- | :----------------------------------------------------------------------- |
 | **Dialects & Clients** | [PostgreSQL](#11--postgresql) • [MySQL](#12--mysql) • [MariaDB](#13--mariadb) • [FlashQL](#14--flashql) |
-| **Query Interface** | [client.query()](#21--clientquery) • [Result](#22--result) |
+| **Query Interface**    | [client.query()](#21--clientquery) • [Result](#22--result)                                              |
 
-</div>
+<br><br>
 
-## ` 1 |` Dialects & Clients
+## `1 |` Dialects & Clients
 
-Below are the corresponding clients for the supported dialects. The PostgreSQL, MySQL, and MariaDB clients are each an extension of their respective native connector; each accepting the same *init* options as those.
+LinkedQL ships with clients for each major SQL dialect.
 
-FlashQL is a standalone SQL engine and speaks both dialects.
+Each LinkedQL client extends its respective native connector and accepts the same initialization options.
+The PostgreSQL, MySQL, and MariaDB clients integrate directly with their native drivers, while **FlashQL** provides an in-memory SQL engine that speaks both dialects.
+
+---
 
 ### `1.1 |` PostgreSQL
 
-Use as a drop-in replacement for [`node-postgres`](https://www.npmjs.com/package/pg). 
-(Speaks native `PostgreSQL`)
+Use as a drop-in replacement for [`node-postgres`](https://www.npmjs.com/package/pg).<br>
+Speaks native **PostgreSQL**.
 
 ```js
-// Import from the "pg" namespace
 import { PGClient } from '@linked-db/linked-ql/pg';
 
-// Initialize and connect
 const client = new PGClient({
-  // Same init options as node-postgres's
-  host: 'localhost', 
+  host: 'localhost',
   port: 5432,
-  // Whether to run on: pg.Pool or pg.Client
-  poolMode: true | false, // default: false, pg.Client
+  user: 'postgres',
+  password: 'password',
+  database: 'mydb',
+  poolMode: false // defaults to pg.Client
 });
 await client.connect();
-```
 
-```js
-// Run postgres-specific query
 const res = await client.query('SELECT 1::text AS result');
 console.log(res.rows); // [{ result: '1' }]
-```
 
-```js
-// Close connections and free resources
 await client.disconnect();
 ```
+
+#### `1.1.1 |` Client Options
+
+`PGClient` accepts all options supported by `node-postgres`.
+
+Additional options:
+
+* **`poolMode`** (*Default*: `false`) — whether to run on `pg.Pool` or `pg.Client`.
+
+#### `1.1.2 |` Realtime Setup
+
+To enable **live queries**:
+
+1. Ensure [logical replication](https://www.postgresql.org/docs/current/view-pg-replication-slots.html) is enabled on your database.
+2. Optionally specify the following to adapt LinkedQL to your setup:
+
+   * **`walSlotName`** — (*Default*: `'linkedql_default_slot'`_) replication slot name.
+   * **`walSlotPersistence`** — slot lifecycle management:<br>
+     `0` = ephemeral, DB-managed · `1` = ephemeral, LinkedQL-managed · `2` = persistent, externally-managed.
+   * **`pgPublications`** — (*Default*: `'linkedql_default_publication'`_) publication name(s) to listen on.
+
+---
 
 ### `1.2 |` MySQL
 
-Use in place of [`mysql2`](https://www.npmjs.com/package/mysql2). 
-(Speaks native `MySQL`)
+Use in place of [`mysql2`](https://www.npmjs.com/package/mysql2).
+Speaks native **MySQL**.
 
 ```js
-// Import from the "mysql" namespace
 import { MySQLClient } from '@linked-db/linked-ql/mysql';
 
-// Initialize and connect
 const client = new MySQLClient({
-  // Same init options as mysql2's
-  host: 'localhost', 
+  host: 'localhost',
   port: 3306,
-  // Whether to run on: mysql.createPool() or mysql.createConnection()
-  poolMode: true | false, // default: false, mysql.createConnection()
+  user: 'root',
+  password: 'password',
+  database: 'mydb',
+  poolMode: false // defaults to mysql.createConnection()
 });
 await client.connect();
-```
 
-```js
-// Run mysql-specific query
 const res = await client.query('SELECT 1 AS `result`');
 console.log(res.rows); // [{ result: 1 }]
-```
 
-```js
-// Close connections and free resources
 await client.disconnect();
 ```
+
+#### `1.2.1 |` Client Options
+
+`MySQLClient` accepts all connection options supported by `mysql2`.
+
+Additional options:
+
+* **`poolMode`** (*Default*: `false`) — whether to connect over `mysql.createPool()` or `mysql.createConnection()`.
+
+#### `1.2.2 |` Realtime Setup
+
+Realtime capabilities for MySQL are **coming soon**.
+
+---
 
 ### `1.3 |` MariaDB
 
-Use in place of [`mariadb`](https://www.npmjs.com/package/mariadb). 
-(Speaks native `MySQL/MariaDB`)
+Use in place of [`mariadb`](https://www.npmjs.com/package/mariadb`).<br>
+Speaks native **MariaDB / MySQL**.
 
 ```js
-// Import from the "mariadb" namespace
 import { MariaDBClient } from '@linked-db/linked-ql/mariadb';
 
-// Initialize and connect
 const client = new MariaDBClient({
-  // Same init options as mariadb's
-  // always runs on mariadb.createPool()
-  host: 'localhost', 
+  host: 'localhost',
   port: 3306,
+  user: 'root',
+  password: 'password',
+  database: 'mydb'
 });
 await client.connect();
-```
 
-```js
-// Run mysql-specific query
 const res = await client.query('SELECT 1 AS `result`');
 console.log(res.rows); // [{ result: 1 }]
-```
 
-```js
-// Close connections and free resources
 await client.disconnect();
 ```
+
+#### `1.3.1 |` Client Options
+
+`MariaDBClient` accepts all connection options supported by the native `mariadb` driver.<br>
+It always runs on a connection pool.
+
+#### `1.3.2 |` Realtime Setup
+
+Realtime support for MariaDB is **coming soon**.
+
+---
 
 ### `1.4 |` FlashQL
 
-Use in place of [`SQLite`](https://sqlite.org/)/[`PGLite`](https://pglite.dev/). 
-(Speaks both `PostgreSQL` and `MySQL`)
+Use as an in-memory alternative to [`SQLite`](https://sqlite.org/) or [`PGLite`](https://pglite.dev/).
+Speaks both **PostgreSQL** and **MySQL** dialects.
 
 ```js
-// Import from the "flash" namespace
 import { FlashClient } from '@linked-db/linked-ql/flash';
 
-// Initialize and connect
 const client = new FlashClient();
 await client.connect();
-```
 
-```js
-// Run postgres-specific query - by default: { dialect: 'postgres' }
-const res = await client.query('SELECT 1::text AS result');
-console.log(res.rows); // [{ result: '1' }]
+// PostgreSQL syntax (default dialect)
+const pgRes = await client.query('SELECT 1::text AS result');
+console.log(pgRes.rows); // [{ result: '1' }]
 
-// Run mysql-specific query - using { dialect: 'mysql' }
-const res = await client.query('SELECT 1 AS `result`', { dialect: 'mysql' });
-console.log(res.rows); // [{ result: 1 }]
-```
+// MySQL syntax (explicit dialect)
+const myRes = await client.query('SELECT 1 AS `result`', { dialect: 'mysql' });
+console.log(myRes.rows); // [{ result: 1 }]
 
-```js
-// Free resources
 await client.disconnect();
 ```
 
-## ` 2 |` Query Interface
+#### `1.4.1 |` Realtime Setup
 
-LinkedQL offers a **unified** query interface across all dialects and clients.
+Realtime capabilities are built in.
+No configuration required — FlashQL automatically emits and processes change events internally.
+
+---
+
+<br><br>
+
+## `2 |` Query Interface
+
+LinkedQL provides a **unified** query interface across all dialects.
+
+---
 
 ### `2.1 |` `client.query()`
 
-The primary query API. 
-(Supports multiple input shapes for flexibility.)
+Primary query API supporting multiple input shapes.
 
 ```js
 // String query only
@@ -152,9 +181,7 @@ const result = await client.query('SELECT * FROM users');
 
 // Query with parameters array
 const result = await client.query('SELECT * FROM users WHERE active = $1', [true]);
-```
 
-```js
 // Query with parameters and options
 const result = await client.query(
   'SELECT * FROM users WHERE created_at > $1',
@@ -162,37 +189,41 @@ const result = await client.query(
   { live: true }
 );
 
-// Query with parameters via options.values
-const result = await client.query('SELECT * FROM users WHERE name = $1', { values: ['John'], /* other options*/ });
+// Parameters passed through options.values
+const result = await client.query(
+  'SELECT * FROM users WHERE name = $1',
+  { values: ['John'], cache: true }
+);
 ```
+
+---
 
 ### `2.2 |` `Result`
 
-The `result` object. 
-(Exposes `.rows`, `.rowCount` (alias `.affectedRows`))
+Every query returns a `result` object exposing `.rows` and `.rowCount` (alias `.affectedRows`).
 
 ```js
-// result.rows
+// SELECT queries
 const result = await client.query('SELECT id, name, email FROM users');
 console.log(result.rows);     // [{ id: 1, name: 'John', email: 'john@example.com' }]
-
-// Note that ".rowCount" is not applicable to this kind of query and always returns 0
-console.log(result.rowCount); // 0
+console.log(result.rowCount); // 0  (SELECT never affects rows)
 ```
 
 ```js
-// result.rows
-const result = await client.query('INSERT INTO users (name) VALUES ($1) RETURNING *', ['Alice']);
-console.log(result.rows);     // [{ id: 2, name: 'Alice', email: null }]
-
-// Note that ".rowCount" is not applicable to this kind of query and always returns 0
-console.log(result.rowCount); // 0
+// INSERT with RETURNING
+const result = await client.query(
+  'INSERT INTO users (name) VALUES ($1) RETURNING *',
+  ['Alice']
+);
+console.log(result.rows);     // [{ id: 2, name: 'Alice' }]
+console.log(result.rowCount); // 0  (.rowCount only applies to non-returning writes)
 ```
+
 ```js
-// result.rowCount
-const result = await client.query('INSERT INTO users (name) VALUES ($1)', ['Alice']);
-console.log(result.rowCount); // 1 
-
-// Note that ".rowCount" is not applicable to this kind of query and always returns an empty array
-console.log(result.rows); // []
+// INSERT without RETURNING
+const result = await client.query('INSERT INTO users (name) VALUES ($1)', ['Bob']);
+console.log(result.rowCount); // 1  (one row affected)
+console.log(result.rows);     // []  (no result set)
 ```
+
+---
