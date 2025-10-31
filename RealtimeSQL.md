@@ -66,6 +66,9 @@ result.abort();
 
 That ends reactivity; the array stops updating.
 
+> [!TIP]
+> For PostgreSQL, ensure you have *Logical Replication* [enabled](https://www.digitalocean.com/community/tutorials/how-to-set-up-logical-replication-with-postgresql-10-on-ubuntu-18-04) on your database. (Coming soon for MySQL; works automatically with FlashQL.)
+
 ---
 
 ## Realworld Overview
