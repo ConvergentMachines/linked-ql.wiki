@@ -1,7 +1,9 @@
 
 Welcome to the Linked QL documentation. You're one of the earliest persons to check out what we're doing. And we hope that you find this just as exciting as we think it is.
 
-Note that this a fast-evolving project and this documentation will also be evolving along.
+> [!NOTE]
+> You’re viewing documentation for [linked-db/linked-ql@0.3.*](https://github.com/linked-db/linked-ql).
+> For the current version of LinkedQL, visit the main [project branch](https://github.com/linked-db/linked-ql).
 
 ## Main Documentation
 
